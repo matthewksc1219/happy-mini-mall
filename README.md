@@ -1,6 +1,6 @@
 # 快樂小商場 Happy Mini Mall
 
-**版本：v2.0.0** ｜ 專為 K1–P3 學童（特別照顧 SEN 特殊教育需要學童）而設的互動教育 WebApp，在平板電腦或桌面瀏覽器練習香港日常購物、認識港幣、點算與找續，以及三語詞彙溝通。
+**版本：v2.1.0** ｜ 專為 K1–P3 學童（特別照顧 SEN 特殊教育需要學童）而設的互動教育 WebApp，在平板電腦或桌面瀏覽器練習香港日常購物、認識港幣、點算與找續，以及三語詞彙溝通。
 
 🌐 **即玩（GitHub Pages）**：https://matthewksc1219.github.io/happy-mini-mall/
 
@@ -47,11 +47,11 @@
 
 ## 简体中文简介
 
-《快乐小商场 Happy Mini Mall》v2.0.0 是专为 K1–P3 学童（特别照顾 SEN 特殊教育需要学童）设计的互动教育 WebApp，在平板或桌面浏览器练习香港日常购物、认识港币、点算与找续，以及粤语／普通话／英文三语词汇沟通。包含顾客／店员双模式、10 间店铺闯关、八达通模拟、三级难度、圆点提示、数上去找续引导、护眼专注模式、教师锁与家长仪表板。单文件真离线、永不卖广告；AI 分析为可选功能，Key 只存用户装置、绝不上传，导出自动剔除。
+《快乐小商场 Happy Mini Mall》v2.1.0 是专为 K1–P3 学童（特别照顾 SEN 特殊教育需要学童）设计的互动教育 WebApp，在平板或桌面浏览器练习香港日常购物、认识港币、点算与找续，以及粤语／普通话／英文三语词汇沟通。包含顾客／店员双模式、10 间店铺闯关、八达通模拟、三级难度、圆点提示、数上去找续引导、护眼专注模式、教师锁与家长仪表板。单文件真离线、永不卖广告；AI 分析为可选功能，Key 只存用户装置、绝不上传，导出自动剔除。
 
 ## English Summary
 
-**Happy Mini Mall v2.0.0** is a single-file interactive educational WebApp for K1–P3 children (with dedicated SEN-friendly design for ASD, ADHD, dyslexia and dyscalculia) to practise Hong Kong everyday shopping, HKD coins and notes, counting, change-making, and trilingual vocabulary (Cantonese zh-HK, Mandarin zh-CN, English en-US) on tablets or desktop browsers. It features customer/cashier modes, 10 mall shops with an adventure route, Octopus card simulation, three difficulty levels, visual counters, counting-up change guidance, a calm focus mode, a teacher gate, and a parent/teacher dashboard. Fully offline with zero external requests and never any ads; optional AI analysis keeps any user-supplied API key on-device only and excludes it from exports.
+**Happy Mini Mall v2.1.0** is a single-file interactive educational WebApp for K1–P3 children (with dedicated SEN-friendly design for ASD, ADHD, dyslexia and dyscalculia) to practise Hong Kong everyday shopping, HKD coins and notes, counting, change-making, and trilingual vocabulary (Cantonese zh-HK, Mandarin zh-CN, English en-US) on tablets or desktop browsers. It features customer/cashier modes, 10 mall shops with an adventure route, Octopus card simulation, three difficulty levels, visual counters, counting-up change guidance, a calm focus mode, a teacher gate, and a parent/teacher dashboard. Fully offline with zero external requests and never any ads; optional AI analysis keeps any user-supplied API key on-device only and excludes it from exports.
 
 ---
 
@@ -64,3 +64,7 @@
 ## 授權
 
 本程式供教育學習用途免費使用。精靈、圖示與介面為原創設計；港幣面額與八達通為模擬教學呈現，與香港金融管理局及八達通卡有限公司無關，亦不構成任何官方認可。
+
+## v2.1.0 新增
+
+新版本溫和提示（version.json）、生活遷移任務（屋企小賣部／價牌閱讀／預算購物）、AI 一鍵針對練習連錯題變體、親子合作模式、2／4／6 星期課堂試點、進階無障礙（開關掃描／停留選擇／高對比／字體三檔）、備份提醒與還原差異預覽、教學中心、全年可補玩節日市集。

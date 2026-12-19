@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ff8fb8">
-<meta name="description" content="快樂小商場 Happy Mini Mall v2.0.0 — 香港 K1–P3／SEN 三語港幣購物練習，離線可用，永不賣廣告。">
+<meta name="description" content="快樂小商場 Happy Mini Mall v2.1.0 — 香港 K1–P3／SEN 三語港幣購物練習，離線可用，永不賣廣告。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="快樂小商場">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23fff7e8%22%2F%3E%3Cpath%20d%3D%22M56%20150h400l-36%2092H92z%22%20fill%3D%22%23ff8fb8%22%2F%3E%3Cpath%20d%3D%22M156%20150h72l-14%2092h-72zM300%20150h72l14%2092h-72z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M92%20242a34%2034%200%200%200%2068%200%2034%2034%200%200%200%2068%200%2034%2034%200%200%200%2068%200%2034%2034%200%200%200%2068%200%2034%2034%200%200%200%2056%200%22%20fill%3D%22none%22%20stroke%3D%22%237fd8c9%22%20stroke-width%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22368%22%20r%3D%2286%22%20fill%3D%22%23f6c453%22%20stroke%3D%22%23d99a26%22%20stroke-width%3D%2214%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22398%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2292%22%20font-weight%3D%22900%22%20fill%3D%22%236b5310%22%3E%24%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -615,6 +615,120 @@
   @media(min-width:900px){.compare-row{grid-template-columns:.8fr 1.5fr 1.1fr 1fr 1.1fr;gap:14px}}
   #parentView details{margin-top:16px}
   #parentView details>summary{min-height:60px;font-size:1.25rem}
+
+  /* ================= v2.1.0 life transfer, co-op, pilot, a11y, festival ================= */
+  .v21-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  @media(min-width:768px){.v21-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .v21-tabs button{min-height:68px;border-radius:22px;background:#fff;border:3px solid #e3d7fb;font-weight:900;padding:12px}
+  .v21-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .v21-panel{margin-top:18px;padding:22px}
+  .v21-choice-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+  @media(min-width:640px){.v21-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1024px){.v21-choice-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .v21-choice{min-height:132px;border-radius:24px;background:#fff;border:3px solid #eadffc;padding:18px;text-align:center;font-weight:900;overflow-wrap:anywhere}
+  .v21-choice[aria-pressed="true"]{border-color:#2f9e63;background:#eafff2;box-shadow:0 0 0 4px rgba(88,201,139,.25)}
+  .v21-choice .big-emoji{font-size:3.2rem;line-height:1.15;display:block}
+  .v21-price-tag{display:inline-block;margin-top:8px;background:#ffd93d;color:#4a3800;border:3px solid #d9a400;border-radius:10px 18px 18px 10px;padding:2px 16px;font-size:1.5rem}
+  .v21-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+  .v21-steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid #eadffc;border-radius:20px;padding:14px 16px;font-weight:800}
+  .v21-steps li.done{border-color:#58c98b;background:#eafff2}
+  .v21-steps li.current{border-color:#f2c94c;background:#fffbeb}
+  .v21-step-num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+  .v21-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+  .v21-primary{background:var(--primary);color:#fff;border:3px solid var(--primary);border-radius:999px;padding:14px 26px;font-weight:900;min-height:64px}
+  .v21-secondary{background:#fff;color:var(--ink);border:3px solid #d9cdf5;border-radius:999px;padding:12px 22px;font-weight:900;min-height:60px}
+  .v21-feedback{margin-top:16px}
+  .v21-money-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+  .v21-tray{min-height:80px;border:3px dashed #f2c94c;background:#fffbeb;border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+  .v21-summary-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:700px){.v21-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .v21-summary-box{background:#f8fafc;border:2px solid #d7e0ea;border-radius:16px;padding:16px;font-weight:800;overflow-wrap:anywhere}
+  .v21-summary-box strong{font-size:1.7rem;display:block;line-height:1.2}
+  .v21-parent-section{border-top:2px solid #e6edf4;padding-top:4px}
+  .v21-parent-section:first-of-type{border-top:none}
+  .v21-plan{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:760px){.v21-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .v21-week{background:#fbfcfd;border:2px solid #d7e0ea;border-radius:16px;padding:16px;font-weight:750}
+  .v21-week.done{border-color:#58c98b;background:#f0faf4}
+  .v21-segment{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .v21-segment button{min-height:56px;border-radius:999px;background:#fff;border:3px solid #d7e0ea;padding:10px 18px;font-weight:900}
+  .v21-segment button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .v21-textarea{width:100%;min-height:104px;border:3px solid #d7e0ea;border-radius:18px;padding:14px;font:inherit;font-weight:700;resize:vertical}
+  .v21-praise-card{background:#fff7ed;border:3px solid #fed7aa;border-radius:20px;padding:16px;margin-top:12px;font-weight:800;overflow-wrap:anywhere}
+  .v21-festival-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+  @media(min-width:760px){.v21-festival-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .v21-festival-card{min-height:190px;border-radius:26px;border:3px solid rgba(61,51,86,.16);padding:20px;text-align:center;font-weight:900}
+  .v21-festival-card[aria-pressed="true"]{outline:5px solid var(--accent);outline-offset:2px}
+  .v21-festival-card .big-emoji{font-size:3.6rem;display:block;line-height:1.15}
+  .v21-decor{margin-top:14px;border-radius:22px;padding:12px 16px;font-weight:900;text-align:center;border:3px solid rgba(61,51,86,.14);overflow-wrap:anywhere}
+  body.calm .v21-decor{display:none!important}
+  .v21-guide-dots{display:flex;justify-content:center;gap:8px;margin:16px 0}
+  .v21-guide-dots i{width:14px;height:14px;border-radius:50%;background:#ddd6fe;display:block}
+  .v21-guide-dots i.active{background:var(--accent)}
+  .modal-bg{z-index:120!important}
+  .v21-modal-card{max-height:calc(100dvh - 32px);overflow:auto;background:#fff!important}
+  .v21-modal-card .close-modal{position:sticky;top:0;float:right;margin:-8px -8px 8px 12px}
+  .v21-a11y{margin-top:16px;background:#fff;border:3px solid #e3d7fb;border-radius:22px;padding:4px 16px 16px}
+  .v21-a11y summary{min-height:60px;font-size:1.15rem}
+  .v21-a11y-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.v21-a11y-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .v21-a11y-box{background:#fdf7ff;border:2px solid #eadffc;border-radius:18px;padding:16px;font-weight:800}
+  .v21-a11y-box select{width:100%;margin-top:8px}
+  #scanSelectBtn{position:fixed;left:16px;right:16px;z-index:95;display:none;min-height:72px;border-radius:999px;
+    background:#111827;color:#fff;border:4px solid #fff;font-weight:900;font-size:1.25rem;padding:12px 20px;
+    bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:0 10px 28px rgba(0,0,0,.35);overflow-wrap:anywhere}
+  body.switch-scanning #scanSelectBtn{display:block}
+  body.switch-scanning{padding-bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .scan-highlight{outline:6px solid #111827!important;outline-offset:3px!important;box-shadow:0 0 0 10px #ffd93d!important;position:relative;z-index:5}
+  .dwell-progress{outline:5px solid var(--accent)!important;outline-offset:3px!important;box-shadow:inset 0 0 0 999px rgba(124,92,255,.14)!important}
+  html[data-v21-font="2"]{font-size:18px}
+  html[data-v21-font="3"]{font-size:20px}
+  html[data-v21-font="2"] body{font-size:20px}
+  html[data-v21-font="3"] body{font-size:22px}
+  html[data-v21-font="2"] button{font-size:1.22rem}
+  html[data-v21-font="3"] button{font-size:1.34rem}
+  html[data-v21-font="2"] #topBar{gap:6px;padding:6px 10px}
+  html[data-v21-font="3"] #topBar{gap:4px;padding:6px 8px}
+  html[data-v21-font="2"] #topBar .top-btn,html[data-v21-font="3"] #topBar .top-btn{padding:8px 10px;font-size:1.05rem}
+  html[data-v21-font="3"] #bottomNav button{font-size:1.05rem}
+  html[data-v21-font="2"] .text-sm,html[data-v21-font="3"] .text-sm{font-size:1.12rem}
+  @media(max-width:480px){
+    .v21-panel{padding:18px 14px}
+    .v21-choice{min-height:118px;padding:14px 10px}
+    #scanSelectBtn{left:10px;right:10px;font-size:1.12rem}
+  }
+  /* High contrast: explicit colours, no reliance on pastel differences */
+  body.high-contrast{background:#fff!important;background-image:none!important;color:#000}
+  body.high-contrast .card,body.high-contrast #parentView .card,body.high-contrast .v21-panel,
+  body.high-contrast .v21-choice,body.high-contrast .v21-summary-box,body.high-contrast .v21-week,
+  body.high-contrast .ability-box,body.high-contrast .stat-box,body.high-contrast .profile-row{
+    background:#fff!important;color:#000;border-color:#000!important;box-shadow:none!important}
+  body.high-contrast #topBar,body.high-contrast #bottomNav{background:#fff!important;border-color:#000!important;color:#000}
+  body.high-contrast button{border-color:#000}
+  body.high-contrast .seg[aria-pressed="true"],body.high-contrast .stage-tabs button[aria-pressed="true"],
+  body.high-contrast .v21-tabs button[aria-pressed="true"],body.high-contrast .v21-segment button[aria-pressed="true"],
+  body.high-contrast #bottomNav button[aria-current="page"]{background:#000!important;color:#fff!important;border-color:#000!important}
+  body.high-contrast .toggle[aria-pressed="true"],body.high-contrast .chip-btn[aria-pressed="true"]{
+    background:#ffd400!important;color:#000!important;border-color:#000!important}
+  body.high-contrast .bg-emerald-500,body.high-contrast .v21-primary,body.high-contrast #checkoutBtn,body.high-contrast .big-start{
+    background:#005c2e!important;color:#fff!important;border-color:#000!important}
+  body.high-contrast .bg-violet-500{background:#3b0764!important;color:#fff!important}
+  body.high-contrast .text-slate-400,body.high-contrast .text-slate-500,body.high-contrast .text-slate-600,
+  body.high-contrast .text-violet-700,body.high-contrast .text-emerald-600{color:#111!important}
+  body.high-contrast .banner{background:#fff!important;color:#000!important;border-color:#000!important}
+  body.high-contrast .product,body.high-contrast .vocab-card-btn,body.high-contrast .vocab-row{
+    background:#fff!important;color:#000;border-color:#000!important}
+  body.high-contrast .price-tag,body.high-contrast .v21-price-tag{background:#ffd400!important;color:#000;border-color:#000}
+  body.high-contrast #registerPanel{background:#000!important;color:#00ff88!important;border:3px solid #000}
+  body.high-contrast #registerLabel,body.high-contrast .tray-target-row{color:#fff!important}
+  body.high-contrast .progress-track{background:#fff;border-color:#000}
+  body.high-contrast .progress-fill{background:#005c2e}
+  body.high-contrast input,body.high-contrast select,body.high-contrast textarea{background:#fff!important;color:#000!important;border-color:#000!important}
+  body.high-contrast button:focus-visible,body.high-contrast a:focus-visible,body.high-contrast summary:focus-visible{
+    outline:5px solid #000;outline-offset:3px;box-shadow:0 0 0 8px #ffd400}
+  body.high-contrast.calm{background:#fff!important}
+  @media print{#scanSelectBtn,.v21-decor{display:none!important}}
 </style>
 <script>
 "use strict";
@@ -2222,7 +2336,7 @@ function logActivity(type,extra){
 }
 function profileSnapshot(){
  syncUnlocks();ensureBackpackUids();
- return{version:3,stars:state.stars,level:state.level,spirit:state.spirit,
+ const data={version:3,stars:state.stars,level:state.level,spirit:state.spirit,
   unlockedSpirits:state.unlockedSpirits.slice(),unlockedStickers:state.unlockedStickers.slice(),
   backpack:state.backpack.map(x=>({shop:x.shop.id,item:x.shop.items.indexOf(x.item),uid:x.uid})).filter(x=>x.item>=0),
   octopus:state.octopus,hintLevel:state.hintLevel,hintStreak:state.hintStreak,
@@ -2233,6 +2347,12 @@ function profileSnapshot(){
   stats:JSON.parse(JSON.stringify(state.stats)),
   settings:{lang:state.lang,diff:state.diff,mode:state.mode,calm:state.calm,slow:state.slow,triple:state.triple,muted:state.muted,speechMuted:!!state.speechMuted,sfxVolume:state.sfxVolume,voiceVolume:state.voiceVolume,letterSpacing:state.letterSpacing,lineSpacing:state.lineSpacing},
   savedAt:Date.now()};
+ /* v2.1 per-child data: keep it through early saves before the v2.1
+    extension script has loaded, otherwise a reload would wipe it. */
+ if(state.v21)data.v21=JSON.parse(JSON.stringify(state.v21));
+ else{const p=(typeof profiles!=="undefined"&&profiles.find(x=>x.id===activeProfileId))||null;
+  if(p&&p.data&&p.data.v21)data.v21=p.data.v21}
+ return data;
 }
 function resetChildState(){
  state.stars=0;state.level=1;state.spirit=0;state.unlockedSpirits=[0];state.unlockedStickers=[];
@@ -3102,48 +3222,7 @@ $("worksheetDownload").onclick=()=>{
   ".font-black{font-weight:900}.font-bold{font-weight:700}.text-center{text-align:center}.text-3xl{font-size:1.85rem}"+
   ".text-slate-500{color:#64748b}.text-sm{font-size:.88rem}.flex{display:flex}.flex-wrap{flex-wrap:wrap}.gap-3{gap:.75rem}"+
   ".mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}h2,p{margin:0}"+
-  "</style></head><body>"+worksheetHTML(true)+"
-<!-- update-check:start -->
-<script>
-(function(){try{
-var CUR="2.0.0",REPO="matthewksc1219/happy-mini-mall",REMOTE=0;
-var K="uc2_"+REPO.replace(/\W/g,"_");
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
-function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}
-var l=(document.documentElement.lang||"").toLowerCase();if(l.indexOf("en")===0)return"en";if(l.indexOf("hans")>-1||l==="zh-cn")return"zh-Hans";return"zh-Hant"}
-var T={"zh-Hant":{t:"有新版本",u:"立即更新",l:"稍後提醒",s:"跳過此版",c:"關閉",f:"檢查頻率",d:"每日",w:"每週",o:"關閉檢查"},
-"zh-Hans":{t:"有新版本",u:"立即更新",l:"稍后提醒",s:"跳过此版",c:"关闭",f:"检查频率",d:"每日",w:"每周",o:"关闭检查"},
-"en":{t:"New version available",u:"Update now",l:"Remind me later",s:"Skip this version",c:"Close",f:"Check frequency",d:"Daily",w:"Weekly",o:"Off"}};
-function cmp(a,b){a=a.replace(/^v/,"").split(".").map(Number);b=b.replace(/^v/,"").split(".").map(Number);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0}
-function show(info){if(document.getElementById("uc2-banner"))return;var L=lang(),t=T[L];
-var notes=(info.notes&&(info.notes[L]||info.notes["zh-Hant"]))||"";
-var bar=document.createElement("div");bar.id="uc2-banner";bar.setAttribute("role","status");bar.setAttribute("aria-live","polite");
-bar.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#123332;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px;line-height:1.5;max-width:720px;margin:0 auto";
-function btn(label,fn,primary){var b=document.createElement("button");b.textContent=label;b.style.cssText="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.5);cursor:pointer;font-size:16px;"+(primary?"background:#f59e0b;color:#111;border-color:transparent;font-weight:700":"background:transparent;color:#fff");b.onclick=fn;return b}
-var head=document.createElement("div");head.style.cssText="font-weight:700;font-size:18px";head.textContent="🔔 "+t.t+" v"+info.version;
-var body=document.createElement("div");body.textContent=notes;body.style.margin="4px 0 10px";
-var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
-row.appendChild(btn(t.u,function(){if(info.url&&REMOTE){window.open(info.url,"_blank","noopener")}else{location.reload()}},true));
-row.appendChild(btn(t.l,function(){ls("_snooze",String(Date.now()+7*864e5));bar.remove()}));
-row.appendChild(btn(t.s,function(){ls("_skip",info.version);bar.remove()}));
-var freq=ls("_freq")||"daily";
-var fb=btn(t.f+": "+(freq==="weekly"?t.w:freq==="off"?t.o:t.d),function(){var n=freq==="daily"?"weekly":freq==="weekly"?"off":"daily";ls("_freq",n);fb.textContent=t.f+": "+(n==="weekly"?t.w:n==="off"?t.o:t.d);freq=n});
-row.appendChild(fb);
-row.appendChild(btn("✕ "+t.c,function(){bar.remove()}));
-bar.appendChild(head);if(notes)bar.appendChild(body);bar.appendChild(row);document.body.appendChild(bar)}
-function check(){var freq=ls("_freq")||"daily";if(freq==="off")return;
-var last=+ls("_last")||0,span=freq==="weekly"?7*864e5:864e5;if(Date.now()-last<span)return;
-var urls=[];if(location.protocol==="http:"||location.protocol==="https:")urls.push("version.json");
-if(!urls.length)return;ls("_last",String(Date.now()));
-(function next(i){if(i>=urls.length)return;fetch(urls[i],{cache:"no-store",credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(info){
-if(!info||!info.version||cmp(info.version,CUR)<=0)return;
-if(ls("_skip")===info.version)return;if(Date.now()<(+ls("_snooze")||0))return;show(info)}).catch(function(){next(i+1)})})(0)}
-window.UpdateCheck={checkNow:function(){ls("_last","0");check()},setFrequency:function(f){ls("_freq",f)},current:CUR};
-setTimeout(check,2500);
-}catch(e){}})();
-</script>
-<!-- update-check:end -->
-</body></html>";
+  "</style></head><body>"+worksheetHTML(true)+"</body></html>";
  const blob=new Blob([html],{type:"text/html"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="happy-mini-mall-worksheet.html";
@@ -3511,7 +3590,7 @@ applyReadingSpacing();applyVolumes();setClassroom(false);applyI18n();
    agent they configured. Keys: sessionStorage by default, localStorage only
    if parent ticks remember; separate store stripped from progress export. */
 "use strict";
-const APP_VERSION="2.0.0";
+const APP_VERSION="2.1.0";
 const AI_STORE_KEY="happy-mini-mall-ai-agents-v1";
 const clamp100=v=>Math.max(0,Math.min(100,Math.round(v)));
 const diffName=d=>["🌱 K1–K2","🛒 K3–P1","🧮 P2–P3"][d-1];
@@ -3764,7 +3843,7 @@ function renderAiCard(){
   :L3("→ 表現大致穩定","→ 表现大致稳定","→ Steady progress");
  card.innerHTML=`
   <h3 class="text-2xl font-black">${uiIcon("sparkle")}${L3("AI 學習分析（家長／老師專用）","AI 学习分析（家长／老师专用）","AI Learning Analysis (parents / teachers)")}</h3>
-  <p class="font-bold text-slate-600 mt-1">${L3("本機分析：唔使 Key、離線照用、數據唔離開裝置。兒童介面冇 AI 入口；核心遊戲零外部請求，只有家長主動用下面雲端 Agent 先會連外。","本机分析：不用 Key、离线照用、数据不离开设备。儿童界面没有 AI 入口；核心游戏零外部请求，只有家长主动用下面云端 Agent 才会连外。","On-device analysis: no key needed, works offline, data stays on this device. No AI entry in the child screens; core play makes zero external requests — only a parent using a cloud agent below connects out.")}</p>
+  <p class="font-bold text-slate-600 mt-1">${L3("本機分析：唔使 Key、離線照用、數據唔離開裝置。兒童介面冇 AI 入口；核心遊戲離線可用；有網絡且非護眼專注模式時，程式會自動檢查同源 version.json，唔傳送學童資料；雲端 Agent 只會喺家長主動使用時連外。","本机分析：不用 Key、离线照用、数据不离开设备。儿童界面没有 AI 入口；核心游戏离线可用；有网络且非护眼专注模式时，程序会自动检查同源 version.json，不传送学童资料；云端 Agent 只会在家长主动使用时连外。","On-device analysis: no key needed, works offline, data stays on this device. No AI entry in the child screens; core play works offline; when online and not in calm mode, the app automatically checks same-origin version.json without sending child data, and cloud agents connect out only when a parent uses them.")}</p>
   <h4 class="font-black text-lg mt-4">${uiIcon("target")}${L3("六項能力地圖（本機分析）","六项能力地图（本机分析）","Six-skill map (on-device)")} · ${trendText}</h4>
   <div class="ability-grid mt-3">${m.defs.map(d=>`
    <div class="ability-box">
@@ -3948,7 +4027,7 @@ function renderAboutCard(){
    <li>${L3("加入後用商場遮陽棚＋硬幣圖示開啟；進度仍只存呢部裝置。","加入后用商场遮阳棚＋硬币图示开启；进度仍只存这台设备。","Opens with the mall-awning + coin icon; progress still stays on this device.")}</li>
   </ul>
   <div class="flex flex-wrap gap-3 mt-3"><button id="installBtn" class="jelly bg-sky-100 rounded-full px-5 py-3 font-black hidden">${uiIcon("home")}${L3("安裝到主畫面","安装到主画面","Install to Home Screen")}</button></div>
-  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：新增本機 AI 學習分析（六項能力地圖、下一步推薦、一分鐘週報）、可選自帶 AI Agent（5 槽、本地／免費優先、私隱預覽）、三語介面補齊、產品比較與平台建議、PWA 圖示與加入主畫面引導；保留全部原有玩法，舊進度自動遷移，永不賣廣告。","更新摘要：新增本机 AI 学习分析（六项能力地图、下一步推荐、一分钟周报）、可选自带 AI Agent（5 槽、本地／免费优先、私隐预览）、三语界面补齐、产品比较与平台建议、PWA 图示与加入主画面引导；保留全部原有玩法，旧进度自动迁移，永不卖广告。","What's new: on-device AI learning analysis (six-skill map, next-step recommendation, one-minute weekly report), optional bring-your-own AI agents (5 slots, local/free first, privacy preview), complete trilingual UI, product comparison and platform advice, PWA icon and home-screen guide. All existing play kept, old progress migrates automatically, never any ads.")}</p>`;
+  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：新增溫和新版本提示、生活遷移任務、AI 一鍵針對練習與找續變體、親子合作、課堂試點、開關掃描／停留選擇／高對比／字體三檔、備份提醒與還原差異預覽、教學中心及節日市集；保留本機 AI 分析、全部原有玩法同舊進度，永不賣廣告。","更新摘要：新增温和新版本提示、生活迁移任务、AI 一键针对练习与找零变体、亲子合作、课堂试点、开关扫描／停留选择／高对比／字体三档、备份提醒与还原差异预览、教学中心及节日市集；保留本机 AI 分析、全部原有玩法和旧进度，永不卖广告。","What's new: gentle update prompts, real-life transfer tasks, one-tap AI targeted practice with change variants, parent-child co-op, classroom pilot tools, switch scanning / dwell selection / high contrast / three font sizes, backup reminders with restore diff preview, a teaching centre and festival market. On-device AI analysis, all existing play and old progress are kept; never any ads.")}</p>`;
  card.open=wasOpen;
  const ib=$("installBtn");
  if(window.__hmmInstallPrompt){ib.classList.remove("hidden");
@@ -4032,6 +4111,2314 @@ renderParent=function(){_v2RenderParent();renderAiCard();renderAboutCard()};
   const ib=$("installBtn");if(ib)ib.classList.remove("hidden")});
 })();
 applyI18n();
+</script>
+<script>
+/* ================= v2.1.0 extension =================
+   Adds update prompts, real-life transfer, targeted practice, co-op play,
+   classroom pilot tools, advanced accessibility, backup safeguards,
+   a teaching centre and festival market. Existing play, profiles and
+   progress migration remain intact; new per-child data lives in profile.v21. */
+"use strict";
+const V21_UPDATE_KEY="happy-mini-mall-update-v1";
+const v21Clone=o=>JSON.parse(JSON.stringify(o==null?null:o));
+const v21Num=(v,fallback)=>Number.isFinite(v)?v:(fallback||0);
+const v21Int=(v,fallback)=>Math.max(0,Math.floor(v21Num(v,fallback||0)));
+const v21Name=names=>names[state.lang]||names.yue||"";
+function v21Speak(yue,cmn,en){speak(L3(yue,cmn,en))}
+function v21Default(preserve){
+ preserve=preserve||{};
+ return{
+  version:1,
+  life:{homeDone:0,priceDone:0,budgetDone:0,lastAt:0},
+  coop:{rounds:0,badges:[],praiseCards:[],lastRole:"customer"},
+  pilot:null,
+  festival:{active:null,completed:{},badges:[]},
+  a11y:Object.assign({scan:false,scanSpeed:2000,dwell:false,dwellMs:1200,contrast:false,font:1},preserve.a11y||{}),
+  backup:{lastExportAt:0,reminderSnoozedUntil:0},
+  guideSeen:!!preserve.guideSeen,
+  targeted:{history:[],pendingVariant:null,consolidated:0},
+  starDays:{}
+ };
+}
+function v21Sanitize(raw,preserve){
+ const base=v21Default(preserve);
+ if(!raw||typeof raw!=="object")return base;
+ const out=base;
+ if(raw.life&&typeof raw.life==="object"){
+  out.life.homeDone=v21Int(raw.life.homeDone);out.life.priceDone=v21Int(raw.life.priceDone);
+  out.life.budgetDone=v21Int(raw.life.budgetDone);out.life.lastAt=v21Int(raw.life.lastAt);
+ }
+ if(raw.coop&&typeof raw.coop==="object"){
+  out.coop.rounds=v21Int(raw.coop.rounds);
+  out.coop.badges=Array.isArray(raw.coop.badges)?raw.coop.badges.filter(x=>typeof x==="string").slice(0,12):[];
+  out.coop.lastRole=raw.coop.lastRole==="clerk"?"clerk":"customer";
+  out.coop.praiseCards=(Array.isArray(raw.coop.praiseCards)?raw.coop.praiseCards:[])
+   .filter(x=>x&&typeof x.text==="string"&&x.text.trim())
+   .slice(-20).map(x=>({id:String(x.id||("praise"+Math.random().toString(36).slice(2,8))),
+    text:x.text.slice(0,500),at:v21Int(x.at),role:x.role==="clerk"?"clerk":"customer"}));
+ }
+ if(raw.pilot&&typeof raw.pilot==="object"&&[2,4,6].includes(raw.pilot.weeks)){
+  const p=raw.pilot;
+  out.pilot={weeks:p.weeks,startDate:typeof p.startDate==="string"?p.startDate:todayStr(),
+   startedAt:v21Int(p.startedAt),baseline:(p.baseline&&typeof p.baseline==="object")?v21Clone(p.baseline):null,
+   completedWeeks:Array.isArray(p.completedWeeks)?[...new Set(p.completedWeeks.filter(x=>Number.isInteger(x)&&x>=1&&x<=p.weeks))]:[],
+   feedback:(Array.isArray(p.feedback)?p.feedback:[]).filter(x=>x&&typeof x==="object").slice(-60).map(x=>({
+    at:v21Int(x.at),week:Math.min(p.weeks,Math.max(1,v21Int(x.week,1))),
+    difficulty:["easy","right","hard"].includes(x.difficulty)?x.difficulty:"right",
+    engagement:["engaged","rest"].includes(x.engagement)?x.engagement:"engaged"}))};
+ }
+ if(raw.festival&&typeof raw.festival==="object"){
+  out.festival.active=["newyear","midautumn","christmas"].includes(raw.festival.active)?raw.festival.active:null;
+  out.festival.completed=(raw.festival.completed&&typeof raw.festival.completed==="object")?v21Clone(raw.festival.completed):{};
+  out.festival.badges=Array.isArray(raw.festival.badges)?raw.festival.badges.filter(x=>typeof x==="string").slice(0,12):[];
+ }
+ if(raw.a11y&&typeof raw.a11y==="object"){
+  out.a11y.scan=!!raw.a11y.scan;out.a11y.dwell=!!raw.a11y.dwell;out.a11y.contrast=!!raw.a11y.contrast;
+  out.a11y.scanSpeed=[1200,2000,3200].includes(raw.a11y.scanSpeed)?raw.a11y.scanSpeed:2000;
+  out.a11y.dwellMs=[900,1200,1800].includes(raw.a11y.dwellMs)?raw.a11y.dwellMs:1200;
+  out.a11y.font=[1,2,3].includes(raw.a11y.font)?raw.a11y.font:1;
+ }
+ if(raw.backup&&typeof raw.backup==="object"){
+  out.backup.lastExportAt=v21Int(raw.backup.lastExportAt);
+  out.backup.reminderSnoozedUntil=v21Int(raw.backup.reminderSnoozedUntil);
+ }
+ out.guideSeen=!!raw.guideSeen||out.guideSeen;
+ if(raw.targeted&&typeof raw.targeted==="object"){
+  out.targeted.history=(Array.isArray(raw.targeted.history)?raw.targeted.history:[])
+   .filter(x=>x&&typeof x==="object").slice(-20).map(x=>({
+    at:v21Int(x.at),abilityId:String(x.abilityId||""),type:String(x.type||""),
+    shopId:String(x.shopId||""),mode:x.mode==="clerk"?"clerk":"customer",
+    diff:[1,2,3].includes(x.diff)?x.diff:1,hint:[1,2,3].includes(x.hint)?x.hint:1,
+    before:Number.isFinite(x.before)?x.before:null,after:Number.isFinite(x.after)?x.after:null,
+    adjust:v21Int(x.adjust)}));
+  out.targeted.consolidated=v21Int(raw.targeted.consolidated);
+  const v=raw.targeted.pendingVariant;
+  if(v&&typeof v==="object"&&Number.isFinite(v.total)&&Number.isFinite(v.paid)&&v.paid>v.total){
+   out.targeted.pendingVariant={id:String(v.id||"variant"),createdAt:v21Int(v.createdAt),
+    originalTotal:v21Int(v.originalTotal),originalPaid:v21Int(v.originalPaid),originalChange:v21Int(v.originalChange),
+    total:v21Int(v.total),paid:v21Int(v.paid),change:v21Int(v.paid)-v21Int(v.total),
+    shopId:shopById(v.shopId)?v.shopId:"bakery",
+    itemEmoji:typeof v.itemEmoji==="string"?v.itemEmoji.slice(0,8):"🧺",
+    itemNames:(v.itemNames&&typeof v.itemNames==="object")?{yue:String(v.itemNames.yue||"商品"),cmn:String(v.itemNames.cmn||"商品"),en:String(v.itemNames.en||"Item")}:{yue:"商品",cmn:"商品",en:"Item"},
+    status:v.status==="done"?"done":"pending",attempts:v21Int(v.attempts),consolidatedAt:v21Int(v.consolidatedAt)};
+  }
+ }
+ if(raw.starDays&&typeof raw.starDays==="object"){
+  Object.keys(raw.starDays).slice(0,20).forEach(k=>{
+   if(typeof raw.starDays[k]==="string")out.starDays[k]=raw.starDays[k];
+  });
+ }
+ return out;
+}
+(function initV21State(){
+ let raw=null;
+ try{const p=activeProfile();raw=p&&p.data?p.data.v21:null}catch(e){}
+ const existingProgress=(state.stars||0)>0||((state.stats&&state.stats.tasksCompleted)||0)>0;
+ state.v21=v21Sanitize(raw,{guideSeen:existingProgress});
+})();
+/* Per-profile persistence without changing the v3 wrapper or old fields. */
+const _v21ProfileSnapshot=profileSnapshot;
+profileSnapshot=function(){
+ const data=_v21ProfileSnapshot();
+ data.v21=v21Clone(state.v21);
+ return data;
+};
+const _v21ResetChildState=resetChildState;
+resetChildState=function(){
+ const preserve=state.v21?{a11y:v21Clone(state.v21.a11y),guideSeen:state.v21.guideSeen}:{};
+ _v21ResetChildState();
+ state.v21=v21Default(preserve);
+};
+const _v21ApplyProfileData=applyProfileData;
+applyProfileData=function(data){
+ const preserve=state.v21?{a11y:v21Clone(state.v21.a11y),guideSeen:state.v21.guideSeen}:{};
+ const raw=data&&typeof data==="object"?data.v21:null;
+ const existingProgress=data&&((data.stars||0)>0||((data.stats&&data.stats.tasksCompleted)||0)>0);
+ _v21ApplyProfileData(data);
+ state.v21=v21Sanitize(raw,{a11y:preserve.a11y,guideSeen:preserve.guideSeen||existingProgress});
+ if(typeof applyV21A11y==="function")applyV21A11y();
+};
+function v21AwardStars(kind,amount){
+ const today=todayStr();
+ if(state.v21.starDays[kind]===today)return 0;
+ state.v21.starDays[kind]=today;
+ state.stars+=amount;
+ return amount;
+}
+function v21FinishActivity(type,extra){
+ logActivity(type,extra||{});
+ saveProgress();renderStatus();renderLobbyBanners();
+}
+const _v21ActivityText=activityText;
+activityText=function(a){
+ const shop=a.shopId?shopById(a.shopId):null;
+ const shopName=shop?nameOf(shop):"";
+ switch(a.type){
+  case "life-home":return L3("完成屋企小賣部任務","完成家里小卖部任务","Finished a home mini-shop task");
+  case "life-price":return L3("完成真超市價牌閱讀","完成真超市价牌阅读","Finished price-tag reading");
+  case "life-budget":return L3("完成預算購物","完成预算购物","Finished budget shopping");
+  case "coop":return L3("完成親子合作購物","完成亲子合作购物","Finished parent-child co-op shopping");
+  case "pay":return L3(`完成付款（${shopName}）`,`完成付款（${shopName}）`,`Finished paying (${shopName})`);
+  case "festival":{const fn={newyear:L3("農曆新年","农历新年","Lunar New Year"),midautumn:L3("中秋節","中秋节","Mid-Autumn Festival"),christmas:L3("聖誕","圣诞","Christmas")}[a.festivalId]||shopName;
+   return L3(`完成節日市集任務（${fn}）`,`完成节日市集任务（${fn}）`,`Finished a festival market task (${fn})`);}
+  case "targeted":return L3(`完成 AI 針對練習（${shopName}）`,`完成 AI 针对练习（${shopName}）`,`Finished AI targeted practice (${shopName})`);
+  case "change-variant":return L3("完成找續變體題，概念已鞏固","完成找零变体题，概念已巩固","Finished a change variant — concept consolidated");
+  case "pilot-feedback":return L3("記錄課堂試點快速回饋","记录课堂试点快速回馈","Recorded classroom pilot quick feedback");
+  default:return _v21ActivityText(a);
+ }
+};
+/* Targeted completions are written back into the ability map as evidence. */
+const _v21AbilityModel=abilityModel;
+abilityModel=function(){
+ const model=_v21AbilityModel();
+ const counts={};
+ (state.v21.targeted.history||[]).forEach(h=>{counts[h.abilityId]=(counts[h.abilityId]||0)+1});
+ if(state.v21.targeted.consolidated>0)counts.change=(counts.change||0)+state.v21.targeted.consolidated;
+ model.defs.forEach(d=>{
+  const count=counts[d.key]||0;
+  if(!count)return;
+  const bonus=Math.min(12,count*3);
+  d.evidence+=count;
+  d.score=d.score===null?Math.min(70,42+bonus):clamp100(d.score+bonus);
+  d.level=d.score<45?L3("起步中","起步中","Getting started"):d.score<70?L3("練習中","练习中","Practising")
+   :d.score<88?L3("幾熟練","比较熟练","Quite confident"):L3("好熟練","很熟练","Very confident");
+  d.confidence=d.evidence>=6?L3("證據充足","证据充足","Good evidence")
+   :d.evidence>=2?L3("證據一般","证据一般","Some evidence")
+   :L3("證據較少，玩多幾次會更準","证据较少，多玩几次会更准","Little evidence — play more for accuracy");
+  d.note+=" "+L3(`已完成 ${count} 次針對練習並回寫能力地圖。`,`已完成 ${count} 次针对练习并回写能力地图。`,`${count} targeted practice completion(s) written back to this map.`);
+ });
+ const scored=model.defs.filter(d=>d.score!==null);
+ if(scored.length){
+  model.weakest=scored.slice().sort((a,b)=>a.score-b.score)[0];
+  model.strongest=scored.slice().sort((a,b)=>b.score-a.score)[0];
+ }
+ return model;
+};
+function v21TargetedType(abilityId){
+ return {
+  coin:{id:"coin-shop",label:L3("認幣購物＋等值換錢","认币购物＋等值换钱","Coin shopping + equal money")},
+  count:{id:"count-shop",label:L3("逐枚點算付款","逐枚点算付款","Count each coin to pay")},
+  addition:{id:"addition-shop",label:L3("兩件商品加法付款","两件商品加法付款","Add two items and pay")},
+  change:{id:"change-shop",label:L3("店員數線找續","店员数线找零","Shopkeeper number-line change")},
+  octopus:{id:"octopus-shop",label:L3("八達通餘額與拍卡","八达通余额与拍卡","Octopus balance and tap")},
+  vocab:{id:"vocab-shop",label:L3("購物＋三語詞彙卡","购物＋三语词汇卡","Shopping + trilingual word cards")}
+ }[abilityId]||{id:"shop",label:L3("針對購物練習","针对购物练习","Targeted shopping practice")};
+}
+const _v21Recommendation=recommendation;
+recommendation=function(model){
+ const rec=_v21Recommendation(model);
+ const type=v21TargetedType(rec.ability.key);
+ rec.type=type.id;rec.typeLabel=type.label;
+ return rec;
+};
+function v21MoneyButtons(values,attr){
+ return values.map(v=>v<=10&&v!==10
+  ?`<button class="coin jelly c${v}" ${attr}="${v}" aria-label="$${v}"><span class="text-2xl leading-none">$${v}</span><small>${L3("香港","香港","HK")}</small>${dots(v)}</button>`
+  :`<button class="note jelly n${v}" ${attr}="${v}" aria-label="$${v}"><span class="note-band">HK$</span><span class="text-3xl">$${v}</span><small>${L3("港幣","港币","HKD")}</small></button>`).join("");
+}
+function v21TrayHTML(tray,attr){
+ return tray.length?tray.map((v,i)=>`<button class="tray-chip jelly" ${attr}="${i}" data-v="${v}" aria-label="${L3("拎走","拿走","Take out")} $${v}">$${v} ✕</button>`).join("")
+  :`<span class="font-bold text-slate-500 px-2">${L3("托盤仲係空嘅","托盘还是空的","The tray is empty")}</span>`;
+}
+function v21DenominationsFor(target){
+ return [1,2,5,10,20,50].filter(v=>v<=Math.max(10,target));
+}
+</script>
+<script>
+/* ---- v2.1 DOM: grouped entrances, two new views, three gentle modals ---- */
+function v21CreateDom(){
+ if($("lifeView"))return;
+ const moreGrid=document.querySelector(".lobby-more-grid");
+ if(moreGrid){
+  moreGrid.insertAdjacentHTML("beforeend",`
+   <button id="lifeBtn" class="jelly font-black rounded-full">${uiIcon("home")}<span id="lifeBtnLabel"></span></button>
+   <button id="coopBtn" class="jelly font-black rounded-full">${uiIcon("users")}<span id="coopBtnLabel"></span></button>
+   <button id="festivalBtn" class="jelly font-black rounded-full">${uiIcon("sparkle")}<span id="festivalBtnLabel"></span></button>
+   <button id="guideBtn" class="jelly font-black rounded-full">${uiIcon("book")}<span id="guideBtnLabel"></span></button>`);
+ }
+ const suggest=$("suggestBanner");
+ if(suggest)suggest.insertAdjacentHTML("afterend",'<div id="v21LobbyBanners"></div>');
+ const today=$("todayTask");
+ if(today)today.insertAdjacentHTML("afterend",'<div id="festivalDecorLobby"></div>');
+ const settings=$("settingsBar");
+ if(settings)settings.insertAdjacentHTML("beforeend",'<details class="v21-a11y" id="v21A11ySettings"></details>');
+ const aiCard=$("aiCard");
+ if(aiCard)aiCard.insertAdjacentHTML("afterend",'<div class="card mt-4 p-5" id="v21ParentCard"></div>');
+ const worksheet=$("worksheetView");
+ const views=`
+  <section id="lifeView" class="hidden">
+   <div class="flex items-center gap-3 mt-4 flex-wrap">
+    <button id="lifeBack" class="jelly bg-white rounded-full px-5 py-2 font-black">${uiIcon("back")}<span data-v21-back></span></button>
+    <h2 class="text-3xl font-black" id="lifeTitle"></h2>
+   </div>
+   <p class="font-bold text-slate-600 mt-2" id="lifeSub"></p>
+   <div class="v21-tabs" role="group" id="lifeTabs"></div>
+   <div id="lifePanel"></div>
+  </section>
+  <section id="festivalView" class="hidden">
+   <div class="flex items-center gap-3 mt-4 flex-wrap">
+    <button id="festivalBack" class="jelly bg-white rounded-full px-5 py-2 font-black">${uiIcon("back")}<span data-v21-back></span></button>
+    <h2 class="text-3xl font-black" id="festivalTitle"></h2>
+   </div>
+   <p class="font-bold text-slate-600 mt-2" id="festivalSub"></p>
+   <div id="festivalDecor"></div>
+   <div id="festivalGrid" class="v21-festival-grid"></div>
+   <div id="festivalPanel"></div>
+  </section>`;
+ if(worksheet)worksheet.insertAdjacentHTML("beforebegin",views);
+ else document.querySelector("main").insertAdjacentHTML("beforeend",views);
+ const successSuggest=$("successSuggest");
+ if(successSuggest)successSuggest.insertAdjacentHTML("beforebegin",
+  '<button id="successVariantBtn" class="jelly bg-amber-100 rounded-full px-5 py-3 font-black mt-4 hidden"></button>');
+ const copyCode=$("copyCodeBtn");
+ if(copyCode&&copyCode.parentElement){
+  copyCode.parentElement.insertAdjacentHTML("beforeend",
+   `<button id="shareBackupBtn" class="jelly bg-sky-100 rounded-full px-5 py-3 font-black">${uiIcon("save")}<span id="shareBackupLabel"></span></button>`);
+  copyCode.parentElement.insertAdjacentHTML("afterend",'<p id="shareBackupGuide" class="font-bold text-slate-600 mt-2"></p>');
+ }
+ document.body.insertAdjacentHTML("beforeend",`
+  <div id="updateModal" class="hidden fixed inset-0 z-50 modal-bg p-4 flex items-center justify-center" role="dialog" aria-modal="true">
+   <div class="card max-w-lg w-full p-6 popin v21-modal-card" id="updateModalCard"></div>
+  </div>
+  <div id="guideModal" class="hidden fixed inset-0 z-50 modal-bg p-4 flex items-center justify-center" role="dialog" aria-modal="true">
+   <div class="card max-w-lg w-full p-6 popin v21-modal-card" id="guideModalCard"></div>
+  </div>
+  <div id="variantModal" class="hidden fixed inset-0 z-50 modal-bg p-4 flex items-center justify-center" role="dialog" aria-modal="true">
+   <div class="card max-w-lg w-full p-6 popin v21-modal-card" id="variantModalCard"></div>
+  </div>
+  <button id="scanSelectBtn" type="button"></button>`);
+ $("lifeBtn").onclick=()=>openLife("home");
+ $("coopBtn").onclick=()=>openLife("coop");
+ $("festivalBtn").onclick=openFestival;
+ $("guideBtn").onclick=()=>openGuide(0);
+ $("lifeBack").onclick=()=>{showView("lobby");renderLobby();renderStatus();renderLobbyBanners();sfx.bubble()};
+ $("festivalBack").onclick=()=>{showView("lobby");renderLobby();renderStatus();renderLobbyBanners();sfx.bubble()};
+ $("successVariantBtn").onclick=()=>{$("successModal").classList.add("hidden");openVariant()};
+ $("shareBackupBtn").onclick=shareBackup;
+ ["exportBtn","copyCodeBtn"].forEach(id=>{
+  const b=$(id);if(b)b.addEventListener("click",()=>setTimeout(()=>markBackupDone(false),0));
+ });
+}
+function v21RenderStaticLabels(){
+ const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};
+ set("lifeBtnLabel",L3("生活小任務","生活小任务","Real-life tasks"));
+ set("coopBtnLabel",L3("親子合作模式","亲子合作模式","Parent-child co-op"));
+ set("festivalBtnLabel",L3("節日市集","节日市集","Festival market"));
+ set("guideBtnLabel",L3("教學中心／首次引導","教学中心／首次引导","Teaching centre / guide"));
+ set("lifeTitle",L3("生活小任務","生活小任务","Real-life Tasks"));
+ set("lifeSub",L3("將商場學到嘅嘢用返喺屋企同真超市。慢慢嚟，唔扣星，家長可以陪住做。",
+  "把商场学到的东西用回家和真超市。慢慢来，不扣星，家长可以陪着做。",
+  "Use mall skills at home and in a real supermarket. Take your time — no stars are taken away, and a grown-up can join in."));
+ set("festivalTitle",L3("節日市集","节日市集","Festival Market"));
+ set("festivalSub",L3("新年、中秋、聖誕全年都可以補玩，冇限時，獎勵永久保留。",
+  "新年、中秋、圣诞全年都可以补玩，没有限时，奖励永久保留。",
+  "Lunar New Year, Mid-Autumn and Christmas are open all year. No time limit; rewards are kept forever."));
+ document.querySelectorAll("[data-v21-back]").forEach(el=>el.textContent=L3("返回大廳","返回大厅","Back to lobby"));
+ set("shareBackupLabel",L3("用系統分享存入 Drive／OneDrive App","用系统分享存入 Drive／OneDrive App","Share to Drive / OneDrive app"));
+ set("shareBackupGuide",L3("撳上面按鈕後，喺系統分享表揀 Google Drive 或 OneDrive App 儲存。程式唔會收集密碼，亦唔會扮直連同步；裝置唔支援分享檔案時會改為下載。",
+  "点上面按钮后，在系统分享表选 Google Drive 或 OneDrive App 保存。程序不会收集密码，也不会假装直连同步；设备不支持分享文件时会改为下载。",
+  "Tap the button, then choose the Google Drive or OneDrive app in the system share sheet. The app never collects passwords and does not pretend to sync directly; if file sharing is unavailable it downloads instead."));
+ const scan=$("scanSelectBtn");
+ if(scan&&!scanCurrent)scan.textContent=L3("揀呢個","选这个","Choose this");
+}
+function v21RenderLobbyBanners(){
+ const box=$("v21LobbyBanners");if(!box)return;
+ const parts=[];
+ const variant=state.v21.targeted.pendingVariant;
+ if(variant&&variant.status==="pending"){
+  parts.push(`<div class="banner banner-yellow mt-3">🧮 ${L3(`有一題找續變體等你鞏固：買 $${variant.total}，客人畀 $${variant.paid}。答啱先算鞏固，唔扣星。`,
+   `有一题找零变体等你巩固：买 $${variant.total}，客人给 $${variant.paid}。答对才算巩固，不扣星。`,
+   `A change variant is ready: price $${variant.total}, customer pays $${variant.paid}. Answer it correctly to consolidate — no stars deducted.`)}
+   <button id="lobbyVariantBtn" class="jelly bg-emerald-500 text-white rounded-full px-5 py-2 font-black" style="margin-left:10px">${uiIcon("calc")}${L3("做變體題","做变体题","Try variant")}</button></div>`);
+ }
+ if(backupReminderDue()&&!state.calm){
+  parts.push(`<div class="banner banner-violet mt-3">💾 ${L3("家長小提示：好耐未備份進度。備份一次，換裝置都唔怕唔見星星同收藏。",
+   "家长小提示：很久未备份进度。备份一次，换设备也不怕不见星星和收藏。",
+   "Parent tip: progress has not been backed up for a while. One backup keeps stars and collections safe on a new device.")}
+   <span class="flex flex-wrap gap-2 mt-2">
+    <button id="lobbyBackupBtn" class="jelly bg-violet-500 text-white rounded-full px-5 py-2 font-black">${uiIcon("save")}${L3("去備份","去备份","Back up now")}</button>
+    <button id="lobbyBackupSnooze" class="jelly bg-white rounded-full px-5 py-2 font-black">${L3("7 日後再提我","7 日后再提醒我","Remind me in 7 days")}</button>
+   </span></div>`);
+ }
+ box.innerHTML=parts.join("");
+ const vb=$("lobbyVariantBtn");if(vb)vb.onclick=openVariant;
+ const bb=$("lobbyBackupBtn");if(bb)bb.onclick=()=>{
+  if(state.locked)return;renderParent();showView("parent");
+  setTimeout(()=>{const el=$("v21BackupSection");if(el){el.open=true;el.scrollIntoView({behavior:state.calm?"auto":"smooth",block:"start"})}},60);
+ };
+ const bs=$("lobbyBackupSnooze");if(bs)bs.onclick=()=>{
+  state.v21.backup.reminderSnoozedUntil=Date.now()+7*86400000;saveProgress();v21RenderLobbyBanners();sfx.bubble();
+ };
+ renderFestivalDecor();
+}
+function v21UpdateSuccessVariantButton(){
+ const b=$("successVariantBtn");if(!b)return;
+ const variant=state.v21.targeted.pendingVariant;
+ const show=variant&&variant.status==="pending";
+ b.classList.toggle("hidden",!show);
+ if(show)b.innerHTML=uiIcon("calc")+L3(`做找續變體題：$${variant.total} → $${variant.paid}`,
+  `做找零变体题：$${variant.total} → $${variant.paid}`,
+  `Try change variant: $${variant.total} → $${variant.paid}`);
+}
+
+/* ---- Gentle same-origin update check (version.json) ---- */
+let v21UpdateInfo=null;
+let v21UpdateStatusMsg="";
+function compareVersions(a,b){
+ const pa=String(a||"0").split(".").map(x=>parseInt(x,10)||0);
+ const pb=String(b||"0").split(".").map(x=>parseInt(x,10)||0);
+ for(let i=0;i<Math.max(pa.length,pb.length);i++){
+  if((pa[i]||0)!==(pb[i]||0))return (pa[i]||0)>(pb[i]||0)?1:-1;
+ }
+ return 0;
+}
+function updatePrefs(){
+ try{return JSON.parse(localStorage.getItem(V21_UPDATE_KEY)||"{}")||{}}catch(e){return{}}
+}
+function saveUpdatePrefs(prefs){
+ try{localStorage.setItem(V21_UPDATE_KEY,JSON.stringify(prefs))}catch(e){}
+}
+function updateNotesText(data){
+ const notes=data&&(data.notes||data.changelog||data.message);
+ if(Array.isArray(notes))return notes.map(x=>typeof x==="string"?x:(x&&x[state.lang])||"").filter(Boolean).join("\n");
+ if(notes&&typeof notes==="object")return String(notes[state.lang]||notes.yue||notes.en||"");
+ return typeof notes==="string"?notes:"";
+}
+function shouldShowUpdate(data,prefs,now,manual){
+ if(!data||typeof data.version!=="string")return false;
+ if(compareVersions(data.version,APP_VERSION)<=0)return false;
+ if(manual)return true;
+ prefs=prefs||{};now=now||Date.now();
+ if(prefs.skippedVersion===data.version)return false;
+ if(prefs.remindAfter&&now<prefs.remindAfter)return false;
+ return true;
+}
+function showUpdatePrompt(data){
+ v21UpdateInfo={version:String(data.version),notes:updateNotesText(data)};
+ const card=$("updateModalCard");if(!card)return;
+ card.innerHTML=`
+  <div class="text-center">
+   <div class="text-6xl" aria-hidden="true">🎈</div>
+   <h3 class="text-3xl font-black mt-2">${L3("有新版本啦","有新版本啦","A new version is ready")}</h3>
+   <p class="font-black text-lg mt-2">${L3("目前版本","目前版本","Current version")} v${APP_VERSION} → ${L3("新版本","新版本","New version")} v${esc(v21UpdateInfo.version)}</p>
+  </div>
+  ${v21UpdateInfo.notes?`<div class="banner banner-violet mt-4" style="white-space:pre-wrap">${esc(v21UpdateInfo.notes)}</div>`
+   :`<p class="font-bold text-slate-600 mt-3 text-center">${L3("更新內容由家長決定幾時安裝，唔會強制，進度會保留喺呢部裝置。",
+     "更新内容由家长决定何时安装，不会强制，进度会保留在这台设备。",
+     "A grown-up chooses when to update. It is never forced, and progress stays on this device.")}</p>`}
+  <div class="v21-actions" style="justify-content:center">
+   <button id="updateNowBtn" class="v21-primary jelly">${uiIcon("refresh")}${L3("立即更新／重新載入","立即更新／重新载入","Update / reload now")}</button>
+   <button id="updateLaterBtn" class="v21-secondary jelly">${uiIcon("clock")}${L3("稍後提醒","稍后提醒","Remind me later")}</button>
+   <button id="updateSkipBtn" class="v21-secondary jelly">${L3("跳過此版","跳过此版","Skip this version")}</button>
+  </div>`;
+ $("updateModal").classList.remove("hidden");
+ $("updateNowBtn").onclick=()=>{try{location.reload()}catch(e){}};
+ $("updateLaterBtn").onclick=()=>{
+  const prefs=updatePrefs();prefs.remindAfter=Date.now()+24*3600000;saveUpdatePrefs(prefs);
+  $("updateModal").classList.add("hidden");sfx.bubble();
+ };
+ $("updateSkipBtn").onclick=()=>{
+  const prefs=updatePrefs();prefs.skippedVersion=v21UpdateInfo.version;saveUpdatePrefs(prefs);
+  $("updateModal").classList.add("hidden");sfx.bubble();
+ };
+}
+async function checkForUpdates(options){
+ options=options||{};
+ const manual=!!options.manual;
+ if(state.calm){
+  v21UpdateStatusMsg=L3("護眼專注模式唔會自動檢查或彈出更新提示。關閉專注模式後可再檢查。",
+   "护眼专注模式不会自动检查或弹出更新提示。关闭专注模式后可再检查。",
+   "Calm mode never checks or pops up update prompts. Turn calm mode off to check again.");
+  return{status:"calm"};
+ }
+ if(typeof navigator!=="undefined"&&navigator.onLine===false){
+  v21UpdateStatusMsg=L3("而家離線，唔會檢查更新，亦唔會騷擾你。核心遊戲照常玩。",
+   "现在离线，不会检查更新，也不会打扰你。核心游戏照常玩。",
+   "Offline now, so no update check and no interruption. Core play works as usual.");
+  return{status:"offline"};
+ }
+ if(!manual&&typeof document!=="undefined"&&document.hidden)return{status:"hidden"};
+ const prefs=updatePrefs();
+ try{
+  const fetchFn=options.fetchFn||fetch;
+  const res=await fetchFn("version.json",{cache:"no-store",headers:{Accept:"application/json"}});
+  prefs.lastCheckAt=Date.now();saveUpdatePrefs(prefs);
+  if(!res||!res.ok){
+   v21UpdateStatusMsg=L3("暫時未有新版本資料，唔緊要，照常玩就得。",
+    "暂时未有新版本资料，没关系，照常玩就可以。",
+    "No update information available right now. Carry on playing as usual.");
+   return{status:"missing"};
+  }
+  const data=await res.json();
+  if(!data||typeof data.version!=="string"||compareVersions(data.version,APP_VERSION)<=0){
+   v21UpdateStatusMsg=L3(`✅ 已係最新版本 v${APP_VERSION}。`,`✅ 已是最新版本 v${APP_VERSION}。`,`✅ Already on the latest version, v${APP_VERSION}.`);
+   return{status:"current",data};
+  }
+  if(!shouldShowUpdate(data,prefs,Date.now(),manual)){
+   v21UpdateStatusMsg=L3(`有新版本 v${data.version}，已按你之前選擇稍後提醒或跳過。`,
+    `有新版本 v${data.version}，已按你之前选择稍后提醒或跳过。`,
+    `Version v${data.version} is available; your earlier later/skip choice is being respected.`);
+   return{status:"deferred",data};
+  }
+  const modalOpen=[...document.querySelectorAll(".modal-bg")].some(el=>!el.classList.contains("hidden"));
+  if(!manual&&(modalOpen||!["lobby","parent"].includes(state.view))){
+   v21UpdateStatusMsg=L3(`有新版本 v${data.version}，會等你返到大廳或家長區先溫和提示，唔打斷而家嘅任務。`,
+    `有新版本 v${data.version}，会等你回到大厅或家长区才温和提示，不打断现在的任务。`,
+    `Version v${data.version} is available; the gentle prompt will wait until the lobby or parent area so it does not interrupt the current task.`);
+   setTimeout(()=>checkForUpdates(),60000);
+   return{status:"deferred-context",data};
+  }
+  showUpdatePrompt(data);
+  v21UpdateStatusMsg=L3(`有新版本 v${data.version}，已顯示溫和提示。`,
+   `有新版本 v${data.version}，已显示温和提示。`,
+   `Version v${data.version} is available; a gentle prompt is showing.`);
+  return{status:"available",data};
+ }catch(e){
+  /* Offline, file://, missing version.json or blocked request: stay silent. */
+  v21UpdateStatusMsg=L3("暫時檢查唔到更新，唔緊要，照常玩就得。",
+   "暂时检查不到更新，没关系，照常玩就可以。",
+   "Could not check for updates right now. Carry on playing as usual.");
+  return{status:"silent-error"};
+ }
+}
+function scheduleUpdateChecks(){
+ setTimeout(()=>checkForUpdates(),2500);
+ setInterval(()=>checkForUpdates(),6*3600000);
+ document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible")return;
+  const prefs=updatePrefs();
+  if(!prefs.lastCheckAt||Date.now()-prefs.lastCheckAt>6*3600000)checkForUpdates();
+ });
+}
+</script>
+<script>
+/* ---- AI one-tap targeted practice + change variant consolidation ---- */
+let targetedSession=null;
+let variantTray=[];
+let variantFeedback="";
+function chooseTargetedMission(rec){
+ const shop=rec.shop;
+ const count=rec.diff===1?1:2;
+ const combos=[];
+ if(count===1)shop.items.forEach((it,i)=>combos.push([i]));
+ else for(let i=0;i<shop.items.length;i++)for(let j=i+1;j<shop.items.length;j++)combos.push([i,j]);
+ const scored=combos.map(items=>{
+  const total=items.reduce((sum,i)=>sum+priceFor(shop.items[i],i,rec.diff,state.level),0);
+  let score=Math.random();
+  const abilityId=rec.ability.key;
+  if(abilityId==="coin"||abilityId==="count")score+=total<=5?4:total<=10?2:0;
+  if(abilityId==="addition")score+=total>=10?4:total>=7?2:0;
+  if(abilityId==="change"){
+   const paid=[10,20,50].find(v=>v>total)||50;
+   score+=paid-total>=2&&paid-total<=20?4:0;
+  }
+  if(abilityId==="octopus")score+=total<=state.octopus?4:0;
+  if(abilityId==="vocab"){
+   items.forEach(i=>{
+    const itemId=itemKey(shop.id,i);
+    if(vocabDue(itemId))score+=5;
+    if(state.vocabFav.includes(itemId))score+=2;
+    if(!state.vocabLearned.includes(itemId))score+=1;
+   });
+  }
+  return{items,total,score};
+ }).sort((a,b)=>b.score-a.score);
+ return scored[0]?scored[0].items:[0];
+}
+function startTargetedPractice(rec){
+ rec=rec||recommendation(abilityModel());
+ const mission=chooseTargetedMission(rec);
+ targetedSession={
+  id:"targeted"+Date.now().toString(36),abilityId:rec.ability.key,type:rec.type,
+  typeLabel:rec.typeLabel,shopId:rec.shop.id,mode:rec.mode,diff:rec.diff,hint:rec.hint,
+  items:mission.slice(),before:rec.ability.score,startedAt:Date.now()
+ };
+ state.mode=rec.mode;state.diff=rec.diff;state.hintLevel=rec.hint;state.hint=rec.hint<3;
+ state.assigned={shopId:rec.shop.id,mode:rec.mode,diff:rec.diff,items:mission.slice(),
+  date:todayStr(),done:false,createdAt:Date.now()};
+ logActivity("assigned-set",{shopId:rec.shop.id});
+ saveProgress();applyI18n();
+ startAssignedTask();
+ if(rec.ability.key==="octopus"){
+  state.payMethod="octopus";renderPayment();setShopStage("pick");
+ }
+ const instruction={
+  coin:L3("針對練習：逐枚認幣付款，完成後可再玩等值換錢。","针对练习：逐枚认币付款，完成后可再玩等值换钱。","Targeted practice: recognise each coin as you pay; equal-money game is a good extra."),
+  count:L3("針對練習：逐枚大聲數，慢慢放入托盤。","针对练习：逐枚大声数，慢慢放进托盘。","Targeted practice: count each coin out loud as it goes in the tray."),
+  addition:L3("針對練習：先估兩件合共幾多，再放入托盤。","针对练习：先估两件合共多少，再放进托盘。","Targeted practice: estimate the two-item total before using the tray."),
+  change:L3("針對練習：用數線由售價數上去到客人畀嘅金額。","针对练习：用数线从售价数上去到客人给的金额。","Targeted practice: count up on the number line from price to amount paid."),
+  octopus:L3("針對練習：先講八達通餘額，買齊後拍卡付款。","针对练习：先说八达通余额，买齐后拍卡付款。","Targeted practice: say the Octopus balance first, then tap to pay."),
+  vocab:L3("針對練習：每件商品可開詞彙卡，三語讀一次。","针对练习：每件商品可开词汇卡，三语读一次。","Targeted practice: open each word card and read it in three languages.")
+ }[rec.ability.key];
+ if(instruction)setTimeout(()=>speak(instruction),350);
+}
+function injectTargetedPracticeButton(){
+ const card=$("aiCard");if(!card||$("aiTargetedBtn"))return;
+ const banner=card.querySelector(".banner.banner-green");
+ if(!banner)return;
+ const rec=recommendation(abilityModel());
+ const wrap=document.createElement("div");
+ wrap.className="mt-4";
+ wrap.style.borderTop="2px solid rgba(20,83,45,.18)";
+ wrap.style.paddingTop="14px";
+ wrap.innerHTML=`
+  <p><strong>🎯 ${L3("一鍵針對練習","一键针对练习","One-tap targeted practice")}</strong>：
+   ${esc(rec.typeLabel)} · ${rec.shop.emoji} ${esc(nameOf(rec.shop))} ·
+   ${rec.mode==="clerk"?I18N[state.lang].clerk:I18N[state.lang].customer} ·
+   ${diffName(rec.diff)} · ${L3("提示","提示","Hints")}：${hintName(rec.hint)}</p>
+  <p style="font-weight:700" class="mt-1">${L3("撳一次即生成對應店舖、難度、提示階級同題型；完成後會回寫能力地圖，家長可喺下面「針對練習紀錄」睇前後分數。",
+   "点一次即生成对应店铺、难度、提示级别和题型；完成后会回写能力地图，家长可在下面「针对练习记录」看前后分数。",
+   "One tap generates the shop, level, hint stage and task type. Completion is written back to the ability map; parents can see before/after scores in the targeted-practice record below.")}</p>
+  <div class="flex flex-wrap gap-3 mt-3">
+   <button id="aiTargetedBtn" class="jelly bg-emerald-500 text-white rounded-full px-5 py-3 font-black">${uiIcon("target")}${L3("一鍵生成針對練習","一键生成针对练习","Generate targeted practice")}</button>
+   ${state.v21.targeted.pendingVariant&&state.v21.targeted.pendingVariant.status==="pending"
+    ?`<button id="aiVariantBtn" class="jelly bg-amber-100 rounded-full px-5 py-3 font-black">${uiIcon("calc")}${L3("做找續變體題","做找零变体题","Do change variant")}</button>`:""}
+  </div>`;
+ banner.appendChild(wrap);
+ $("aiTargetedBtn").onclick=()=>startTargetedPractice(rec);
+ const vb=$("aiVariantBtn");if(vb)vb.onclick=openVariant;
+}
+function recordTargetedCompletion(ctx){
+ if(!targetedSession)return false;
+ const s=targetedSession;
+ const matches=s.shopId===ctx.shopId&&s.mode===ctx.mode&&s.diff===ctx.diff&&
+  s.items.every(i=>ctx.mission.includes(i));
+ if(!matches)return false;
+ const model=abilityModel();
+ const ability=model.defs.find(d=>d.key===s.abilityId);
+ const record={at:Date.now(),abilityId:s.abilityId,type:s.type,shopId:s.shopId,mode:s.mode,
+  diff:s.diff,hint:s.hint,before:s.before,after:ability?ability.score:null,adjust:ctx.adjust};
+ state.v21.targeted.history.push(record);
+ state.v21.targeted.history=state.v21.targeted.history.slice(-20);
+ targetedSession=null;
+ logActivity("targeted",{shopId:s.shopId,mode:s.mode});
+ saveProgress();
+ const note=L3(`🎯 針對練習完成，已回寫能力地圖${record.before!==null&&record.after!==null?`（${record.before} → ${record.after} 分）`:""}。`,
+  `🎯 针对练习完成，已回写能力地图${record.before!==null&&record.after!==null?`（${record.before} → ${record.after} 分）`:""}。`,
+  `🎯 Targeted practice complete and written back to the ability map${record.before!==null&&record.after!==null?` (${record.before} → ${record.after})`:""}.`);
+ const successText=$("successText");
+ if(successText)successText.textContent+=" "+note;
+ return true;
+}
+function makeChangeVariant(original){
+ const candidates=[];
+ [10,20,50].forEach(paid=>{
+  for(let total=3;total<paid;total++){
+   const change=paid-total;
+   if(total===original.total||change===original.change)continue;
+   if(change<1||change>30)continue;
+   let score=Math.random();
+   if(paid===original.paid)score+=3;
+   if(Math.abs(total-original.total)>=2&&Math.abs(total-original.total)<=6)score+=2;
+   if(change>=2&&change<=15)score+=2;
+   candidates.push({total,paid,change,score});
+  }
+ });
+ candidates.sort((a,b)=>b.score-a.score);
+ const chosen=candidates[0]||{total:14,paid:20,change:6};
+ const otherShops=SHOPS.filter(s=>s.id!==original.shopId);
+ const shop=otherShops[Math.floor(Math.random()*otherShops.length)]||SHOPS[2];
+ const item=shop.items[Math.floor(Math.random()*shop.items.length)];
+ return{id:"variant"+Date.now().toString(36),createdAt:Date.now(),
+  originalTotal:original.total,originalPaid:original.paid,originalChange:original.change,
+  total:chosen.total,paid:chosen.paid,change:chosen.change,shopId:shop.id,
+  itemEmoji:item.emoji,itemNames:v21Clone(item.names),status:"pending",attempts:0,consolidatedAt:0};
+}
+function ensureVariantFromWrong(){
+ if(state.mode!=="clerk"||!state.shop||state.taskDone)return;
+ const original={total:state.total,paid:state.customerPaid,change:state.target,shopId:state.shop.id};
+ const pending=state.v21.targeted.pendingVariant;
+ if(pending&&pending.status==="pending"&&pending.originalTotal===original.total&&pending.originalPaid===original.paid){
+  pending.attempts=(pending.attempts||0)+1;
+ }else{
+  state.v21.targeted.pendingVariant=makeChangeVariant(original);
+ }
+ saveProgress();v21UpdateSuccessVariantButton();v21RenderLobbyBanners();
+}
+function openVariant(){
+ const variant=state.v21.targeted.pendingVariant;
+ if(!variant||variant.status!=="pending"){
+  v21Speak("暫時未有找續變體題，慢慢玩店員模式啦。","暂时未有找零变体题，慢慢玩店员模式吧。","No change variant right now. Enjoy shopkeeper mode at your own pace.");
+  return;
+ }
+ variantTray=[];variantFeedback="";
+ renderVariant();
+ $("variantModal").classList.remove("hidden");
+ sfx.bubble();
+}
+function renderVariant(){
+ const variant=state.v21.targeted.pendingVariant;
+ const card=$("variantModalCard");if(!card||!variant)return;
+ const shop=shopById(variant.shopId);
+ const sum=variantTray.reduce((a,b)=>a+b,0);
+ card.innerHTML=`
+  <button class="jelly bg-pink-100 rounded-full font-black close-modal" id="variantClose" aria-label="${L3("關閉","关闭","Close")}">✕ <span class="close-label">${L3("關閉","关闭","Close")}</span></button>
+  <h3 class="text-3xl font-black">${uiIcon("calc")}${L3("找續變體題","找零变体题","Change Variant")}</h3>
+  <p class="font-bold text-slate-600 mt-2">${L3("同一個「數上去」概念，換咗金額同情境。答啱呢題先算鞏固；答錯唔扣星，可以拎走錢再試。",
+   "同一个「数上去」概念，换了金额和情境。答对这题才算巩固；答错不扣星，可以拿走钱再试。",
+   "Same counting-up idea, new amounts and context. A correct answer consolidates the concept; mistakes never deduct stars and money can be taken back.")}</p>
+  <div class="banner banner-violet mt-4 text-center">
+   <div class="text-6xl" aria-hidden="true">${esc(variant.itemEmoji)}</div>
+   <p class="text-xl">${shop?shop.emoji+" "+esc(nameOf(shop))+" · ":""}${esc(v21Name(variant.itemNames))}</p>
+   <p class="text-2xl mt-1">${L3("售價","售价","Price")} $${variant.total} · ${L3("客人畀","客人给","Customer pays")} $${variant.paid}</p>
+   <p style="font-weight:800">${L3(`數上去：$${variant.total} ＋ 找錢 ？ ＝ $${variant.paid}`,
+    `数上去：$${variant.total} ＋ 找零 ？ ＝ $${variant.paid}`,
+    `Count up: $${variant.total} + change ? = $${variant.paid}`)}</p>
+  </div>
+  <p class="font-black mt-4">${L3("撳錢幣放入找續托盤","点钱币放进找零托盘","Tap money into the change tray")} · ${L3("托盤","托盘","Tray")} $${sum}</p>
+  <div class="v21-money-row">${v21MoneyButtons(v21DenominationsFor(variant.change),"data-variant-money")}</div>
+  <div class="v21-tray">${v21TrayHTML(variantTray,"data-variant-tray")}</div>
+  ${variantFeedback?`<div class="banner ${variant.status==="done"?"banner-green":"banner-yellow"} v21-feedback" aria-live="polite">${esc(variantFeedback)}</div>`:""}
+  <div class="v21-actions">
+   <button id="variantCheck" class="v21-primary jelly" ${variant.status==="done"?"disabled":""}>${uiIcon("check")}${L3("檢查找續","检查找零","Check change")}</button>
+   <button id="variantClear" class="v21-secondary jelly" ${variantTray.length?"":"disabled"}>${L3("清空托盤","清空托盘","Clear tray")}</button>
+   <button id="variantSpeak" class="v21-secondary jelly">${uiIcon("volume")}${L3("朗讀題目","朗读题目","Read aloud")}</button>
+  </div>`;
+ $("variantClose").onclick=()=>{$("variantModal").classList.add("hidden");stopSpeech();sfx.bubble()};
+ card.querySelectorAll("[data-variant-money]").forEach(b=>b.onclick=()=>{
+  if(variant.status==="done")return;
+  const v=+b.dataset.variantMoney;variantTray.push(v);
+  if(v<=10)sfx.coin();else sfx.note();
+  variantFeedback="";renderVariant();
+  const total=variantTray.reduce((a,x)=>a+x,0);
+  speak(L3(`加 ${v} 蚊，找續托盤總共 ${total} 蚊。`,`加 ${v} 元，找零托盘总共 ${total} 元。`,`Add ${v} dollars. Change tray total ${total} dollars.`));
+ });
+ card.querySelectorAll("[data-variant-tray]").forEach(b=>b.onclick=()=>{
+  variantTray.splice(+b.dataset.variantTray,1);variantFeedback="";sfx.bubble();renderVariant();
+ });
+ $("variantClear").onclick=()=>{variantTray=[];variantFeedback="";sfx.bubble();renderVariant()};
+ $("variantSpeak").onclick=()=>v21Speak(
+  `${v21Name(variant.itemNames)}售價 ${variant.total} 蚊，客人畀 ${variant.paid} 蚊，要找返幾多？由 ${variant.total} 數上去到 ${variant.paid}。`,
+  `${v21Name(variant.itemNames)}售价 ${variant.total} 元，客人给 ${variant.paid} 元，要找多少？从 ${variant.total} 数上去到 ${variant.paid}。`,
+  `The ${v21Name(variant.itemNames)} costs ${variant.total} dollars. The customer pays ${variant.paid} dollars. Count up from ${variant.total} to ${variant.paid}.`);
+ $("variantCheck").onclick=checkVariant;
+}
+function checkVariant(){
+ const variant=state.v21.targeted.pendingVariant;
+ if(!variant||variant.status==="done")return;
+ const sum=variantTray.reduce((a,b)=>a+b,0);
+ if(sum!==variant.change){
+  variant.attempts=(variant.attempts||0)+1;
+  state.stats.hintsUsed++;
+  variantFeedback=sum<variant.change
+   ?L3(`💛 就快得啦，仲差 $${variant.change-sum}。由 $${variant.total} 數上去到 $${variant.paid}，慢慢加。`,
+      `💛 快好了，还差 $${variant.change-sum}。从 $${variant.total} 数上去到 $${variant.paid}，慢慢加。`,
+      `💛 Nearly there — $${variant.change-sum} more. Count up from $${variant.total} to $${variant.paid}.`)
+   :L3(`💛 多咗 $${sum-variant.change}，可以拎走少少。由 $${variant.total} 數上去到 $${variant.paid}。`,
+      `💛 多了 $${sum-variant.change}，可以拿走一点。从 $${variant.total} 数上去到 $${variant.paid}。`,
+      `💛 That is $${sum-variant.change} too much. Take a little out and count up from $${variant.total} to $${variant.paid}.`);
+  saveProgress();renderVariant();speak(variantFeedback);
+  return;
+ }
+ variant.status="done";variant.consolidatedAt=Date.now();
+ state.v21.targeted.consolidated++;
+ const awarded=v21AwardStars("change-variant",2);
+ variantFeedback=L3(`🎉 答啱啦！$${variant.total} ＋ $${variant.change} ＝ $${variant.paid}，找續概念已鞏固。${awarded?"得到 2 粒星星。":""}`,
+  `🎉 答对啦！$${variant.total} ＋ $${variant.change} ＝ $${variant.paid}，找零概念已巩固。${awarded?"得到 2 颗星星。":""}`,
+  `🎉 Correct! $${variant.total} + $${variant.change} = $${variant.paid}. The change concept is consolidated.${awarded?" You earned 2 stars.":""}`);
+ logActivity("change-variant",{shopId:variant.shopId});
+ saveProgress();renderStatus();v21UpdateSuccessVariantButton();v21RenderLobbyBanners();
+ sfx.chord();renderVariant();speak(variantFeedback);
+ if(state.view==="parent")renderV21ParentCard();
+}
+</script>
+<script>
+/* ---- Real-life transfer + parent-child co-op ---- */
+let lifeTab="home";
+let homeTask=null,priceTask=null,budgetTask=null,coopTask=null;
+let praiseDraft="";
+function openLife(tab){
+ lifeTab=tab||"home";
+ if(lifeTab==="home"&&!homeTask)newHomeTask();
+ if(lifeTab==="price"&&!priceTask)newPriceTask();
+ if(lifeTab==="budget"&&!budgetTask)newBudgetTask();
+ if(lifeTab==="coop"&&!coopTask)newCoopTask();
+ renderLife();showView("life");sfx.bubble();
+}
+function renderLife(){
+ v21RenderStaticLabels();
+ const tabs=[
+  ["home","home",L3("屋企小賣部","家里小卖部","Home mini-shop")],
+  ["price","target",L3("真超市價牌","真超市价牌","Price tags")],
+  ["budget","basket",L3("預算購物 $20","预算购物 $20","Budget $20")],
+  ["coop","users",L3("親子合作","亲子合作","Co-op")]
+ ];
+ $("lifeTabs").innerHTML=tabs.map(([id,icon,label])=>
+  `<button class="jelly" data-life-tab="${id}" aria-pressed="${lifeTab===id}">${uiIcon(icon)}${label}</button>`).join("");
+ $("lifeTabs").querySelectorAll("[data-life-tab]").forEach(b=>b.onclick=()=>openLife(b.dataset.lifeTab));
+ if(lifeTab==="home")renderHomePanel();
+ else if(lifeTab==="price")renderPricePanel();
+ else if(lifeTab==="budget")renderBudgetPanel();
+ else renderCoopPanel();
+}
+function randomShopItem(){
+ const shop=SHOPS[Math.floor(Math.random()*SHOPS.length)];
+ const idx=Math.floor(Math.random()*shop.items.length);
+ return{shop,idx,item:shop.items[idx]};
+}
+function newHomeTask(childRole){
+ const picked=randomShopItem();
+ const price=3+Math.floor(Math.random()*16);
+ const paid=[5,10,20,50].find(v=>v>=price)||50;
+ homeTask={id:"home"+Date.now().toString(36),shopId:picked.shop.id,itemIdx:picked.idx,
+  price,paid,change:paid-price,childRole:childRole||state.v21.coop.lastRole||"customer",
+  step:0,done:false};
+}
+function renderHomePanel(){
+ if(!homeTask)newHomeTask();
+ const shop=shopById(homeTask.shopId),item=shop.items[homeTask.itemIdx];
+ const childCustomer=homeTask.childRole==="customer";
+ const steps=childCustomer?[
+  L3(`家長做店員：將「${nameOf(item)}」放喺枱面，旁邊放真錢幣或玩具錢。`,`家长做店员：把「${nameOf(item)}」放在桌上，旁边放真钱币或玩具钱。`,`Parent is shopkeeper: put the ${nameOf(item)} on the table with real or toy money beside it.`),
+  L3(`小朋友做顧客：睇價牌，講出「${nameOf(item)} $${homeTask.price}」。`,`小朋友做顾客：看价牌，说出「${nameOf(item)} $${homeTask.price}」。`,`Child is customer: read the price tag and say “${nameOf(item)}, $${homeTask.price}”.`),
+  L3(`小朋友拎 $${homeTask.paid} 畀家長，逐枚／逐張數清楚。`,`小朋友拿 $${homeTask.paid} 给家长，逐枚／逐张数清楚。`,`Child gives $${homeTask.paid} to the parent, counting each coin/note.`),
+  homeTask.change>0
+   ?L3(`家長找返 $${homeTask.change}；一齊數上去：$${homeTask.price} ＋ $${homeTask.change} ＝ $${homeTask.paid}。`,`家长找回 $${homeTask.change}；一起数上去：$${homeTask.price} ＋ $${homeTask.change} ＝ $${homeTask.paid}。`,`Parent gives $${homeTask.change} change; count up together: $${homeTask.price} + $${homeTask.change} = $${homeTask.paid}.`)
+   :L3("啱啱好，唔使找錢。家長講：「多謝晒！」", "刚刚好，不用找钱。家长说：「谢谢！」", "Exactly right — no change. Parent says, “Thank you!”"),
+  L3("小朋友禮貌講：「唔該晒！」再將商品放回原位。","小朋友礼貌说：「谢谢！」再把商品放回原位。","Child says “Thank you!” politely and puts the item back.")
+ ]:[
+  L3(`家長做顧客：拎住「${nameOf(item)}」同 $${homeTask.paid}，講：「唔該，我想買呢件。」`,`家长做顾客：拿着「${nameOf(item)}」和 $${homeTask.paid}，说：「你好，我想买这件。」`,`Parent is customer: hold the ${nameOf(item)} and $${homeTask.paid}; say, “Excuse me, I would like to buy this.”`),
+  L3(`小朋友做店員：睇價牌，講出「合共 $${homeTask.price}」。`,`小朋友做店员：看价牌，说出「合共 $${homeTask.price}」。`,`Child is shopkeeper: read the price tag and say, “That is $${homeTask.price} altogether.”`),
+  L3(`家長畀 $${homeTask.paid}；小朋友接錢，逐枚／逐張數清楚。`,`家长给 $${homeTask.paid}；小朋友接钱，逐枚／逐张数清楚。`,`Parent pays $${homeTask.paid}; child receives and counts each coin/note.`),
+  homeTask.change>0
+   ?L3(`小朋友找返 $${homeTask.change}；由 $${homeTask.price} 數上去到 $${homeTask.paid}。`,`小朋友找回 $${homeTask.change}；从 $${homeTask.price} 数上去到 $${homeTask.paid}。`,`Child gives $${homeTask.change} change, counting up from $${homeTask.price} to $${homeTask.paid}.`)
+   :L3("啱啱好，唔使找錢。小朋友講：「多謝晒！」","刚刚好，不用找钱。小朋友说：「谢谢！」","Exactly right — no change. Child says, “Thank you!”"),
+  L3("家長禮貌講：「唔該晒！」完成後交換角色再玩都得。","家长礼貌说：「谢谢！」完成后交换角色再玩也可以。","Parent says “Thank you!” Swap roles and play again if you like.")
+ ];
+ $("lifePanel").innerHTML=`
+  <div class="card v21-panel">
+   <h3 class="text-2xl font-black">${uiIcon("home")}${L3("屋企小賣部任務卡","家里小卖部任务卡","Home Mini-Shop Task Card")}</h3>
+   <p class="font-bold text-slate-600 mt-1">${L3("家長用真錢幣或玩具錢跟住做；唔使影相、唔使上載。做唔到某一步可以跳過，唔扣星。",
+    "家长用真钱币或玩具钱跟着做；不用拍照、不用上载。做不到某一步可以跳过，不扣星。",
+    "Use real or toy money and follow the card. No photos or uploads. Skip a step if needed — no stars are deducted.")}</p>
+   <div class="banner banner-violet mt-4 text-center">
+    <div class="text-6xl" aria-hidden="true">${item.emoji}</div>
+    <p class="text-2xl">${esc(nameOf(item))} · ${shop.emoji} ${esc(nameOf(shop))}</p>
+    <p><span class="v21-price-tag">$${homeTask.price}</span></p>
+    <p style="font-weight:800" class="mt-2">${childCustomer
+      ?L3(`小朋友：顧客 · 家長：店員 · 付款 $${homeTask.paid}`,`小朋友：顾客 · 家长：店员 · 付款 $${homeTask.paid}`,`Child: customer · Parent: shopkeeper · Pay $${homeTask.paid}`)
+      :L3(`小朋友：店員 · 家長：顧客 · 付款 $${homeTask.paid}`,`小朋友：店员 · 家长：顾客 · 付款 $${homeTask.paid}`,`Child: shopkeeper · Parent: customer · Pay $${homeTask.paid}`)}</p>
+   </div>
+   <ol class="v21-steps">${steps.map((text,i)=>`
+    <li class="${i<homeTask.step?"done":i===homeTask.step&&!homeTask.done?"current":""}">
+     <span class="v21-step-num">${i<homeTask.step?"✓":i+1}</span><span>${esc(text)}</span></li>`).join("")}</ol>
+   ${homeTask.done?`<div class="banner banner-green v21-feedback">${L3("🎉 屋企小賣部完成！真錢幣同螢幕入面嘅錢係同一回事，你用得返啦。",
+     "🎉 家里小卖部完成！真钱币和屏幕里的钱是同一回事，你用得回啦。",
+     "🎉 Home mini-shop complete! Real money works just like the money on screen.")}</div>`:""}
+   <div class="v21-actions">
+    ${homeTask.done
+      ?`<button id="homeAgain" class="v21-primary jelly">${uiIcon("refresh")}${L3("交換角色，再抽一張卡","交换角色，再抽一张卡","Swap roles, new card")}</button>`
+      :`<button id="homeStepDone" class="v21-primary jelly">${uiIcon("check")}${L3("呢一步做完啦","这一步做完啦","This step is done")}</button>
+        <button id="homeSkipStep" class="v21-secondary jelly">${L3("跳過呢一步","跳过这一步","Skip this step")}</button>`}
+    <button id="homeNew" class="v21-secondary jelly">${uiIcon("dice")}${L3("換一張任務卡","换一张任务卡","New task card")}</button>
+    <button id="homeSpeak" class="v21-secondary jelly">${uiIcon("volume")}${L3("朗讀而家一步","朗读现在一步","Read current step")}</button>
+   </div>
+   <p class="font-bold text-slate-600 mt-3">${L3(`已完成屋企小賣部 ${state.v21.life.homeDone} 次。`,`已完成家里小卖部 ${state.v21.life.homeDone} 次。`,`Home mini-shop completed ${state.v21.life.homeDone} time(s).`)}</p>
+  </div>`;
+ const advance=()=>{
+  if(homeTask.done)return;
+  homeTask.step++;
+  if(homeTask.step>=steps.length){
+   homeTask.done=true;
+   state.v21.life.homeDone++;state.v21.life.lastAt=Date.now();
+   state.v21.coop.lastRole=homeTask.childRole==="customer"?"clerk":"customer";
+   const awarded=v21AwardStars("life-home",2);
+   v21FinishActivity("life-home",{shopId:homeTask.shopId});
+   sfx.chord();
+   v21Speak(`屋企小賣部完成，做得好！${awarded?"得到 2 粒星星。":""}`,
+    `家里小卖部完成，做得好！${awarded?"得到 2 颗星星。":""}`,
+    `Home mini-shop complete. Well done!${awarded?" You earned 2 stars.":""}`);
+  }else sfx.bubble();
+  renderLife();
+ };
+ const stepBtn=$("homeStepDone");if(stepBtn)stepBtn.onclick=advance;
+ const skipBtn=$("homeSkipStep");if(skipBtn)skipBtn.onclick=advance;
+ const again=$("homeAgain");if(again)again.onclick=()=>{
+  newHomeTask(homeTask.childRole==="customer"?"clerk":"customer");renderLife();sfx.bubble();
+ };
+ $("homeNew").onclick=()=>{newHomeTask(homeTask.childRole);renderLife();sfx.bubble()};
+ $("homeSpeak").onclick=()=>speak(steps[Math.min(homeTask.step,steps.length-1)]);
+}
+function newPriceTask(){
+ const questions=[];
+ for(let n=0;n<3;n++){
+  if(n<2){
+   const a=randomShopItem();let b=randomShopItem();
+   let guard=0;while(b.shop.id===a.shop.id&&b.idx===a.idx&&guard++<20)b=randomShopItem();
+   let priceA=3+Math.floor(Math.random()*15),priceB=3+Math.floor(Math.random()*15);
+   if(priceA===priceB)priceB+=2;
+   questions.push({type:n===0?"cheaper":"expensive",
+    options:[{emoji:a.item.emoji,names:a.item.names,price:priceA,detail:""},
+             {emoji:b.item.emoji,names:b.item.names,price:priceB,detail:""}],
+    answer:n===0?(priceA<priceB?0:1):(priceA>priceB?0:1)});
+  }else{
+   const picked=randomShopItem();
+   const unitA=4+Math.floor(Math.random()*4);
+   const unitB=Math.max(2,unitA-1-Math.floor(Math.random()*2));
+   const qtyA=2,qtyB=3+Math.floor(Math.random()*2);
+   const options=[
+    {emoji:picked.item.emoji,names:picked.item.names,price:unitA*qtyA,qty:qtyA,unit:unitA,detail:""},
+    {emoji:picked.item.emoji,names:picked.item.names,price:unitB*qtyB,qty:qtyB,unit:unitB,detail:""}];
+   const shuffled=shuffle(options);
+   questions.push({type:"value",options:shuffled,answer:shuffled.findIndex(o=>o.unit===unitB)});
+  }
+ }
+ priceTask={questions,index:0,selected:null,feedback:"",done:false,attempts:0,correct:0};
+}
+function renderPricePanel(){
+ if(!priceTask)newPriceTask();
+ const q=priceTask.questions[priceTask.index];
+ const question=q.type==="cheaper"
+  ?L3("邊個平啲？","哪个便宜一点？","Which one is cheaper?")
+  :q.type==="expensive"
+  ?L3("邊個貴啲？","哪个贵一点？","Which one is more expensive?")
+  :L3("邊包抵啲？（每件平均平啲）","哪包划算一点？（每件平均便宜一点）","Which pack is better value? (cheaper per item)");
+ $("lifePanel").innerHTML=`
+  <div class="card v21-panel">
+   <h3 class="text-2xl font-black">${uiIcon("target")}${L3("真超市價牌閱讀","真超市价牌阅读","Real Supermarket Price Tags")}</h3>
+   <p class="font-bold text-slate-600 mt-1">${L3("好似喺真超市咁睇價牌：先讀商品名，再讀價錢，最後先揀。答錯會溫和提示，唔扣星。",
+    "好像在真超市看价牌：先读商品名，再读价钱，最后才选。答错会温和提示，不扣星。",
+    "Read price tags like in a real supermarket: name first, price next, then choose. Gentle hints if needed; no stars deducted.")}</p>
+   <div class="progress-track mt-4"><div class="progress-fill" style="width:${priceTask.done?100:(priceTask.index)/3*100}%"></div></div>
+   <p class="font-black mt-3">${priceTask.done
+     ?L3("三題完成啦！","三题完成啦！","All three questions complete!")
+     :L3(`第 ${priceTask.index+1} / 3 題：${question}`,`第 ${priceTask.index+1} / 3 题：${question}`,`Question ${priceTask.index+1} of 3: ${question}`)}</p>
+   ${priceTask.done?"":`<div class="v21-choice-grid">${q.options.map((o,i)=>`
+     <button class="v21-choice jelly" data-price-choice="${i}" aria-pressed="${priceTask.selected===i}">
+      <span class="big-emoji" aria-hidden="true">${o.emoji}</span>
+      <span class="text-xl block">${esc(v21Name(o.names))}${o.qty?" · "+esc(L3(`${o.qty} 件裝`,`${o.qty} 件装`,`Pack of ${o.qty}`)):""}</span>
+      <span class="v21-price-tag">$${o.price}</span>
+      ${o.qty?`<span class="block font-bold text-slate-600 mt-2">${L3(`${o.qty} 件`,`${o.qty} 件`,`${o.qty} items`)}</span>`:""}
+     </button>`).join("")}</div>`}
+   ${priceTask.feedback?`<div class="banner ${priceTask.done?"banner-green":"banner-yellow"} v21-feedback" aria-live="polite">${esc(priceTask.feedback)}</div>`:""}
+   <div class="v21-actions">
+    ${priceTask.done
+      ?`<button id="priceAgain" class="v21-primary jelly">${uiIcon("refresh")}${L3("再玩三題","再玩三题","Play three more")}</button>`
+      :`<button id="priceCheck" class="v21-primary jelly" ${priceTask.selected===null?"disabled":""}>${uiIcon("check")}${L3("檢查答案","检查答案","Check answer")}</button>
+        <button id="priceSpeak" class="v21-secondary jelly">${uiIcon("volume")}${L3("朗讀價牌","朗读价牌","Read price tags")}</button>`}
+   </div>
+   <p class="font-bold text-slate-600 mt-3">${L3(`已完成價牌閱讀 ${state.v21.life.priceDone} 組。`,`已完成价牌阅读 ${state.v21.life.priceDone} 组。`,`Price-tag sets completed: ${state.v21.life.priceDone}.`)}</p>
+  </div>`;
+ document.querySelectorAll("[data-price-choice]").forEach(b=>b.onclick=()=>{
+  priceTask.selected=+b.dataset.priceChoice;priceTask.feedback="";sfx.bubble();renderLife();
+ });
+ const speakBtn=$("priceSpeak");
+ if(speakBtn)speakBtn.onclick=()=>speak(question+" "+q.options.map(o=>
+  `${v21Name(o.names)}${o.qty?" "+L3(`${o.qty} 件裝`,`${o.qty} 件装`,`pack of ${o.qty}`):""} $${o.price}`).join("。"));
+ const again=$("priceAgain");if(again)again.onclick=()=>{newPriceTask();renderLife();sfx.bubble()};
+ const check=$("priceCheck");
+ if(check)check.onclick=()=>{
+  if(priceTask.selected===null)return;
+  priceTask.attempts++;
+  if(priceTask.selected!==q.answer){
+   state.stats.hintsUsed++;saveProgress();
+   priceTask.feedback=q.type==="value"
+    ?L3(`💛 慢慢計每件平均：左邊 $${q.options[0].price} ÷ ${q.options[0].qty} ＝ 每件 $${q.options[0].unit}；右邊 $${q.options[1].price} ÷ ${q.options[1].qty} ＝ 每件 $${q.options[1].unit}。每件平啲嗰包抵啲。`,
+       `💛 慢慢算每件平均：左边 $${q.options[0].price} ÷ ${q.options[0].qty} ＝ 每件 $${q.options[0].unit}；右边 $${q.options[1].price} ÷ ${q.options[1].qty} ＝ 每件 $${q.options[1].unit}。每件便宜一点那包划算一点。`,
+       `💛 Work out the price per item: left $${q.options[0].price} ÷ ${q.options[0].qty} = $${q.options[0].unit} each; right $${q.options[1].price} ÷ ${q.options[1].qty} = $${q.options[1].unit} each. The cheaper-per-item pack is better value.`)
+    :L3(`💛 再讀一次價牌：$${q.options[0].price} 同 $${q.options[1].price}。數字細啲係平啲，數字大啲係貴啲。`,
+       `💛 再读一次价牌：$${q.options[0].price} 和 $${q.options[1].price}。数字小一点是便宜一点，数字大一点是贵一点。`,
+       `💛 Read the tags again: $${q.options[0].price} and $${q.options[1].price}. The smaller number is cheaper; the larger number is more expensive.`);
+   renderLife();speak(priceTask.feedback);return;
+  }
+  priceTask.correct++;
+  const explanation=q.type==="value"
+   ?L3(`啱啦！每件 $${q.options[q.answer].unit}，平過另一包每件 $${q.options[1-q.answer].unit}，所以呢包抵啲。`,
+      `对啦！每件 $${q.options[q.answer].unit}，便宜过另一包每件 $${q.options[1-q.answer].unit}，所以这包划算一点。`,
+      `Correct! $${q.options[q.answer].unit} per item is cheaper than $${q.options[1-q.answer].unit} per item, so this pack is better value.`)
+   :L3(`啱啦！$${q.options[q.answer].price} ${q.type==="cheaper"?"平過":"貴過"} $${q.options[1-q.answer].price}。`,
+      `对啦！$${q.options[q.answer].price} ${q.type==="cheaper"?"便宜过":"贵过"} $${q.options[1-q.answer].price}。`,
+      `Correct! $${q.options[q.answer].price} is ${q.type==="cheaper"?"cheaper than":"more expensive than"} $${q.options[1-q.answer].price}.`);
+  if(priceTask.index>=2){
+   priceTask.done=true;
+   state.v21.life.priceDone++;state.v21.life.lastAt=Date.now();
+   const awarded=v21AwardStars("life-price",2);
+   priceTask.feedback=explanation+" "+L3(`🎉 三題完成，價牌睇得好清楚！${awarded?"得到 2 粒星星。":""}`,
+    `🎉 三题完成，价牌看得很清楚！${awarded?"得到 2 颗星星。":""}`,
+    `🎉 Three questions done — clear price-tag reading!${awarded?" You earned 2 stars.":""}`);
+   v21FinishActivity("life-price",{});sfx.chord();
+  }else{
+   priceTask.index++;priceTask.selected=null;priceTask.feedback=explanation;sfx.bubble();
+  }
+  renderLife();speak(priceTask.feedback);
+ };
+}
+function newBudgetTask(){
+ const pool=[];
+ SHOPS.forEach(shop=>shop.items.forEach((item,idx)=>pool.push({shop,idx,item})));
+ const picked=shuffle(pool).slice(0,6);
+ const prices=shuffle([3,4,5,6,7,8,9,10]).slice(0,6);
+ budgetTask={budget:20,items:picked.map((x,i)=>({shopId:x.shop.id,itemIdx:x.idx,price:prices[i]})),
+  selected:[],feedback:"",done:false};
+}
+function renderBudgetPanel(){
+ if(!budgetTask)newBudgetTask();
+ const total=budgetTask.selected.reduce((sum,i)=>sum+budgetTask.items[i].price,0);
+ const remaining=budgetTask.budget-total;
+ $("lifePanel").innerHTML=`
+  <div class="card v21-panel">
+   <h3 class="text-2xl font-black">${uiIcon("basket")}${L3("預算購物：帶 $20 買 3 樣","预算购物：带 $20 买 3 样","Budget Shopping: $20 for 3 Items")}</h3>
+   <p class="font-bold text-slate-600 mt-1">${L3("揀啱 3 樣，總數唔可以超過 $20。揀錯可以再撳一次拎走，唔扣星。",
+    "选对 3 样，总数不可以超过 $20。选错可以再点一次拿走，不扣星。",
+    "Choose exactly 3 items for no more than $20. Tap again to remove an item; no stars are deducted.")}</p>
+   <div class="v21-summary-grid">
+    <div class="v21-summary-box"><strong>$${budgetTask.budget}</strong>${L3("帶住嘅錢","带住的钱","Money you bring")}</div>
+    <div class="v21-summary-box"><strong>${budgetTask.selected.length} / 3 · $${total}</strong>${L3("已揀件數同總數","已选件数和总数","Items chosen and total")}</div>
+    <div class="v21-summary-box"><strong>${remaining>=0?"$"+remaining:L3(`超支 $${-remaining}`,`超支 $${-remaining}`,`Over by $${-remaining}`)}</strong>${L3("剩返幾多錢","剩返多少钱","Money left")}</div>
+   </div>
+   <div class="progress-track mt-4"><div class="progress-fill" style="width:${Math.min(100,total/budgetTask.budget*100)}%"></div></div>
+   <div class="v21-choice-grid three">${budgetTask.items.map((entry,i)=>{
+    const shop=shopById(entry.shopId),item=shop.items[entry.itemIdx];
+    const selected=budgetTask.selected.includes(i);
+    return `<button class="v21-choice jelly" data-budget-item="${i}" aria-pressed="${selected}" ${budgetTask.done?"disabled":""}>
+     <span class="big-emoji" aria-hidden="true">${item.emoji}</span>
+     <span class="text-xl block">${esc(nameOf(item))}</span>
+     <span class="block font-bold text-slate-600">${shop.emoji} ${esc(nameOf(shop))}</span>
+     <span class="v21-price-tag">$${entry.price}</span>
+     <span class="block font-black mt-2">${selected?"✅ "+L3("已放入籃","已放入篮","In basket"):L3("撳一下放入籃","点一下放入篮","Tap to add")}</span>
+    </button>`}).join("")}</div>
+   ${budgetTask.feedback?`<div class="banner ${budgetTask.done?"banner-green":"banner-yellow"} v21-feedback" aria-live="polite">${esc(budgetTask.feedback)}</div>`:""}
+   <div class="v21-actions">
+    ${budgetTask.done
+      ?`<button id="budgetAgain" class="v21-primary jelly">${uiIcon("refresh")}${L3("再玩一次預算購物","再玩一次预算购物","Play budget shopping again")}</button>`
+      :`<button id="budgetCheckout" class="v21-primary jelly">${uiIcon("check")}${L3("用 $20 結帳","用 $20 结帐","Check out with $20")}</button>
+        <button id="budgetClear" class="v21-secondary jelly" ${budgetTask.selected.length?"":"disabled"}>${L3("清空購物籃","清空购物篮","Clear basket")}</button>`}
+    <button id="budgetSpeak" class="v21-secondary jelly">${uiIcon("volume")}${L3("朗讀總數同餘額","朗读总数和余额","Read total and money left")}</button>
+   </div>
+   <p class="font-bold text-slate-600 mt-3">${L3(`已完成預算購物 ${state.v21.life.budgetDone} 次。`,`已完成预算购物 ${state.v21.life.budgetDone} 次。`,`Budget shopping completed ${state.v21.life.budgetDone} time(s).`)}</p>
+  </div>`;
+ document.querySelectorAll("[data-budget-item]").forEach(b=>b.onclick=()=>{
+  if(budgetTask.done)return;
+  const i=+b.dataset.budgetItem;
+  const at=budgetTask.selected.indexOf(i);
+  if(at>=0)budgetTask.selected.splice(at,1);
+  else if(budgetTask.selected.length>=3){
+   budgetTask.feedback=L3("💛 已經揀咗 3 樣啦。可以拎走一樣，再換另一樣。",
+    "💛 已经选了 3 样啦。可以拿走一样，再换另一样。",
+    "💛 You already have 3 items. Remove one before choosing another.");
+   renderLife();speak(budgetTask.feedback);return;
+  }else budgetTask.selected.push(i);
+  budgetTask.feedback="";sfx.bubble();renderLife();
+ });
+ const clear=$("budgetClear");if(clear)clear.onclick=()=>{budgetTask.selected=[];budgetTask.feedback="";sfx.bubble();renderLife()};
+ const again=$("budgetAgain");if(again)again.onclick=()=>{newBudgetTask();renderLife();sfx.bubble()};
+ $("budgetSpeak").onclick=()=>speak(L3(`已揀 ${budgetTask.selected.length} 樣，合共 ${total} 蚊，${remaining>=0?`剩返 ${remaining} 蚊`:`超支 ${-remaining} 蚊`}。`,
+  `已选 ${budgetTask.selected.length} 样，合共 ${total} 元，${remaining>=0?`剩返 ${remaining} 元`:`超支 ${-remaining} 元`}。`,
+  `${budgetTask.selected.length} items chosen, total ${total} dollars, ${remaining>=0?remaining+" dollars left":"over by "+(-remaining)+" dollars"}.`));
+ const checkout=$("budgetCheckout");
+ if(checkout)checkout.onclick=()=>{
+  if(budgetTask.selected.length!==3){
+   budgetTask.feedback=L3(`💛 而家揀咗 ${budgetTask.selected.length} 樣，要買啱 3 樣。慢慢揀，唔使急。`,
+    `💛 现在选了 ${budgetTask.selected.length} 样，要买对 3 样。慢慢选，不用急。`,
+    `💛 You have ${budgetTask.selected.length} item(s); choose exactly 3. Take your time.`);
+   renderLife();speak(budgetTask.feedback);return;
+  }
+  if(total>budgetTask.budget){
+   state.stats.hintsUsed++;saveProgress();
+   budgetTask.feedback=L3(`💛 合共 $${total}，超過預算 $${total-budgetTask.budget}。換一樣平啲嘅就得，唔扣星。`,
+    `💛 合共 $${total}，超过预算 $${total-budgetTask.budget}。换一样便宜一点的就可以，不扣星。`,
+    `💛 Total $${total} is $${total-budgetTask.budget} over budget. Swap one item for a cheaper one — no stars deducted.`);
+   renderLife();speak(budgetTask.feedback);return;
+  }
+  budgetTask.done=true;
+  state.v21.life.budgetDone++;state.v21.life.lastAt=Date.now();
+  const awarded=v21AwardStars("life-budget",2);
+  const names=budgetTask.selected.map(i=>{
+   const entry=budgetTask.items[i];return nameOf(shopById(entry.shopId).items[entry.itemIdx]);
+  }).join("、");
+  budgetTask.feedback=L3(`🎉 預算成功！買咗${names}，合共 $${total}，剩返 $${remaining}。${awarded?"得到 2 粒星星。":""}`,
+   `🎉 预算成功！买了${names}，合共 $${total}，剩返 $${remaining}。${awarded?"得到 2 颗星星。":""}`,
+   `🎉 Budget success! You bought ${names} for $${total} and have $${remaining} left.${awarded?" You earned 2 stars.":""}`);
+  v21FinishActivity("life-budget",{});sfx.chord();renderLife();speak(budgetTask.feedback);
+ };
+}
+function newCoopTask(childRole){
+ const picked=randomShopItem();
+ const price=4+Math.floor(Math.random()*15);
+ const paid=[10,20,50].find(v=>v>=price)||50;
+ coopTask={shopId:picked.shop.id,itemIdx:picked.idx,price,paid,change:paid-price,
+  childRole:childRole||state.v21.coop.lastRole||"customer",step:0,done:false,feedback:""};
+}
+function coopBadgeForRounds(rounds){
+ if(rounds>=10)return{id:"coop-10",label:L3("合作拍檔徽章","合作拍档徽章","Co-op Partners Badge")};
+ if(rounds>=5)return{id:"coop-5",label:L3("默契購物徽章","默契购物徽章","Shopping Teamwork Badge")};
+ if(rounds>=3)return{id:"coop-3",label:L3("親子合作徽章","亲子合作徽章","Parent-Child Co-op Badge")};
+ if(rounds>=1)return{id:"coop-1",label:L3("第一次合作徽章","第一次合作徽章","First Co-op Badge")};
+ return null;
+}
+function renderCoopPanel(){
+ if(!coopTask)newCoopTask();
+ const shop=shopById(coopTask.shopId),item=shop.items[coopTask.itemIdx];
+ const childCustomer=coopTask.childRole==="customer";
+ const steps=childCustomer?[
+  L3(`家長扮店員，講：「歡迎光臨！」小朋友拎住真錢／玩具錢 $${coopTask.paid}。`,`家长扮店员，说：「欢迎光临！」小朋友拿着真钱／玩具钱 $${coopTask.paid}。`,`Parent is shopkeeper: “Welcome!” Child holds real/toy money: $${coopTask.paid}.`),
+  L3(`小朋友扮顧客，講：「唔該，我想買${nameOf(item)}。」`,`小朋友扮顾客，说：「你好，我想买${nameOf(item)}。」`,`Child is customer: “Excuse me, I would like to buy the ${nameOf(item)}.”`),
+  L3(`家長讀價牌：「合共 $${coopTask.price}。」小朋友對照真錢幣顏色同大細，再付款。`,`家长读价牌：「合共 $${coopTask.price}。」小朋友对照真钱币颜色和大小，再付款。`,`Parent reads the tag: “$${coopTask.price} altogether.” Child compares real coin colour/size, then pays.`),
+  coopTask.change>0
+   ?L3(`家長找返 $${coopTask.change}，一齊由 $${coopTask.price} 數上去到 $${coopTask.paid}。`,`家长找回 $${coopTask.change}，一起从 $${coopTask.price} 数上去到 $${coopTask.paid}。`,`Parent gives $${coopTask.change} change; count up together from $${coopTask.price} to $${coopTask.paid}.`)
+   :L3("啱啱好，唔使找錢。家長講：「多謝晒！」","刚刚好，不用找钱。家长说：「谢谢！」","Exactly right — no change. Parent says, “Thank you!”"),
+  L3("小朋友講：「唔該晒！」家長寫一張讚賞卡，講清楚邊一步做得好。","小朋友说：「谢谢！」家长写一张赞赏卡，说清楚哪一步做得好。","Child says “Thank you!” Parent writes a praise card naming one step done well.")
+ ]:[
+  L3(`小朋友扮店員，講：「歡迎光臨！」家長拎住真錢／玩具錢 $${coopTask.paid}。`,`小朋友扮店员，说：「欢迎光临！」家长拿着真钱／玩具钱 $${coopTask.paid}。`,`Child is shopkeeper: “Welcome!” Parent holds real/toy money: $${coopTask.paid}.`),
+  L3(`家長扮顧客，講：「唔該，我想買${nameOf(item)}。」`,`家长扮顾客，说：「你好，我想买${nameOf(item)}。」`,`Parent is customer: “Excuse me, I would like to buy the ${nameOf(item)}.”`),
+  L3(`小朋友讀價牌：「合共 $${coopTask.price}。」家長付款前，先俾小朋友對照真錢幣。`,`小朋友读价牌：「合共 $${coopTask.price}。」家长付款前，先给小朋友对照真钱币。`,`Child reads the tag: “$${coopTask.price} altogether.” Before paying, let the child compare the real money.`),
+  coopTask.change>0
+   ?L3(`小朋友找返 $${coopTask.change}，由 $${coopTask.price} 數上去到 $${coopTask.paid}；家長慢慢等。`,`小朋友找回 $${coopTask.change}，从 $${coopTask.price} 数上去到 $${coopTask.paid}；家长慢慢等。`,`Child gives $${coopTask.change} change, counting up from $${coopTask.price} to $${coopTask.paid}; parent waits patiently.`)
+   :L3("啱啱好，唔使找錢。小朋友講：「多謝晒！」","刚刚好，不用找钱。小朋友说：「谢谢！」","Exactly right — no change. Child says, “Thank you!”"),
+  L3("家長講：「唔該晒！」再寫一張讚賞卡，講清楚邊一步做得好。","家长说：「谢谢！」再写一张赞赏卡，说清楚哪一步做得好。","Parent says “Thank you!” then writes a praise card naming one step done well.")
+ ];
+ const moneyCompare=[
+  ["$1",L3("金色細硬幣","金色小硬币","small gold coin")],
+  ["$2",L3("銀色較大硬幣","银色较大硬币","larger silver coin")],
+  ["$5",L3("金色大硬幣","金色大硬币","large gold coin")],
+  ["$10",L3("銀金雙色硬幣／紫色紙幣","银金双色硬币／紫色纸币","silver-gold coin / purple note")],
+  ["$20",L3("藍色紙幣","蓝色纸币","blue note")],
+  ["$50",L3("綠色紙幣","绿色纸币","green note")]
+ ];
+ const badge=coopBadgeForRounds(state.v21.coop.rounds);
+ $("lifePanel").innerHTML=`
+  <div class="card v21-panel">
+   <h3 class="text-2xl font-black">${uiIcon("users")}${L3("親子合作模式","亲子合作模式","Parent-Child Co-op Mode")}</h3>
+   <p class="font-bold text-slate-600 mt-1">${L3("家長同小朋友輪流扮店員／顧客，用真錢幣對照螢幕。合作徽章只獎勵一齊完成，唔排名、唔比較。",
+    "家长和小朋友轮流扮店员／顾客，用真钱币对照屏幕。合作徽章只奖励一起完成，不排名、不比较。",
+    "Take turns as shopkeeper and customer, comparing real money with the screen. Co-op badges celebrate finishing together — no ranking or comparison.")}</p>
+   <div class="banner banner-violet mt-4 text-center">
+    <div class="text-6xl" aria-hidden="true">${item.emoji}</div>
+    <p class="text-2xl">${esc(nameOf(item))} · ${shop.emoji} ${esc(nameOf(shop))}</p>
+    <p><span class="v21-price-tag">$${coopTask.price}</span></p>
+    <p style="font-weight:800" class="mt-2">${childCustomer
+      ?L3(`今輪：小朋友顧客 · 家長店員 · 付款 $${coopTask.paid}`,`今轮：小朋友顾客 · 家长店员 · 付款 $${coopTask.paid}`,`This round: child customer · parent shopkeeper · pay $${coopTask.paid}`)
+      :L3(`今輪：小朋友店員 · 家長顧客 · 付款 $${coopTask.paid}`,`今轮：小朋友店员 · 家长顾客 · 付款 $${coopTask.paid}`,`This round: child shopkeeper · parent customer · pay $${coopTask.paid}`)}</p>
+    <p style="font-weight:800">${badge?"🏅 "+esc(badge.label)+" · ":""}${L3(`已合作 ${state.v21.coop.rounds} 輪`,`已合作 ${state.v21.coop.rounds} 轮`,`Co-op rounds completed: ${state.v21.coop.rounds}`)}</p>
+   </div>
+   <ol class="v21-steps">${steps.map((text,i)=>`
+    <li class="${i<coopTask.step?"done":i===coopTask.step&&!coopTask.done?"current":""}">
+     <span class="v21-step-num">${i<coopTask.step?"✓":i+1}</span><span>${esc(text)}</span></li>`).join("")}</ol>
+   <details class="mt-4">
+    <summary>${uiIcon("coin")}${L3("真錢幣對照提示","真钱币对照提示","Real-money comparison guide")}</summary>
+    <div class="v21-summary-grid">${moneyCompare.map(([value,desc])=>
+     `<div class="v21-summary-box"><strong>${value}</strong>${esc(desc)}</div>`).join("")}</div>
+    <p class="font-bold text-slate-600 mt-2">${L3("拎真錢或玩具錢同螢幕對照顏色、大細同數字；唔使影相，唔會上載。",
+     "拿真钱或玩具钱和屏幕对照颜色、大小和数字；不用拍照，不会上载。",
+     "Compare colour, size and numbers with real or toy money. No photos and nothing is uploaded.")}</p>
+   </details>
+   ${coopTask.feedback?`<div class="banner banner-green v21-feedback" aria-live="polite">${esc(coopTask.feedback)}</div>`:""}
+   <div class="v21-actions">
+    ${coopTask.done
+      ?`<button id="coopAgain" class="v21-primary jelly">${uiIcon("swap")}${L3("交換角色，下一輪","交换角色，下一轮","Swap roles — next round")}</button>`
+      :`<button id="coopStepDone" class="v21-primary jelly">${uiIcon("check")}${L3("呢一步一齊做完啦","这一步一起做完啦","We finished this step together")}</button>
+        <button id="coopSkipStep" class="v21-secondary jelly">${L3("跳過呢一步","跳过这一步","Skip this step")}</button>`}
+    <button id="coopSpeak" class="v21-secondary jelly">${uiIcon("volume")}${L3("朗讀而家一步","朗读现在一步","Read current step")}</button>
+   </div>
+   <h4 class="font-black text-lg mt-6">${uiIcon("heart")}${L3("家長讚賞卡（文字保存）","家长赞赏卡（文字保存）","Parent Praise Card (saved as text)")}</h4>
+   <p class="font-bold text-slate-600 mt-1">${L3("寫一句具體讚賞，例如「你逐枚數清楚先付款，好仔細」。只存呢部裝置同目前學童檔案，唔錄音、唔上載。",
+    "写一句具体赞赏，例如「你逐枚数清楚才付款，好仔细」。只存这台设备和当前学童档案，不录音、不上载。",
+    "Write one specific praise, e.g. “You counted every coin before paying — very careful.” Saved only on this device in the current profile; no recording or upload.")}</p>
+   <label class="font-black block mt-3" for="praiseText">${L3("讚賞文字","赞赏文字","Praise text")}</label>
+   <textarea id="praiseText" class="v21-textarea mt-2" maxlength="500" placeholder="${L3("你今日做得好嘅一步係……","你今日做得好的一步是……","One step you did well today was…")}">${esc(praiseDraft)}</textarea>
+   <div class="v21-actions">
+    <button id="savePraise" class="v21-primary jelly">${uiIcon("heart")}${L3("保存讚賞卡","保存赞赏卡","Save praise card")}</button>
+    <span id="praiseMsg" class="font-black" aria-live="polite"></span>
+   </div>
+   <div id="praiseList">${state.v21.coop.praiseCards.slice(-5).reverse().map(card=>`
+    <div class="v21-praise-card">💛 ${esc(card.text)}
+     <div class="font-bold text-slate-600 mt-1">${esc(fmtTime(card.at))} · ${card.role==="clerk"?L3("小朋友店員","小朋友店员","Child shopkeeper"):L3("小朋友顧客","小朋友顾客","Child customer")}
+      <button class="jelly bg-white rounded-full px-4 py-1 font-black" data-praise-delete="${esc(card.id)}" style="margin-left:8px">${L3("刪除","删除","Delete")}</button></div>
+    </div>`).join("")}</div>
+  </div>`;
+ const advance=()=>{
+  if(coopTask.done)return;
+  coopTask.step++;
+  if(coopTask.step>=steps.length){
+   coopTask.done=true;
+   state.v21.coop.rounds++;
+   state.v21.coop.lastRole=coopTask.childRole==="customer"?"clerk":"customer";
+   const newBadge=coopBadgeForRounds(state.v21.coop.rounds);
+   if(newBadge&&!state.v21.coop.badges.includes(newBadge.id))state.v21.coop.badges.push(newBadge.id);
+   const awarded=v21AwardStars("coop",1);
+   coopTask.feedback=L3(`🎉 合作完成！${newBadge?"得到「"+newBadge.label+"」。":""}${awarded?"得到 1 粒星星。":""}下一輪交換角色。`,
+    `🎉 合作完成！${newBadge?"得到「"+newBadge.label+"」。":""}${awarded?"得到 1 颗星星。":""}下一轮交换角色。`,
+    `🎉 Co-op complete!${newBadge?" Badge earned: "+newBadge.label+".":""}${awarded?" You earned 1 star.":""} Swap roles next round.`);
+   v21FinishActivity("coop",{shopId:coopTask.shopId});sfx.chord();speak(coopTask.feedback);
+  }else sfx.bubble();
+  renderLife();
+ };
+ const stepBtn=$("coopStepDone");if(stepBtn)stepBtn.onclick=advance;
+ const skipBtn=$("coopSkipStep");if(skipBtn)skipBtn.onclick=advance;
+ const again=$("coopAgain");if(again)again.onclick=()=>{
+  newCoopTask(coopTask.childRole==="customer"?"clerk":"customer");renderLife();sfx.bubble();
+ };
+ $("coopSpeak").onclick=()=>speak(steps[Math.min(coopTask.step,steps.length-1)]);
+ const praiseText=$("praiseText");
+ praiseText.addEventListener("input",()=>{praiseDraft=praiseText.value});
+ $("savePraise").onclick=()=>{
+  const text=praiseText.value.trim();
+  if(!text){$("praiseMsg").textContent=L3("💛 請先寫一句讚賞。","💛 请先写一句赞赏。","💛 Please write one praise first.");return}
+  state.v21.coop.praiseCards.push({id:"praise"+Date.now().toString(36),text:text.slice(0,500),
+   at:Date.now(),role:coopTask.childRole});
+  state.v21.coop.praiseCards=state.v21.coop.praiseCards.slice(-20);
+  praiseDraft="";saveProgress();sfx.chord();renderLife();
+  const msg=$("praiseMsg");if(msg)msg.textContent=L3("✅ 讚賞卡已保存喺目前學童檔案。","✅ 赞赏卡已保存在当前学童档案。","✅ Praise card saved in the current profile.");
+  speak(text);
+ };
+ document.querySelectorAll("[data-praise-delete]").forEach(b=>b.onclick=()=>{
+  state.v21.coop.praiseCards=state.v21.coop.praiseCards.filter(card=>card.id!==b.dataset.praiseDelete);
+  saveProgress();sfx.bubble();renderLife();
+ });
+}
+</script>
+<script>
+/* ---- Festival market: all-year catch-up, permanent badges ---- */
+const V21_FESTIVALS={
+ newyear:{emoji:"🧧",color:"#ffe4e6",decor:"🧧 🍊 🏮 🧨 🌸",
+  names:{yue:"農曆新年市集",cmn:"农历新年市集",en:"Lunar New Year Market"},
+  greeting:{yue:"恭喜發財，身體健康！",cmn:"恭喜发财，身体健康！",en:"Wishing you prosperity and good health!"},
+  items:[
+   {emoji:"🍊",names:{yue:"年桔",cmn:"年桔",en:"Mandarin Oranges"},price:12},
+   {emoji:"🧧",names:{yue:"利是封",cmn:"利是封",en:"Red Packet Envelopes"},price:8},
+   {emoji:"🍰",names:{yue:"蘿蔔糕",cmn:"萝卜糕",en:"Turnip Cake"},price:18},
+   {emoji:"🏮",names:{yue:"小燈籠",cmn:"小灯笼",en:"Little Lantern"},price:15},
+   {emoji:"🌸",names:{yue:"桃花枝",cmn:"桃花枝",en:"Peach Blossom"},price:20},
+   {emoji:"🍬",names:{yue:"全盒糖果",cmn:"全盒糖果",en:"Candy Box"},price:16}]},
+ midautumn:{emoji:"🌕",color:"#fef3c7",decor:"🌕 🏮 🐇 🥮 ⭐",
+  names:{yue:"中秋節市集",cmn:"中秋节市集",en:"Mid-Autumn Market"},
+  greeting:{yue:"中秋快樂，人月兩團圓！",cmn:"中秋快乐，人月两团圆！",en:"Happy Mid-Autumn Festival!"},
+  items:[
+   {emoji:"🥮",names:{yue:"月餅",cmn:"月饼",en:"Mooncake"},price:22},
+   {emoji:"🏮",names:{yue:"兔仔燈籠",cmn:"兔子灯笼",en:"Rabbit Lantern"},price:18},
+   {emoji:"🍐",names:{yue:"沙田柚",cmn:"沙田柚",en:"Pomelo"},price:16},
+   {emoji:"🍵",names:{yue:"香片茶",cmn:"香片茶",en:"Jasmine Tea"},price:14},
+   {emoji:"🐇",names:{yue:"玉兔公仔",cmn:"玉兔公仔",en:"Jade Rabbit Toy"},price:20},
+   {emoji:"⭐",names:{yue:"楊桃",cmn:"杨桃",en:"Star Fruit"},price:10}]},
+ christmas:{emoji:"🎄",color:"#dcfce7",decor:"🎄 ⭐ 🎁 🔔 ❄️",
+  names:{yue:"聖誕市集",cmn:"圣诞市集",en:"Christmas Market"},
+  greeting:{yue:"聖誕快樂，平安喜樂！",cmn:"圣诞快乐，平安喜乐！",en:"Merry Christmas and peace to you!"},
+  items:[
+   {emoji:"🎄",names:{yue:"小聖誕樹",cmn:"小圣诞树",en:"Little Christmas Tree"},price:28},
+   {emoji:"🍪",names:{yue:"薑餅人",cmn:"姜饼人",en:"Gingerbread Person"},price:12},
+   {emoji:"🎁",names:{yue:"小禮物",cmn:"小礼物",en:"Little Gift"},price:24},
+   {emoji:"🧦",names:{yue:"聖誕襪",cmn:"圣诞袜",en:"Christmas Stocking"},price:16},
+   {emoji:"☕",names:{yue:"熱朱古力",cmn:"热巧克力",en:"Hot Chocolate"},price:14},
+   {emoji:"💌",names:{yue:"聖誕卡",cmn:"圣诞卡",en:"Christmas Card"},price:8}]}
+};
+let festivalTask=null;
+function openFestival(){
+ renderFestival();showView("festival");sfx.bubble();
+}
+function renderFestivalDecor(){
+ const active=state.v21.festival.active;
+ const festival=active?V21_FESTIVALS[active]:null;
+ const lobby=$("festivalDecorLobby");
+ if(lobby){
+  lobby.innerHTML=festival&&!state.calm
+   ?`<div class="v21-decor" style="background:${festival.color}">${festival.decor} ${esc(v21Name(festival.names))} · ${esc(v21Name(festival.greeting))} ${festival.decor}</div>`:"";
+ }
+ const shopDecor=$("festivalDecorShop");
+ if(shopDecor){
+  shopDecor.innerHTML=festival&&!state.calm
+   ?`<div class="v21-decor" style="background:${festival.color}">${festival.decor} ${esc(v21Name(festival.greeting))}</div>`:"";
+ }
+ const festivalDecor=$("festivalDecor");
+ if(festivalDecor){
+  festivalDecor.innerHTML=festival&&!state.calm
+   ?`<div class="v21-decor" style="background:${festival.color}">${festival.decor} ${esc(v21Name(festival.greeting))} ${festival.decor}</div>`:"";
+ }
+}
+function newFestivalTask(festivalId){
+ const festival=V21_FESTIVALS[festivalId];
+ const targets=shuffle(festival.items.map((_,i)=>i)).slice(0,2);
+ festivalTask={festivalId,targets,found:[],tray:[],feedback:"",done:false,
+  total:targets.reduce((sum,i)=>sum+festival.items[i].price,0)};
+ state.v21.festival.active=festivalId;
+ saveProgress();renderFestivalDecor();
+}
+function renderFestival(){
+ v21RenderStaticLabels();renderFestivalDecor();
+ $("festivalGrid").innerHTML=Object.keys(V21_FESTIVALS).map(id=>{
+  const festival=V21_FESTIVALS[id];
+  const done=!!state.v21.festival.completed[id];
+  return `<button class="v21-festival-card jelly" data-festival="${id}" aria-pressed="${state.v21.festival.active===id}" style="background:${state.calm?"#eef3f6":festival.color}">
+   <span class="big-emoji" aria-hidden="true">${festival.emoji}</span>
+   <span class="text-2xl block">${esc(v21Name(festival.names))}</span>
+   <span class="block font-bold text-slate-600 mt-1">${esc(v21Name(festival.greeting))}</span>
+   <span class="block font-black mt-3">${done
+     ?"🏅 "+L3("徽章已永久保留，可再玩","徽章已永久保留，可再玩","Badge kept forever — play again")
+     :L3("全年可補玩 · 冇限時","全年可补玩 · 没有限时","Open all year · no time limit")}</span>
+  </button>`;
+ }).join("");
+ document.querySelectorAll("[data-festival]").forEach(b=>b.onclick=()=>{
+  newFestivalTask(b.dataset.festival);sfx.bubble();renderFestival();
+  const festival=V21_FESTIVALS[b.dataset.festival];
+  speak(v21Name(festival.greeting));
+ });
+ renderFestivalPanel();
+}
+function renderFestivalPanel(){
+ const panel=$("festivalPanel");if(!panel)return;
+ if(!festivalTask){
+  panel.innerHTML=`<div class="card v21-panel text-center">
+   <div class="text-6xl" aria-hidden="true">🎪</div>
+   <h3 class="text-2xl font-black mt-2">${L3("揀一個節日開始","选一个节日开始","Choose a festival to begin")}</h3>
+   <p class="font-bold text-slate-600 mt-2">${L3("每個節日要搵 2 件指定商品，再啱啱好付款。完成第一次得到永久徽章同星星，之後可以無限重玩。",
+    "每个节日要找 2 件指定商品，再刚刚好付款。完成第一次得到永久徽章和星星，之后可以无限重玩。",
+    "Find 2 named items, then pay exactly. First completion earns a permanent badge and stars; replay any time.")}</p></div>`;
+  return;
+ }
+ const festival=V21_FESTIVALS[festivalTask.festivalId];
+ const trayTotal=festivalTask.tray.reduce((a,b)=>a+b,0);
+ const foundAll=festivalTask.found.length>=festivalTask.targets.length;
+ panel.innerHTML=`
+  <div class="card v21-panel">
+   <h3 class="text-2xl font-black">${festival.emoji} ${esc(v21Name(festival.names))}</h3>
+   <p class="font-bold text-slate-600 mt-1">${L3("第一步：搵齊清單商品。第二步：用錢幣托盤啱啱好付款。慢慢嚟，唔扣星。",
+    "第一步：找齐清单商品。第二步：用钱币托盘刚刚好付款。慢慢来，不扣星。",
+    "Step 1: find the listed items. Step 2: pay exactly with the money tray. Take your time — no stars deducted.")}</p>
+   <div class="banner banner-yellow mt-4">
+    <strong>${L3("節日購物清單","节日购物清单","Festival shopping list")}：</strong>
+    ${festivalTask.targets.map(i=>{
+     const item=festival.items[i],found=festivalTask.found.includes(i);
+     return `<span class="inline-flex items-center gap-2 bg-white rounded-full border-[3px] ${found?"border-emerald-400":"border-amber-300"} px-3 py-2 font-black" style="margin:4px">
+      ${item.emoji} ${esc(v21Name(item.names))} $${item.price} ${found?"✅":"🔎"}</span>`;
+    }).join("")}
+    <div class="font-black mt-2">${L3(`已搵到 ${festivalTask.found.length} / 2 件 · 合共 $${festivalTask.total}`,
+     `已找到 ${festivalTask.found.length} / 2 件 · 合共 $${festivalTask.total}`,
+     `Found ${festivalTask.found.length} of 2 · Total $${festivalTask.total}`)}</div>
+   </div>
+   <div class="v21-choice-grid three">${festival.items.map((item,i)=>{
+    const found=festivalTask.found.includes(i);
+    return `<button class="v21-choice jelly" data-festival-item="${i}" aria-pressed="${found}" ${festivalTask.done?"disabled":""}>
+     <span class="big-emoji" aria-hidden="true">${item.emoji}</span>
+     <span class="text-xl block">${esc(v21Name(item.names))}</span>
+     <span class="v21-price-tag">$${item.price}</span>
+     ${found?`<span class="block font-black mt-2">✅ ${L3("搵到啦","找到啦","Found")}</span>`:""}
+    </button>`}).join("")}</div>
+   <h4 class="font-black text-lg mt-6">${uiIcon("coin")}${L3("付款托盤","付款托盘","Payment tray")} · $${trayTotal} / $${festivalTask.total}</h4>
+   <div class="progress-track mt-2"><div class="progress-fill" style="width:${Math.min(100,trayTotal/festivalTask.total*100)}%"></div></div>
+   <div class="v21-money-row">${v21MoneyButtons(v21DenominationsFor(festivalTask.total),"data-festival-money")}</div>
+   <div class="v21-tray">${v21TrayHTML(festivalTask.tray,"data-festival-tray")}</div>
+   ${festivalTask.feedback?`<div class="banner ${festivalTask.done?"banner-green":"banner-yellow"} v21-feedback" aria-live="polite">${esc(festivalTask.feedback)}</div>`:""}
+   <div class="v21-actions">
+    ${festivalTask.done
+      ?`<button id="festivalAgain" class="v21-primary jelly">${uiIcon("refresh")}${L3("再玩呢個節日","再玩这个节日","Play this festival again")}</button>`
+      :`<button id="festivalCheckout" class="v21-primary jelly">${uiIcon("check")}${L3("付款完成任務","付款完成任务","Pay and finish")}</button>
+        <button id="festivalClearTray" class="v21-secondary jelly" ${festivalTask.tray.length?"":"disabled"}>${L3("清空托盤","清空托盘","Clear tray")}</button>`}
+    <button id="festivalSpeak" class="v21-secondary jelly">${uiIcon("volume")}${L3("朗讀節日祝福同清單","朗读节日祝福和清单","Read greeting and list")}</button>
+   </div>
+  </div>`;
+ document.querySelectorAll("[data-festival-item]").forEach(b=>b.onclick=()=>{
+  if(festivalTask.done)return;
+  const i=+b.dataset.festivalItem,item=festival.items[i];
+  sfx.beep();
+  if(festivalTask.targets.includes(i)&&!festivalTask.found.includes(i)){
+   festivalTask.found.push(i);festivalTask.feedback="";
+   sfx.bubble();renderFestival();
+   speak(L3(`搵到${v21Name(item.names)}啦，做得好！`,`找到${v21Name(item.names)}啦，做得好！`,`You found the ${v21Name(item.names)}. Well done!`));
+  }else if(festivalTask.found.includes(i)){
+   festivalTask.feedback=L3(`${v21Name(item.names)}已經喺購物籃啦。`,`${v21Name(item.names)}已经在购物篮啦。`,`The ${v21Name(item.names)} is already in your basket.`);
+   renderFestival();speak(festivalTask.feedback);
+  }else{
+   state.stats.hintsUsed++;saveProgress();
+   festivalTask.feedback=L3(`💛 ${v21Name(item.names)}唔喺今次清單入面，我哋再搵下啦。`,
+    `💛 ${v21Name(item.names)}不在今次清单里面，我们再找找吧。`,
+    `💛 The ${v21Name(item.names)} is not on this list. Let's keep looking.`);
+   renderFestival();speak(festivalTask.feedback);
+  }
+ });
+ document.querySelectorAll("[data-festival-money]").forEach(b=>b.onclick=()=>{
+  if(festivalTask.done)return;
+  const v=+b.dataset.festivalMoney;festivalTask.tray.push(v);
+  if(v<=10)sfx.coin();else sfx.note();
+  festivalTask.feedback="";renderFestival();
+  const total=festivalTask.tray.reduce((a,x)=>a+x,0);
+  speak(L3(`加 ${v} 蚊，而家總共 ${total} 蚊。`,`加 ${v} 元，现在总共 ${total} 元。`,`Add ${v} dollars. Now ${total} dollars in total.`));
+ });
+ document.querySelectorAll("[data-festival-tray]").forEach(b=>b.onclick=()=>{
+  festivalTask.tray.splice(+b.dataset.festivalTray,1);festivalTask.feedback="";sfx.bubble();renderFestival();
+ });
+ const clear=$("festivalClearTray");if(clear)clear.onclick=()=>{festivalTask.tray=[];festivalTask.feedback="";sfx.bubble();renderFestival()};
+ const again=$("festivalAgain");if(again)again.onclick=()=>{newFestivalTask(festivalTask.festivalId);renderFestival();sfx.bubble()};
+ $("festivalSpeak").onclick=()=>speak(v21Name(festival.greeting)+" "+
+  festivalTask.targets.map(i=>`${v21Name(festival.items[i].names)} $${festival.items[i].price}`).join("。"));
+ const checkout=$("festivalCheckout");
+ if(checkout)checkout.onclick=()=>{
+  if(!foundAll){
+   festivalTask.feedback=L3("💛 慢慢嚟，先搵齊清單上面 2 件商品啦。","💛 慢慢来，先找齐清单上面 2 件商品吧。","💛 Take your time — find both listed items first.");
+   renderFestival();speak(festivalTask.feedback);return;
+  }
+  if(trayTotal<festivalTask.total){
+   state.stats.hintsUsed++;saveProgress();
+   festivalTask.feedback=L3(`💛 就快得啦，仲差 $${festivalTask.total-trayTotal}，再加少少啦。`,
+    `💛 快好了，还差 $${festivalTask.total-trayTotal}，再加一点吧。`,
+    `💛 Nearly there — $${festivalTask.total-trayTotal} more to add.`);
+   renderFestival();speak(festivalTask.feedback);return;
+  }
+  if(trayTotal>festivalTask.total){
+   state.stats.hintsUsed++;saveProgress();
+   festivalTask.feedback=L3(`💛 唔使咁多呀，多咗 $${trayTotal-festivalTask.total}，可以拎走少少。`,
+    `💛 不用这么多呀，多了 $${trayTotal-festivalTask.total}，可以拿走一点。`,
+    `💛 That is $${trayTotal-festivalTask.total} too much. You can take a little out.`);
+   renderFestival();speak(festivalTask.feedback);return;
+  }
+  festivalTask.done=true;
+  const first=!state.v21.festival.completed[festivalTask.festivalId];
+  state.v21.festival.completed[festivalTask.festivalId]=Date.now();
+  const badgeId="festival-"+festivalTask.festivalId;
+  if(!state.v21.festival.badges.includes(badgeId))state.v21.festival.badges.push(badgeId);
+  let awarded=0;
+  if(first){state.stars+=3;awarded=3}
+  festivalTask.feedback=L3(`🎉 ${v21Name(festival.names)}任務完成！合共 $${festivalTask.total}，啱啱好。${first?"得到永久節日徽章同 3 粒星星。":"徽章已經永久保留。"}`,
+   `🎉 ${v21Name(festival.names)}任务完成！合共 $${festivalTask.total}，刚刚好。${first?"得到永久节日徽章和 3 颗星星。":"徽章已经永久保留。"}`,
+   `🎉 ${v21Name(festival.names)} complete! Total $${festivalTask.total}, exactly right.${first?" Permanent festival badge and 3 stars earned.":" Your badge is kept forever."}`);
+  v21FinishActivity("festival",{festivalId:festivalTask.festivalId});
+  sfx.chord();renderFestival();speak(festivalTask.feedback);
+ };
+}
+</script>
+<script>
+/* ---- Classroom pilot, teaching centre, backup safeguards ---- */
+let pilotWeeksChoice=4;
+let pilotFeedbackChoice={difficulty:"right",engagement:"engaged"};
+let pilotRestartArmed=false;
+let guideStep=0;
+let backupStatusMsg="";
+function pilotPlan(weeks){
+ const model=abilityModel();
+ const weakest=model.weakest?model.weakest.key:"count";
+ const skillOrder=[weakest,"coin","count","addition","change","octopus","vocab"]
+  .filter((x,i,a)=>a.indexOf(x)===i);
+ const skillNames={
+  coin:L3("認幣","认币","Coin recognition"),count:L3("點算","点算","Counting"),
+  addition:L3("加法付款","加法付款","Adding to pay"),change:L3("找續","找零","Giving change"),
+  octopus:L3("八達通","八达通","Octopus"),vocab:L3("三語詞彙","三语词汇","Trilingual words")};
+ const shopIds=["stationery","snack","super","bakery","books","icecream"];
+ return Array.from({length:weeks},(_,i)=>{
+  const skillId=skillOrder[i%skillOrder.length];
+  const shop=shopById(shopIds[i%shopIds.length]);
+  const mode=skillId==="change"?"clerk":"customer";
+  const diff=skillId==="coin"||skillId==="count"?1:skillId==="vocab"?state.diff:Math.max(2,state.diff);
+  return{week:i+1,skillId,skill:skillNames[skillId],shop,mode,diff,
+   goal:L3(`去${nameOf(shop)}完成 2–3 次${skillNames[skillId]}練習；先用啱提示階級，唔好急住減少提示。`,
+    `去${nameOf(shop)}完成 2–3 次${skillNames[skillId]}练习；先用对提示级别，不要急着减少提示。`,
+    `Visit ${nameOf(shop)} for 2–3 ${skillNames[skillId]} practices. Keep the right hint stage; do not rush to fade hints.`),
+   sign:L3("成功跡象：調整次數減少、主動讀價牌／數錢，或完成後願意再試一次。",
+    "成功迹象：调整次数减少、主动读价牌／数钱，或完成后愿意再试一次。",
+    "Signs of progress: fewer adjustments, reading tags/counting aloud independently, or wanting another try.")};
+ });
+}
+function pilotCurrentWeek(pilot){
+ if(!pilot)return 1;
+ const diff=dayDiff(pilot.startDate,todayStr());
+ return Math.min(pilot.weeks,Math.max(1,Math.floor(diff/7)+1));
+}
+function pilotSnapshot(){
+ const model=abilityModel();
+ const scores={};model.defs.forEach(d=>scores[d.key]=d.score);
+ return{at:Date.now(),scores,avgAdjust:model.avgAdjust,tasks:state.stats.tasksCompleted||0,
+  stars:state.stars,level:state.level,due:model.due};
+}
+function pilotTrendText(){
+ const pilot=state.v21.pilot;
+ if(!pilot||!pilot.baseline)return L3("開始試點後會記錄前測小任務，之後同自己比較，唔排名。",
+  "开始试点后会记录前测小任务，之后和自己比较，不排名。",
+  "Starting the pilot records a baseline mini-task for personal comparison only — no ranking.");
+ const base=pilot.baseline,now=pilotSnapshot();
+ const model=abilityModel();
+ const lines=model.defs.map(d=>{
+  const before=base.scores?base.scores[d.key]:null;
+  const after=d.score;
+  const delta=before===null||after===null?"—":(after-before>=0?"+":"")+(after-before);
+  return `${d.name} ${before===null?"—":before} → ${after===null?"—":after} (${delta})`;
+ });
+ const avgText=base.avgAdjust===null||now.avgAdjust===null
+  ?L3("平均調整：未有足夠紀錄","平均调整：未有足够记录","Average adjustments: not enough record yet")
+  :L3(`平均每任務調整 ${base.avgAdjust.toFixed(1)} → ${now.avgAdjust.toFixed(1)} 次（少啲通常代表更獨立）`,
+     `平均每任务调整 ${base.avgAdjust.toFixed(1)} → ${now.avgAdjust.toFixed(1)} 次（少一点通常代表更独立）`,
+     `Average adjustments per task ${base.avgAdjust.toFixed(1)} → ${now.avgAdjust.toFixed(1)} (fewer usually means more independence)`);
+ return lines.join(" · ")+"\n"+avgText+"\n"+
+  L3(`試點期間完成任務 ${Math.max(0,now.tasks-(base.tasks||0))} 次；星星 ${base.stars||0} → ${now.stars}。只同自己前後比較，唔排名。`,
+     `试点期间完成任务 ${Math.max(0,now.tasks-(base.tasks||0))} 次；星星 ${base.stars||0} → ${now.stars}。只和自己前后比较，不排名。`,
+     `Tasks during pilot: ${Math.max(0,now.tasks-(base.tasks||0))}; stars ${base.stars||0} → ${now.stars}. Personal before/after only — no ranking.`);
+}
+function pilotSummaryText(){
+ const pilot=state.v21.pilot;
+ if(!pilot)return L3("未開始課堂試點。","未开始课堂试点。","Classroom pilot not started yet.");
+ const plan=pilotPlan(pilot.weeks);
+ const feedback=pilot.feedback.slice(-12);
+ const countBy=(field,value)=>feedback.filter(x=>x[field]===value).length;
+ return [
+  L3(`《快樂小商場》課堂試點週摘要（${pilot.weeks} 星期）`,`《快乐小商场》课堂试点周摘要（${pilot.weeks} 星期）`,`Happy Mini Mall classroom pilot summary (${pilot.weeks} weeks)`),
+  L3(`開始日期：${pilot.startDate}；目前第 ${pilotCurrentWeek(pilot)} 星期；已完成星期：${pilot.completedWeeks.length?pilot.completedWeeks.join("、"):"未標記"}`,
+   `开始日期：${pilot.startDate}；目前第 ${pilotCurrentWeek(pilot)} 星期；已完成星期：${pilot.completedWeeks.length?pilot.completedWeeks.join("、"):"未标记"}`,
+   `Start: ${pilot.startDate}; current week ${pilotCurrentWeek(pilot)}; completed weeks: ${pilot.completedWeeks.length?pilot.completedWeeks.join(", "):"none marked"}`),
+  L3("每週計劃：","每周计划：","Weekly plan:"),
+  ...plan.map(w=>L3(`第 ${w.week} 星期：${w.skill} · ${nameOf(w.shop)} · ${w.mode==="clerk"?"店員":"顧客"} · ${diffName(w.diff)}。${w.goal}`,
+   `第 ${w.week} 星期：${w.skill} · ${nameOf(w.shop)} · ${w.mode==="clerk"?"店员":"顾客"} · ${diffName(w.diff)}。${w.goal}`,
+   `Week ${w.week}: ${w.skill} · ${nameOf(w.shop)} · ${w.mode} · ${diffName(w.diff)}. ${w.goal}`)),
+  L3(`30 秒快速回饋（最近 ${feedback.length} 次）：太易 ${countBy("difficulty","easy")} · 啱啱好 ${countBy("difficulty","right")} · 太難 ${countBy("difficulty","hard")}；投入 ${countBy("engagement","engaged")} · 需休息 ${countBy("engagement","rest")}。`,
+   `30 秒快速回馈（最近 ${feedback.length} 次）：太易 ${countBy("difficulty","easy")} · 刚刚好 ${countBy("difficulty","right")} · 太难 ${countBy("difficulty","hard")}；投入 ${countBy("engagement","engaged")} · 需休息 ${countBy("engagement","rest")}。`,
+   `30-second feedback (latest ${feedback.length}): too easy ${countBy("difficulty","easy")} · just right ${countBy("difficulty","right")} · too hard ${countBy("difficulty","hard")}; engaged ${countBy("engagement","engaged")} · needs rest ${countBy("engagement","rest")}.`),
+  L3("個人前後趨勢（唔排名）：","个人前后趋势（不排名）：","Personal before/after trend (no ranking):"),
+  pilotTrendText()
+ ].join("\n");
+}
+function renderPilotSection(){
+ const pilot=state.v21.pilot;
+ const weeks=pilot?pilot.weeks:pilotWeeksChoice;
+ const plan=pilotPlan(weeks);
+ const current=pilot?pilotCurrentWeek(pilot):1;
+ const latestFeedback=pilot&&pilot.feedback.length?pilot.feedback[pilot.feedback.length-1]:null;
+ return `
+  <p class="font-bold text-slate-600 mt-2">${L3("揀 2／4／6 星期，系統按目前最需要練習嘅技能排每週店舖同目標。前後只同自己比較，唔排名、唔公開。",
+   "选 2／4／6 星期，系统按目前最需要练习的技能排每周店铺和目标。前后只和自己比较，不排名、不公开。",
+   "Choose 2, 4 or 6 weeks. Weekly shops and goals follow the skill needing most practice. Before/after is personal only — no ranking or publishing.")}</p>
+  <div class="v21-segment" role="group" aria-label="${L3("試點長度","试点长度","Pilot length")}">
+   ${[2,4,6].map(w=>`<button class="jelly" data-pilot-weeks="${w}" aria-pressed="${weeks===w}" ${pilot?"disabled":""}>${L3(`${w} 星期`,`${w} 星期`,`${w} weeks`)}</button>`).join("")}
+  </div>
+  ${pilot?`<div class="banner banner-green mt-4">${L3(`試點進行中：${pilot.startDate} 開始，目前第 ${current} / ${pilot.weeks} 星期。`,
+    `试点进行中：${pilot.startDate} 开始，目前第 ${current} / ${pilot.weeks} 星期。`,
+    `Pilot in progress: started ${pilot.startDate}, now week ${current} of ${pilot.weeks}.`)}</div>`
+   :`<div class="v21-actions"><button id="startPilot" class="v21-primary jelly">${uiIcon("play")}${L3("開始試點並記錄前測","开始试点并记录前测","Start pilot and record baseline")}</button></div>`}
+  <div class="v21-plan">${plan.map(w=>{
+   const done=pilot&&pilot.completedWeeks.includes(w.week);
+   return `<div class="v21-week ${done?"done":""}">
+    <strong>${L3(`第 ${w.week} 星期`,`第 ${w.week} 星期`,`Week ${w.week}`)} · ${esc(w.skill)}</strong>
+    <p class="mt-1">${w.shop.emoji} ${esc(nameOf(w.shop))} · ${w.mode==="clerk"?I18N[state.lang].clerk:I18N[state.lang].customer} · ${diffName(w.diff)}</p>
+    <p class="mt-1">${esc(w.goal)}</p>
+    <p class="mt-1 text-slate-600">${esc(w.sign)}</p>
+    ${pilot?`<button class="jelly ${done?"bg-emerald-400 text-white":"bg-white"} rounded-full px-4 py-2 font-black mt-3" data-pilot-week-done="${w.week}" aria-pressed="${!!done}">
+      ${done?"✅ "+L3("呢星期已完成","这星期已完成","Week complete"):L3("標記呢星期完成","标记这星期完成","Mark week complete")}</button>`:""}
+   </div>`}).join("")}</div>
+  <h4 class="font-black text-lg mt-6">${uiIcon("clock")}${L3("30 秒快速回饋","30 秒快速回馈","30-second quick feedback")}</h4>
+  <p class="font-bold text-slate-600 mt-1">${L3("課堂後撳兩下就得，唔使寫長文。","课堂后点两下就可以，不用写长文。","Two taps after class — no long writing needed.")}
+   ${latestFeedback?L3(`最近一次：${fmtTime(latestFeedback.at)}，第 ${latestFeedback.week} 星期。`,`最近一次：${fmtTime(latestFeedback.at)}，第 ${latestFeedback.week} 星期。`,`Latest: ${fmtTime(latestFeedback.at)}, week ${latestFeedback.week}.`):""}</p>
+  <p class="font-black mt-3">${L3("難度點？","难度怎样？","How was the difficulty?")}</p>
+  <div class="v21-segment">
+   ${[["easy",L3("太易","太易","Too easy")],["right",L3("啱啱好","刚刚好","Just right")],["hard",L3("太難","太难","Too hard")]]
+    .map(([value,label])=>`<button class="jelly" data-pilot-difficulty="${value}" aria-pressed="${pilotFeedbackChoice.difficulty===value}">${label}</button>`).join("")}
+  </div>
+  <p class="font-black mt-3">${L3("投入程度點？","投入程度怎样？","How engaged was the child?")}</p>
+  <div class="v21-segment">
+   ${[["engaged",L3("投入","投入","Engaged")],["rest",L3("需休息","需休息","Needs rest")]]
+    .map(([value,label])=>`<button class="jelly" data-pilot-engagement="${value}" aria-pressed="${pilotFeedbackChoice.engagement===value}">${label}</button>`).join("")}
+  </div>
+  <div class="v21-actions">
+   <button id="savePilotFeedback" class="v21-primary jelly" ${pilot?"":"disabled"}>${uiIcon("check")}${L3("保存快速回饋","保存快速回馈","Save quick feedback")}</button>
+   <button id="copyPilotSummary" class="v21-secondary jelly" ${pilot?"":"disabled"}>${uiIcon("book")}${L3("複製試點週摘要","复制试点周摘要","Copy pilot summary")}</button>
+   ${pilot?`<button id="restartPilot" class="danger-btn jelly">${uiIcon("refresh")}${pilotRestartArmed
+     ?L3("家長確認：再撳一次重新開始試點","家长确认：再点一次重新开始试点","Parent confirm: tap again to restart pilot")
+     :L3("重新開始試點","重新开始试点","Restart pilot")}</button>`:""}
+   <span id="pilotMsg" class="font-black" aria-live="polite"></span>
+  </div>
+  <h4 class="font-black text-lg mt-5">${uiIcon("target")}${L3("前後小任務個人趨勢（唔排名）","前后小任务个人趋势（不排名）","Before/after personal trend (no ranking)")}</h4>
+  <pre class="report-pre">${esc(pilotTrendText())}</pre>`;
+}
+function wirePilotSection(){
+ document.querySelectorAll("[data-pilot-weeks]").forEach(b=>b.onclick=()=>{
+  pilotWeeksChoice=+b.dataset.pilotWeeks;sfx.bubble();renderV21ParentCard(true);
+ });
+ const start=$("startPilot");
+ if(start)start.onclick=()=>{
+  state.v21.pilot={weeks:pilotWeeksChoice,startDate:todayStr(),startedAt:Date.now(),
+   baseline:pilotSnapshot(),completedWeeks:[],feedback:[]};
+  pilotRestartArmed=false;saveProgress();sfx.chord();renderV21ParentCard(true);
+  const msg=$("pilotMsg");if(msg)msg.textContent=L3("✅ 試點已開始，前測已記錄。","✅ 试点已开始，前测已记录。","✅ Pilot started; baseline recorded.");
+ };
+ document.querySelectorAll("[data-pilot-week-done]").forEach(b=>b.onclick=()=>{
+  const pilot=state.v21.pilot;if(!pilot)return;
+  const week=+b.dataset.pilotWeekDone;
+  const at=pilot.completedWeeks.indexOf(week);
+  if(at>=0)pilot.completedWeeks.splice(at,1);else pilot.completedWeeks.push(week);
+  pilot.completedWeeks.sort((a,b)=>a-b);
+  saveProgress();sfx.bubble();renderV21ParentCard(true);
+ });
+ document.querySelectorAll("[data-pilot-difficulty]").forEach(b=>b.onclick=()=>{
+  pilotFeedbackChoice.difficulty=b.dataset.pilotDifficulty;sfx.bubble();renderV21ParentCard(true);
+ });
+ document.querySelectorAll("[data-pilot-engagement]").forEach(b=>b.onclick=()=>{
+  pilotFeedbackChoice.engagement=b.dataset.pilotEngagement;sfx.bubble();renderV21ParentCard(true);
+ });
+ const saveFeedback=$("savePilotFeedback");
+ if(saveFeedback)saveFeedback.onclick=()=>{
+  const pilot=state.v21.pilot;if(!pilot)return;
+  pilot.feedback.push({at:Date.now(),week:pilotCurrentWeek(pilot),
+   difficulty:pilotFeedbackChoice.difficulty,engagement:pilotFeedbackChoice.engagement});
+  pilot.feedback=pilot.feedback.slice(-60);
+  logActivity("pilot-feedback",{});saveProgress();sfx.chord();renderV21ParentCard(true);
+  const msg=$("pilotMsg");if(msg)msg.textContent=L3("✅ 快速回饋已保存。","✅ 快速回馈已保存。","✅ Quick feedback saved.");
+ };
+ const copySummary=$("copyPilotSummary");
+ if(copySummary)copySummary.onclick=async()=>{
+  const ok=await copyText(pilotSummaryText());
+  const msg=$("pilotMsg");
+  if(msg)msg.textContent=ok?L3("✅ 試點週摘要已複製。","✅ 试点周摘要已复制。","✅ Pilot summary copied.")
+   :L3("💛 複製唔到，請截圖或用週報下載。","💛 复制不到，请截图或用周报下载。","💛 Copy failed — use a screenshot or weekly report download.");
+  if(ok)sfx.bubble();
+ };
+ const restart=$("restartPilot");
+ if(restart)restart.onclick=()=>{
+  if(!pilotRestartArmed){
+   pilotRestartArmed=true;renderV21ParentCard(true);
+   setTimeout(()=>{pilotRestartArmed=false;if(state.view==="parent")renderV21ParentCard(true)},5000);
+   return;
+  }
+  pilotRestartArmed=false;state.v21.pilot=null;saveProgress();sfx.bubble();renderV21ParentCard(true);
+ };
+}
+function guideSteps(){
+ return [
+  {emoji:"🏬",title:L3("先睇今日任務","先看今日任务","Start with today's task"),
+   text:L3("大廳只突出今日任務、精靈夥伴同一個大開始掣。唔知做咩時，撳大掣就得。",
+    "大厅只突出今日任务、精灵伙伴和一个大开始按钮。不知道做什么时，点大按钮就可以。",
+    "The lobby highlights today's task, the spirit buddy and one big start button. When unsure, tap the big button.")},
+  {emoji:"🛍️",title:L3("入店搵商品","入店找商品","Find items in a shop"),
+   text:L3("跟購物清單搵商品，撳一下放入購物籃。商品下面有三語詞彙卡；撳錯唔會扣星，會溫和提示。",
+    "跟购物清单找商品，点一下放进购物篮。商品下面有三语词汇卡；点错不会扣星，会温和提示。",
+    "Follow the shopping list and tap items into the basket. Word cards sit under products; mistakes never deduct stars.")},
+  {emoji:"🪙",title:L3("付款同找續","付款和找零","Pay and give change"),
+   text:L3("撳硬幣／紙幣放入托盤，語音會報總數；撳錯可以拎返出嚟。店員模式用數線由售價數上去。",
+    "点硬币／纸币放进托盘，语音会报总数；点错可以拿回来。店员模式用数线从售价数上去。",
+    "Tap coins/notes into the tray and hear the running total. Take money back any time. Shopkeeper mode counts up on a number line.")},
+  {emoji:"🌿",title:L3("休息、設定同家長區","休息、设置和家长区","Rest, settings and parent area"),
+   text:L3("頂部有休息掣；設定入面有護眼專注、提示階級、字距行距、音量同進階無障礙。家長區有 AI 分析、試點、教學同備份。",
+    "顶部有休息按钮；设置里面有护眼专注、提示级别、字距行距、音量和进阶无障碍。家长区有 AI 分析、试点、教学和备份。",
+    "Rest is at the top. Settings include calm mode, hint stages, spacing, volumes and advanced accessibility. The parent area holds AI analysis, pilot tools, teaching and backup.")}
+ ];
+}
+function openGuide(step){
+ guideStep=Math.min(3,Math.max(0,step||0));
+ renderGuide();
+ $("guideModal").classList.remove("hidden");
+ sfx.bubble();
+}
+function renderGuide(){
+ const steps=guideSteps(),step=steps[guideStep];
+ const card=$("guideModalCard");if(!card)return;
+ card.innerHTML=`
+  <button class="jelly bg-pink-100 rounded-full font-black close-modal" id="guideClose" aria-label="${L3("關閉","关闭","Close")}">✕ <span class="close-label">${L3("關閉","关闭","Close")}</span></button>
+  <div class="text-center">
+   <div class="text-6xl" aria-hidden="true">${step.emoji}</div>
+   <h3 class="text-3xl font-black mt-2">${esc(step.title)}</h3>
+   <p class="font-bold text-slate-600 text-lg mt-3">${esc(step.text)}</p>
+   <div class="v21-guide-dots" aria-hidden="true">${steps.map((_,i)=>`<i class="${i===guideStep?"active":""}"></i>`).join("")}</div>
+   <p class="font-black">${L3(`第 ${guideStep+1} / ${steps.length} 步`,`第 ${guideStep+1} / ${steps.length} 步`,`Step ${guideStep+1} of ${steps.length}`)}</p>
+  </div>
+  <div class="v21-actions" style="justify-content:center">
+   ${guideStep>0?`<button id="guideBack" class="v21-secondary jelly">${uiIcon("back")}${L3("上一步","上一步","Back")}</button>`:""}
+   ${guideStep<steps.length-1
+     ?`<button id="guideNext" class="v21-primary jelly">${uiIcon("next")}${L3("下一步","下一步","Next")}</button>`
+     :`<button id="guideDone" class="v21-primary jelly">${uiIcon("play")}${L3("開始玩","开始玩","Start playing")}</button>`}
+   <button id="guideSkip" class="v21-secondary jelly">${L3("跳過引導","跳过引导","Skip guide")}</button>
+   <button id="guideSpeak" class="v21-secondary jelly">${uiIcon("volume")}${L3("朗讀","朗读","Read aloud")}</button>
+  </div>`;
+ const finish=()=>{
+  state.v21.guideSeen=true;saveProgress();
+  $("guideModal").classList.add("hidden");stopSpeech();sfx.bubble();
+ };
+ $("guideClose").onclick=finish;
+ $("guideSkip").onclick=finish;
+ const back=$("guideBack");if(back)back.onclick=()=>{guideStep--;renderGuide();sfx.bubble()};
+ const next=$("guideNext");if(next)next.onclick=()=>{guideStep++;renderGuide();sfx.bubble()};
+ const done=$("guideDone");if(done)done.onclick=finish;
+ $("guideSpeak").onclick=()=>speak(step.title+"。"+step.text);
+}
+function quickCardText(){
+ return [
+  L3("《快樂小商場》家長一頁上手卡","《快乐小商场》家长一页上手卡","Happy Mini Mall Parent One-Page Quick Card"),
+  L3("1. 大廳：睇今日任務，撳大開始掣；更多玩法收埋喺下面，唔使一次過學晒。",
+   "1. 大厅：看今日任务，点大开始按钮；更多玩法收在下面，不用一次学完。",
+   "1. Lobby: check today's task and tap the big start button. More play options are folded below."),
+  L3("2. 店舖：跟清單搵商品，撳商品放入籃；詞彙卡可三語朗讀，撳錯唔扣星。",
+   "2. 店铺：跟清单找商品，点商品放进篮；词汇卡可三语朗读，点错不扣星。",
+   "2. Shop: find listed items and tap them into the basket. Word cards read in three languages; mistakes never deduct stars."),
+  L3("3. 付款：撳錢幣入托盤，聽累加報數；撳錯用「拎返出嚟」。店員找續用數線數上去。",
+   "3. 付款：点钱币进托盘，听累加报数；点错用「拿回来」。店员找零用数线数上去。",
+   "3. Pay: tap money into the tray and hear the running total. Use Take Back for mistakes. Count up on the number line for change."),
+  L3("4. SEN 輔助：護眼專注、圓點提示三階、慢速發音、字距行距、音量、休息掣；設定可長按鎖定。",
+   "4. SEN 辅助：护眼专注、圆点提示三阶、慢速发音、字距行距、音量、休息按钮；设置可长按锁定。",
+   "4. SEN helpers: calm mode, three hint stages, slow voice, spacing, volumes and rest. Long-press to lock settings."),
+  L3("5. 家長區：AI 本機分析、一鍵針對練習、指定任務、試點、教學、備份；兒童介面冇 AI 入口、永不賣廣告。",
+   "5. 家长区：AI 本机分析、一键针对练习、指定任务、试点、教学、备份；儿童界面没有 AI 入口、永不卖广告。",
+   "5. Parent area: on-device AI analysis, targeted practice, assigned tasks, pilot, teaching and backup. No AI entry for children; never any ads."),
+  L3("6. 生活遷移：屋企小賣部用真錢／玩具錢；真超市讀價牌；帶 $20 買 3 樣練預算。",
+   "6. 生活迁移：家里小卖部用真钱／玩具钱；真超市读价牌；带 $20 买 3 样练预算。",
+   "6. Real-life transfer: home mini-shop with real/toy money, supermarket price tags, and $20-for-3-items budgeting."),
+  L3("7. 備份：定期匯出檔案／代碼或用系統分享存入 Drive／OneDrive App；還原前先睇差異預覽。",
+   "7. 备份：定期导出文件／代码或用系统分享存入 Drive／OneDrive App；还原前先看差异预览。",
+   "7. Backup: regularly export a file/code or share to the Drive/OneDrive app. Check the restore diff preview before confirming.")
+ ].join("\n\n");
+}
+function renderTeachingSection(){
+ const faqs=[
+  [L3("離線用唔用到？","离线能不能用？","Does it work offline?"),
+   L3("核心遊戲、進度、本機 AI 分析、生活任務同節日市集都離線可用。有網絡且非護眼專注模式時，程式會自動檢查同源 version.json，唔傳送學童資料；離線靜默。雲端 AI 只會喺家長主動使用時連外。",
+    "核心游戏、进度、本机 AI 分析、生活任务和节日市集都离线可用。有网络且非护眼专注模式时，程序会自动检查同源 version.json，不传送学童资料；离线静默。云端 AI 只会在家长主动使用时连外。",
+    "Core play, progress, on-device AI analysis, life tasks and festival market work offline. When online and not in calm mode, the app automatically checks same-origin version.json without sending child data; offline checks stay silent. Cloud AI connects out only when a parent uses it.")],
+  [L3("裝置冇廣東話／普通話語音點算？","设备没有广东话／普通话语音怎么办？","What if the device has no Cantonese/Mandarin voice?"),
+   L3("唔會用錯語言代替。程式會顯示大字句子逐句高亮帶讀；家長區「三語語音測試」可試聽同睇邊種語言有語音。慢速發音同朗讀音量喺設定調整。",
+    "不会用错语言代替。程序会显示大字句子逐句高亮带读；家长区「三语语音测试」可试听和看哪种语言有语音。慢速发音和朗读音量在设置调整。",
+    "It never substitutes the wrong language. Big sentences are highlighted one by one instead. Use the parent-area voice test to check each language; slow voice and volume are in Settings.")],
+  [L3("AI Key 私隱點處理？","AI Key 私隐怎样处理？","How are AI keys kept private?"),
+   L3("本機分析唔使 Key。家長自帶 Agent 最多 5 個，本地／免費優先；Key 只存裝置（預設只存今次工作階段），絕不上傳後端，進度匯出會剔除。傳雲端前必先預覽匿名化摘要，唔含學童姓名。",
+    "本机分析不用 Key。家长自带 Agent 最多 5 个，本地／免费优先；Key 只存设备（默认只存今次工作阶段），绝不上载后端，进度导出会剔除。传云端前必先预览匿名化摘要，不含学童姓名。",
+    "On-device analysis needs no key. Up to 5 parent-supplied agents, local/free first. Keys stay on the device (session-only by default), never go to a backend, and are stripped from export. Cloud sends require previewing an anonymised summary with no child name.")],
+  [L3("教師鎖點用？唔記得點解鎖點算？","教师锁怎样用？忘记怎样解锁怎么办？","How does the teacher lock work?"),
+   L3("撳住頂部「長按鎖定」1.2 秒鎖定語言、難度同輔助開關；再長按「已鎖定」1.2 秒解鎖。鎖定時畫面會清楚寫明解鎖方法，唔使密碼。",
+    "按住顶部「长按锁定」1.2 秒锁定语言、难度和辅助开关；再长按「已锁定」1.2 秒解锁。锁定时画面会清楚写明解锁方法，不用密码。",
+    "Hold “Hold to lock” for 1.2 seconds to lock language, level and helpers. Hold the locked button for 1.2 seconds to unlock. The screen explains this while locked; no password needed.")],
+  [L3("新版本提示會唔會強制更新或追蹤？","新版本提示会不会强制更新或追踪？","Are update prompts forced or tracking?"),
+   L3("唔會。只喺有網絡、非護眼專注模式時檢查同源 version.json；可立即更新、稍後提醒或跳過此版。離線靜默，唔追蹤，進度保留喺裝置。",
+    "不会。只在有网络、非护眼专注模式时检查同源 version.json；可立即更新、稍后提醒或跳过此版。离线静默，不追踪，进度保留在设备。",
+    "No. It only checks same-origin version.json when online and not in calm mode. Update now, remind later, or skip the version. Offline stays silent, no tracking, progress stays on device.")],
+  [L3("開關掃描／停留選擇點關閉？","开关扫描／停留选择怎样关闭？","How do I turn off switch scanning / dwell selection?"),
+   L3("去頂部「設定」→「進階無障礙」隨時關閉。掃描時撳空白鍵或底部大掣選取；停留選擇可揀停留時間。高對比同字體三檔都喺同一處。",
+    "去顶部「设置」→「进阶无障碍」随时关闭。扫描时按空白键或底部大按钮选取；停留选择可选停留时间。高对比和字体三档都在同一处。",
+    "Open Settings → Advanced accessibility to turn them off any time. During scanning, press Space or the big bottom button to choose. Dwell time, high contrast and font size are in the same place.")]
+ ];
+ return `
+  <p class="font-bold text-slate-600 mt-2">${L3("首次引導可隨時重開；家長一頁上手卡可下載列印；常見問題涵蓋離線、語音、AI Key 私隱、教師鎖、更新同無障礙。",
+   "首次引导可随时重开；家长一页上手卡可下载打印；常见问题涵盖离线、语音、AI Key 私隐、教师锁、更新和无障碍。",
+   "Replay the first-run guide any time, download a printable parent quick card, and check FAQs on offline use, voices, AI-key privacy, teacher lock, updates and accessibility.")}</p>
+  <div class="v21-actions">
+   <button id="reopenGuide" class="v21-primary jelly">${uiIcon("play")}${L3("重開首次引導精靈","重开首次引导精灵","Replay first-run guide")}</button>
+   <button id="downloadQuickCard" class="v21-secondary jelly">${uiIcon("printer")}${L3("下載家長一頁上手卡","下载家长一页上手卡","Download parent quick card")}</button>
+   <button id="copyQuickCard" class="v21-secondary jelly">${uiIcon("book")}${L3("複製上手卡文字","复制上手卡文字","Copy quick-card text")}</button>
+   <span id="teachingMsg" class="font-black" aria-live="polite"></span>
+  </div>
+  <pre class="report-pre">${esc(quickCardText())}</pre>
+  <h4 class="font-black text-lg mt-5">${uiIcon("chat")}${L3("常見問題","常见问题","Frequently asked questions")}</h4>
+  ${faqs.map(([q,a])=>`<details class="mt-2"><summary>${esc(q)}</summary>
+    <p class="font-bold text-slate-600 mt-2">${esc(a)}</p></details>`).join("")}`;
+}
+function wireTeachingSection(){
+ const reopen=$("reopenGuide");if(reopen)reopen.onclick=()=>openGuide(0);
+ const download=$("downloadQuickCard");
+ if(download)download.onclick=()=>{
+  const html="<!doctype html><html lang=\""+document.documentElement.lang+"\"><head><meta charset=\"utf-8\">"+
+   "<title>Happy Mini Mall Parent Quick Card</title><style>body{font-family:'PingFang HK','Microsoft JhengHei','Noto Sans TC',sans-serif;color:#2f2a4a;margin:24px;line-height:1.7;font-size:18px}pre{white-space:pre-wrap;font:inherit}h1{font-size:26px}@media print{body{margin:12mm}}</style></head><body><h1>🏬 "+
+   esc(L3("快樂小商場家長一頁上手卡","快乐小商场家长一页上手卡","Happy Mini Mall Parent Quick Card"))+"</h1><pre>"+esc(quickCardText())+"</pre></body></html>";
+  downloadText("happy-mini-mall-parent-quick-card.html",html,"text/html;charset=utf-8");
+  const msg=$("teachingMsg");if(msg)msg.textContent=L3("✅ 已下載，用瀏覽器開啟即可列印／儲存 PDF。","✅ 已下载，用浏览器开启即可打印／保存 PDF。","✅ Downloaded — open in a browser to print or save as PDF.");
+ };
+ const copy=$("copyQuickCard");
+ if(copy)copy.onclick=async()=>{
+  const ok=await copyText(quickCardText());
+  const msg=$("teachingMsg");
+  if(msg)msg.textContent=ok?L3("✅ 上手卡文字已複製。","✅ 上手卡文字已复制。","✅ Quick-card text copied.")
+   :L3("💛 複製唔到，請用下載版。","💛 复制不到，请用下载版。","💛 Copy failed — use the download.");
+  if(ok)sfx.bubble();
+ };
+}
+function backupReminderDue(now){
+ now=now||Date.now();
+ const backup=state.v21.backup;
+ if(backup.reminderSnoozedUntil&&now<backup.reminderSnoozedUntil)return false;
+ if(!backup.lastExportAt)return (state.stats.tasksCompleted||0)>=3||state.stars>=6;
+ return now-backup.lastExportAt>14*86400000;
+}
+function markBackupDone(allProfiles){
+ const now=Date.now();
+ state.v21.backup.lastExportAt=now;
+ state.v21.backup.reminderSnoozedUntil=0;
+ if(allProfiles||exportScope==="all"){
+  profiles.forEach(p=>{
+   if(p.id===activeProfileId)return;
+   if(!p.data)p.data={};
+   if(!p.data.v21)p.data.v21=v21Default({guideSeen:true});
+   if(!p.data.v21.backup)p.data.v21.backup={};
+   p.data.v21.backup.lastExportAt=now;
+   p.data.v21.backup.reminderSnoozedUntil=0;
+  });
+ }
+ saveProgress();v21RenderLobbyBanners();
+ if(state.view==="parent")renderV21ParentCard(true);
+}
+async function shareBackup(){
+ const payload=exportPayload();
+ const filename=exportScope==="all"?"happy-mini-mall-all-profiles.json":"happy-mini-mall-progress.json";
+ const text=JSON.stringify(payload,null,2);
+ const codeBox=$("progressCode");if(codeBox)codeBox.value=payloadCode(payload);
+ let shared=false;
+ try{
+  if(typeof File!=="undefined"&&navigator.share&&navigator.canShare){
+   const file=new File([text],filename,{type:"application/json"});
+   if(navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],
+     title:L3("快樂小商場進度備份","快乐小商场进度备份","Happy Mini Mall progress backup"),
+     text:L3("請揀 Google Drive 或 OneDrive App 儲存呢份備份。","请选 Google Drive 或 OneDrive App 保存这份备份。","Choose the Google Drive or OneDrive app to save this backup.")});
+    shared=true;
+   }
+  }
+ }catch(e){
+  if(e&&e.name==="AbortError"){
+   backupStatusMsg=L3("已取消分享，備份未儲存。原本進度冇被改動。","已取消分享，备份未保存。原本进度没有被改动。","Sharing cancelled; backup not saved. Current progress was not changed.");
+   const msg=$("progressMsg");if(msg)msg.textContent=backupStatusMsg;
+   return;
+  }
+ }
+ if(!shared){
+  downloadText(filename,text,"application/json;charset=utf-8");
+  backupStatusMsg=L3("✅ 此裝置未支援分享檔案，已改為下載備份。請將檔案存入 Google Drive／OneDrive App；程式唔會收集密碼，亦唔會直連同步。",
+   "✅ 此设备未支持分享文件，已改为下载备份。请将文件存入 Google Drive／OneDrive App；程序不会收集密码，也不会直连同步。",
+   "✅ File sharing is unavailable here, so the backup was downloaded. Save it into the Google Drive/OneDrive app; no passwords are collected and there is no direct sync.");
+ }else{
+  backupStatusMsg=L3("✅ 已開啟系統分享。請確認揀咗 Google Drive 或 OneDrive App 並完成儲存；程式唔會收集密碼，亦唔會直連同步。",
+   "✅ 已开启系统分享。请确认选了 Google Drive 或 OneDrive App 并完成保存；程序不会收集密码，也不会直连同步。",
+   "✅ System share opened. Confirm you chose Google Drive or OneDrive and finished saving; no passwords are collected and there is no direct sync.");
+ }
+ markBackupDone(exportScope==="all");
+ const msg=$("progressMsg");if(msg)msg.textContent=backupStatusMsg;
+ sfx.chord();
+}
+function renderBackupSection(){
+ const last=state.v21.backup.lastExportAt;
+ const due=backupReminderDue();
+ return `
+  <p class="font-bold text-slate-600 mt-2">${L3("進度只存呢部裝置。定期匯出檔案／代碼，或用系統分享存入 Google Drive／OneDrive App，換裝置先唔怕唔見。程式唔收集密碼、唔扮直連同步，匯出會剔除 AI Key。",
+   "进度只存这台设备。定期导出文件／代码，或用系统分享存入 Google Drive／OneDrive App，换设备才不怕不见。程序不收集密码、不假装直连同步，导出会剔除 AI Key。",
+   "Progress stays on this device. Export a file/code regularly, or share it to the Google Drive/OneDrive app, so a new device does not lose it. No passwords are collected, no direct sync is claimed, and AI keys are stripped from export.")}</p>
+  <div class="banner ${due?"banner-yellow":"banner-green"} mt-4">
+   ${due?"💾 "+L3("備份提醒：好耐未備份，建議而家備份一次。","备份提醒：很久未备份，建议现在备份一次。","Backup reminder: it has been a while — back up now.")
+     :"✅ "+L3("備份狀態良好。","备份状态良好。","Backup status looks good.")}
+   <div style="font-weight:800" class="mt-1">${last
+     ?L3(`上次備份：${fmtTime(last)}`,`上次备份：${fmtTime(last)}`,`Last backup: ${fmtTime(last)}`)
+     :L3("未有備份紀錄。","未有备份记录。","No backup recorded yet.")}</div>
+  </div>
+  <div class="v21-actions">
+   <button id="v21ShareBackup" class="v21-primary jelly">${uiIcon("save")}${L3("用系統分享存入 Drive／OneDrive App","用系统分享存入 Drive／OneDrive App","Share to Drive / OneDrive app")}</button>
+   <button id="v21ExportBackup" class="v21-secondary jelly">${uiIcon("save")}${L3("匯出進度檔案","导出进度文件","Export progress file")}</button>
+   <button id="v21SnoozeBackup" class="v21-secondary jelly">${uiIcon("clock")}${L3("7 日後再提我","7 日后再提醒我","Remind me in 7 days")}</button>
+  </div>
+  <p class="font-bold text-slate-600 mt-2">${L3("還原時會先顯示差異預覽（星星、學童檔案數、Level、背包同詞彙對照），家長確認先會覆蓋或加入新檔案。",
+   "还原时会先显示差异预览（星星、学童档案数、Level、背包和词汇对照），家长确认才会覆盖或加入新档案。",
+   "Restore shows a diff preview first (stars, profile count, level, backpack and words) before a parent confirms replace or add-as-new.")}</p>
+  <h4 class="font-black text-lg mt-5">${uiIcon("refresh")}${L3("程式版本與更新","程序版本与更新","App version and updates")} · v${APP_VERSION}</h4>
+  <p class="font-bold text-slate-600 mt-1">${L3("開啟同定期檢查同源 version.json；只喺有網絡、非護眼專注模式時進行，離線靜默、唔強制、唔追蹤。",
+   "开启和定期检查同源 version.json；只在有网络、非护眼专注模式时进行，离线静默、不强制、不追踪。",
+   "Checks same-origin version.json on open and periodically, only when online and not in calm mode. Offline is silent; never forced, no tracking.")}</p>
+  <div class="v21-actions">
+   <button id="v21CheckUpdate" class="v21-secondary jelly">${uiIcon("refresh")}${L3("而家檢查更新","现在检查更新","Check for updates now")}</button>
+   <span id="v21UpdateMsg" class="font-black" aria-live="polite">${esc(v21UpdateStatusMsg)}</span>
+  </div>
+  ${backupStatusMsg?`<p class="font-black mt-3" aria-live="polite">${esc(backupStatusMsg)}</p>`:""}`;
+}
+function wireBackupSection(){
+ const share=$("v21ShareBackup");if(share)share.onclick=shareBackup;
+ const exp=$("v21ExportBackup");if(exp)exp.onclick=()=>{const b=$("exportBtn");if(b)b.click()};
+ const snooze=$("v21SnoozeBackup");
+ if(snooze)snooze.onclick=()=>{
+  state.v21.backup.reminderSnoozedUntil=Date.now()+7*86400000;
+  saveProgress();v21RenderLobbyBanners();renderV21ParentCard(true);sfx.bubble();
+ };
+ const check=$("v21CheckUpdate");
+ if(check)check.onclick=async()=>{
+  check.disabled=true;
+  const msg=$("v21UpdateMsg");if(msg)msg.textContent=L3("⏳ 檢查中…","⏳ 检查中…","⏳ Checking…");
+  await checkForUpdates({manual:true});
+  if(state.view==="parent")renderV21ParentCard(true);
+ };
+}
+function importDiffHTML(norm){
+ const currentProfiles=profiles.map(p=>p.id===activeProfileId?{name:p.name,data:profileSnapshot()}:p);
+ const sum=(list,field)=>list.reduce((a,p)=>a+v21Int(p.data&&p.data[field]),0);
+ const backpackCount=list=>list.reduce((a,p)=>a+((p.data&&p.data.backpack)||[]).length,0);
+ const vocabCount=list=>list.reduce((a,p)=>a+((p.data&&p.data.vocabLearned)||[]).length,0);
+ const maxLevel=list=>Math.max(1,...list.map(p=>v21Int(p.data&&p.data.level,1)));
+ const rows=[
+  [L3("學童檔案數","学童档案数","Child profiles"),currentProfiles.length,norm.profiles.length],
+  [L3("星星總數","星星总数","Total stars"),sum(currentProfiles,"stars"),sum(norm.profiles,"stars")],
+  [L3("最高 Level","最高 Level","Highest level"),maxLevel(currentProfiles),maxLevel(norm.profiles)],
+  [L3("背包戰利品","背包战利品","Backpack treasures"),backpackCount(currentProfiles),backpackCount(norm.profiles)],
+  [L3("已學詞彙","已学词汇","Words learned"),vocabCount(currentProfiles),vocabCount(norm.profiles)]
+ ];
+ const singleNote=norm.scope==="single"
+  ?L3(`單一檔案對照：目前「${activeProfile().name}」⭐ ${state.stars} · Lv.${state.level}；匯入「${norm.profiles[0].name}」⭐ ${norm.profiles[0].data.stars||0} · Lv.${norm.profiles[0].data.level||1}。`,
+     `单一档案对照：目前「${activeProfile().name}」⭐ ${state.stars} · Lv.${state.level}；导入「${norm.profiles[0].name}」⭐ ${norm.profiles[0].data.stars||0} · Lv.${norm.profiles[0].data.level||1}。`,
+     `Single-profile comparison: current “${activeProfile().name}” ⭐ ${state.stars} · Lv.${state.level}; imported “${norm.profiles[0].name}” ⭐ ${norm.profiles[0].data.stars||0} · Lv.${norm.profiles[0].data.level||1}.`)
+  :"";
+ return `<div class="mt-3" style="font-weight:800">
+  <p>🔍 ${L3("還原前差異預覽（未確認前唔會改動原本進度）","还原前差异预览（未确认前不会改动原本进度）","Restore diff preview (nothing changes before you confirm)")}</p>
+  ${singleNote?`<p class="mt-1">${esc(singleNote)}</p>`:""}
+  <div class="v21-summary-grid">${rows.map(([label,current,imported])=>`
+   <div class="v21-summary-box"><strong>${esc(String(current))} → ${esc(String(imported))}</strong>${esc(label)}
+    <span class="block text-slate-600">${L3("目前 → 匯入","目前 → 导入","Current → imported")}</span></div>`).join("")}</div>
+ </div>`;
+}
+function renderTargetedSection(){
+ const history=state.v21.targeted.history.slice(-5).reverse();
+ const variant=state.v21.targeted.pendingVariant;
+ const abilityNames={coin:L3("認幣","认币","Coins"),count:L3("點算","点算","Counting"),
+  addition:L3("加法付款","加法付款","Adding"),change:L3("找續","找零","Change"),
+  octopus:L3("八達通","八达通","Octopus"),vocab:L3("詞彙","词汇","Words")};
+ return `
+  <p class="font-bold text-slate-600 mt-2">${L3("AI 分析推薦可一鍵生成店舖、難度、提示階級同題型；完成後回寫能力地圖。店員找續答錯會生成同概念變體題，答啱變體先算鞏固。",
+   "AI 分析推荐可一键生成店铺、难度、提示级别和题型；完成后回写能力地图。店员找零答错会生成同概念变体题，答对变体才算巩固。",
+   "AI recommendations generate shop, level, hint stage and task type in one tap, then write completion back to the ability map. A change mistake creates a same-concept variant; only a correct variant counts as consolidated.")}</p>
+  <div class="v21-actions">
+   <button id="parentTargetedBtn" class="v21-primary jelly">${uiIcon("target")}${L3("一鍵生成針對練習","一键生成针对练习","Generate targeted practice")}</button>
+   ${variant&&variant.status==="pending"
+     ?`<button id="parentVariantBtn" class="v21-secondary jelly">${uiIcon("calc")}${L3(`做找續變體題 $${variant.total} → $${variant.paid}`,`做找零变体题 $${variant.total} → $${variant.paid}`,`Do change variant $${variant.total} → $${variant.paid}`)}</button>`
+     :`<span class="font-black">✅ ${L3(`找續變體已鞏固 ${state.v21.targeted.consolidated} 次`,`找零变体已巩固 ${state.v21.targeted.consolidated} 次`,`Change variants consolidated: ${state.v21.targeted.consolidated}`)}</span>`}
+  </div>
+  <h4 class="font-black text-lg mt-5">${L3("針對練習紀錄","针对练习记录","Targeted-practice record")}</h4>
+  ${history.length?`<ul class="font-bold text-slate-600" style="margin:8px 0;padding-left:22px">
+    ${history.map(h=>{
+     const shop=shopById(h.shopId);
+     return `<li>${esc(fmtTime(h.at))} — ${esc(abilityNames[h.abilityId]||h.abilityId)} ·
+      ${shop?shop.emoji+" "+esc(nameOf(shop)):""} · ${h.mode==="clerk"?I18N[state.lang].clerk:I18N[state.lang].customer} ·
+      ${diffName(h.diff)} · ${L3("提示","提示","Hints")} ${hintName(h.hint)} ·
+      ${h.before===null||h.after===null?"":`${h.before} → ${h.after} · `}${L3(`調整 ${h.adjust} 次`,`调整 ${h.adjust} 次`,`${h.adjust} adjustments`)}</li>`;
+    }).join("")}</ul>`
+   :`<p class="font-bold text-slate-500">${L3("未有針對練習紀錄。撳上面一鍵生成，完成後會喺度睇到前後分數。",
+     "未有针对练习记录。点上面一键生成，完成后会在这里看到前后分数。",
+     "No targeted-practice record yet. Generate one above; before/after scores will appear here.")}</p>`}`;
+}
+function wireTargetedSection(){
+ const targeted=$("parentTargetedBtn");if(targeted)targeted.onclick=()=>startTargetedPractice();
+ const variant=$("parentVariantBtn");if(variant)variant.onclick=openVariant;
+}
+function renderV21ParentCard(keepOpen){
+ const card=$("v21ParentCard");if(!card)return;
+ const openIds=keepOpen?[...card.querySelectorAll("details[open]")].map(d=>d.id).filter(Boolean):[];
+ card.innerHTML=`
+  <h3 class="text-2xl font-black">${uiIcon("sparkle")}${L3("v2.1.0 家長／老師新工具","v2.1.0 家长／老师新工具","v2.1.0 Parent / Teacher Tools")}</h3>
+  <p class="font-bold text-slate-600 mt-1">${L3("全部收納分組，兒童一般模式保持寬鬆；一次只突出一個重點。進度按學童檔案保存，舊進度自動保留。",
+   "全部收纳分组，儿童一般模式保持宽松；一次只突出一个重点。进度按学童档案保存，旧进度自动保留。",
+   "Grouped tools keep child mode spacious and one-focus. Progress is saved per child profile; old progress is preserved.")}</p>
+  <details class="v21-parent-section" id="v21TargetedSection">
+   <summary>${uiIcon("target")}${L3("AI 一鍵針對練習與找續變體","AI 一键针对练习与找零变体","AI targeted practice & change variants")}</summary>
+   ${renderTargetedSection()}
+  </details>
+  <details class="v21-parent-section" id="v21PilotSection">
+   <summary>${uiIcon("map")}${L3("課堂試點：2／4／6 星期計劃與快速回饋","课堂试点：2／4／6 星期计划与快速回馈","Classroom pilot: 2/4/6-week plan & quick feedback")}</summary>
+   ${renderPilotSection()}
+  </details>
+  <details class="v21-parent-section" id="v21TeachingSection">
+   <summary>${uiIcon("book")}${L3("教學中心：引導精靈、上手卡與常見問題","教学中心：引导精灵、上手卡与常见问题","Teaching centre: guide, quick card & FAQ")}</summary>
+   ${renderTeachingSection()}
+  </details>
+  <details class="v21-parent-section" id="v21BackupSection">
+   <summary>${uiIcon("save")}${L3("備份、還原預覽與程式更新","备份、还原预览与程序更新","Backup, restore preview & updates")}</summary>
+   ${renderBackupSection()}
+  </details>
+  <details class="v21-parent-section" id="v21LifeSection">
+   <summary>${uiIcon("home")}${L3("生活遷移、親子合作與節日市集入口","生活迁移、亲子合作与节日市集入口","Life transfer, co-op & festival entrances")}</summary>
+   <p class="font-bold text-slate-600 mt-2">${L3(`屋企小賣部 ${state.v21.life.homeDone} 次 · 價牌閱讀 ${state.v21.life.priceDone} 組 · 預算購物 ${state.v21.life.budgetDone} 次 · 親子合作 ${state.v21.coop.rounds} 輪 · 節日徽章 ${state.v21.festival.badges.length} / 3。`,
+    `家里小卖部 ${state.v21.life.homeDone} 次 · 价牌阅读 ${state.v21.life.priceDone} 组 · 预算购物 ${state.v21.life.budgetDone} 次 · 亲子合作 ${state.v21.coop.rounds} 轮 · 节日徽章 ${state.v21.festival.badges.length} / 3。`,
+    `Home mini-shop ${state.v21.life.homeDone} · price-tag sets ${state.v21.life.priceDone} · budget shopping ${state.v21.life.budgetDone} · co-op rounds ${state.v21.coop.rounds} · festival badges ${state.v21.festival.badges.length}/3.`)}</p>
+   <div class="v21-actions">
+    <button id="parentLifeBtn" class="v21-secondary jelly">${uiIcon("home")}${L3("開生活小任務","开生活小任务","Open real-life tasks")}</button>
+    <button id="parentCoopBtn" class="v21-secondary jelly">${uiIcon("users")}${L3("開親子合作","开亲子合作","Open co-op")}</button>
+    <button id="parentFestivalBtn" class="v21-secondary jelly">${uiIcon("sparkle")}${L3("開節日市集","开节日市集","Open festival market")}</button>
+    <button id="parentA11yBtn" class="v21-secondary jelly">${uiIcon("gear")}${L3("開進階無障礙設定","开进阶无障碍设置","Open advanced accessibility")}</button>
+   </div>
+  </details>`;
+ openIds.forEach(id=>{const el=$(id);if(el)el.open=true});
+ wireTargetedSection();wirePilotSection();wireTeachingSection();wireBackupSection();
+ const life=$("parentLifeBtn");if(life)life.onclick=()=>openLife("home");
+ const coop=$("parentCoopBtn");if(coop)coop.onclick=()=>openLife("coop");
+ const festival=$("parentFestivalBtn");if(festival)festival.onclick=openFestival;
+ const a11y=$("parentA11yBtn");
+ if(a11y)a11y.onclick=()=>{
+  showView("lobby");
+  document.body.classList.add("settings-open");
+  const settingsBtn=$("settingsBtn");if(settingsBtn)settingsBtn.setAttribute("aria-expanded","true");
+  const details=$("v21A11ySettings");if(details)details.open=true;
+  setTimeout(()=>{if(details)details.scrollIntoView({behavior:state.calm?"auto":"smooth",block:"start"})},60);
+ };
+}
+</script>
+<script>
+/* ---- Advanced accessibility: switch scanning, dwell, contrast, font size ---- */
+let scanTimer=null,scanIndex=-1,scanCurrent=null;
+let dwellTimer=null,dwellTarget=null,dwellSuppressTarget=null,dwellSuppressUntil=0;
+function renderV21A11ySettings(){
+ const box=$("v21A11ySettings");if(!box)return;
+ const wasOpen=box.open;
+ const a=state.v21.a11y;
+ box.innerHTML=`
+  <summary>${uiIcon("gear")}${L3("進階無障礙：掃描、停留、高對比、字體","进阶无障碍：扫描、停留、高对比、字体","Advanced accessibility: scanning, dwell, contrast, font")}</summary>
+  <p class="font-bold text-slate-600 mt-2">${L3("全部可隨時關閉，唔影響原有撳掣操作。設定按學童檔案保存；教師鎖定時會同其他設定一齊停用。",
+   "全部可随时关闭，不影响原有点按钮操作。设置按学童档案保存；教师锁定时会和其他设置一起停用。",
+   "Everything can be turned off any time and does not change normal tapping. Settings save per child profile and lock with other settings.")}</p>
+  <div class="v21-a11y-grid mt-3">
+   <div class="v21-a11y-box">
+    <strong>${L3("開關掃描","开关扫描","Switch scanning")}</strong>
+    <p class="font-bold text-slate-600 mt-1">${L3("自動逐個高亮畫面大掣；撳空白鍵或底部大掣選取。",
+     "自动逐个高亮画面大按钮；按空白键或底部大按钮选取。",
+     "Highlights large buttons one by one. Press Space or the big bottom button to choose.")}</p>
+    <div class="v21-segment">
+     <button class="jelly" data-a11y-toggle="scan" aria-pressed="${a.scan}">${a.scan?L3("掃描：開","扫描：开","Scanning: on"):L3("掃描：關","扫描：关","Scanning: off")}</button>
+    </div>
+    <label class="font-black block mt-3">${L3("掃描速度","扫描速度","Scanning speed")}
+     <select id="scanSpeedSelect" class="text-input" aria-label="${L3("掃描速度","扫描速度","Scanning speed")}">
+      <option value="1200" ${a.scanSpeed===1200?"selected":""}>${L3("快：1.2 秒","快：1.2 秒","Fast: 1.2s")}</option>
+      <option value="2000" ${a.scanSpeed===2000?"selected":""}>${L3("標準：2 秒","标准：2 秒","Standard: 2s")}</option>
+      <option value="3200" ${a.scanSpeed===3200?"selected":""}>${L3("慢：3.2 秒","慢：3.2 秒","Slow: 3.2s")}</option>
+     </select></label>
+   </div>
+   <div class="v21-a11y-box">
+    <strong>${L3("停留選擇","停留选择","Dwell selection")}</strong>
+    <p class="font-bold text-slate-600 mt-1">${L3("滑鼠停留或手指按住大掣，夠時間自動選取；移開即取消。",
+     "滑鼠停留或手指按住大按钮，够时间自动选取；移开即取消。",
+     "Hover or press-and-hold a large button to select it after the dwell time. Move away to cancel.")}</p>
+    <div class="v21-segment">
+     <button class="jelly" data-a11y-toggle="dwell" aria-pressed="${a.dwell}">${a.dwell?L3("停留選擇：開","停留选择：开","Dwell: on"):L3("停留選擇：關","停留选择：关","Dwell: off")}</button>
+    </div>
+    <label class="font-black block mt-3">${L3("停留時間","停留时间","Dwell time")}
+     <select id="dwellMsSelect" class="text-input" aria-label="${L3("停留時間","停留时间","Dwell time")}">
+      <option value="900" ${a.dwellMs===900?"selected":""}>${L3("0.9 秒","0.9 秒","0.9 seconds")}</option>
+      <option value="1200" ${a.dwellMs===1200?"selected":""}>${L3("1.2 秒","1.2 秒","1.2 seconds")}</option>
+      <option value="1800" ${a.dwellMs===1800?"selected":""}>${L3("1.8 秒","1.8 秒","1.8 seconds")}</option>
+     </select></label>
+   </div>
+   <div class="v21-a11y-box">
+    <strong>${L3("高對比模式","高对比模式","High contrast")}</strong>
+    <p class="font-bold text-slate-600 mt-1">${L3("黑白黃綠強對比，唔靠粉色分辨；護眼專注可同時使用。",
+     "黑白黄绿强对比，不靠粉色分辨；护眼专注可同时使用。",
+     "Strong black/white/yellow/green contrast without relying on pastels. Can combine with calm mode.")}</p>
+    <div class="v21-segment">
+     <button class="jelly" data-a11y-toggle="contrast" aria-pressed="${a.contrast}">${a.contrast?L3("高對比：開","高对比：开","High contrast: on"):L3("高對比：關","高对比：关","High contrast: off")}</button>
+    </div>
+   </div>
+   <div class="v21-a11y-box">
+    <strong>${L3("字體大小","字体大小","Font size")}</strong>
+    <p class="font-bold text-slate-600 mt-1">${L3("三檔即時生效；配合字距／行距一齊用都得。",
+     "三档即时生效；配合字距／行距一起用都可以。",
+     "Three sizes apply immediately and combine with letter/line spacing.")}</p>
+    <div class="v21-segment" role="group" aria-label="${L3("字體大小","字体大小","Font size")}">
+     ${[1,2,3].map(size=>`<button class="jelly" data-a11y-font="${size}" aria-pressed="${a.font===size}">${
+       [L3("標準","标准","Standard"),L3("大","大","Large"),L3("特大","特大","Extra large")][size-1]}</button>`).join("")}
+    </div>
+   </div>
+  </div>`;
+ box.open=wasOpen;
+ box.querySelectorAll("[data-a11y-toggle]").forEach(b=>b.onclick=()=>{
+  if(state.locked)return;
+  const field=b.dataset.a11yToggle;
+  state.v21.a11y[field]=!state.v21.a11y[field];
+  saveProgress();applyV21A11y();renderV21A11ySettings();sfx.bubble();
+  const names={scan:L3("開關掃描","开关扫描","Switch scanning"),
+   dwell:L3("停留選擇","停留选择","Dwell selection"),
+   contrast:L3("高對比模式","高对比模式","High contrast")};
+  speak(names[field]+(state.v21.a11y[field]
+   ?L3("已開啟。","已开启。"," is on."):L3("已關閉。","已关闭。"," is off.")));
+ });
+ box.querySelectorAll("[data-a11y-font]").forEach(b=>b.onclick=()=>{
+  if(state.locked)return;
+  state.v21.a11y.font=+b.dataset.a11yFont;
+  saveProgress();applyV21A11y();renderV21A11ySettings();sfx.bubble();
+  speak(L3("字體大小已調整。","字体大小已调整。","Font size changed."));
+ });
+ const scanSpeed=$("scanSpeedSelect");
+ if(scanSpeed)scanSpeed.onchange=()=>{
+  if(state.locked){renderV21A11ySettings();return}
+  state.v21.a11y.scanSpeed=+scanSpeed.value;saveProgress();applyV21A11y();sfx.bubble();
+ };
+ const dwellMs=$("dwellMsSelect");
+ if(dwellMs)dwellMs.onchange=()=>{
+  if(state.locked){renderV21A11ySettings();return}
+  state.v21.a11y.dwellMs=+dwellMs.value;saveProgress();sfx.bubble();
+ };
+}
+function isVisibleForScan(el){
+ if(!el||el.disabled||el.id==="scanSelectBtn")return false;
+ const style=getComputedStyle(el);
+ if(style.display==="none"||style.visibility==="hidden"||style.pointerEvents==="none")return false;
+ const rect=el.getBoundingClientRect();
+ if(rect.width<44||rect.height<44)return false;
+ if(rect.bottom<0||rect.top>window.innerHeight||rect.right<0||rect.left>window.innerWidth)return false;
+ let node=el;
+ while(node&&node!==document.body){
+  if(node.classList&&node.classList.contains("hidden"))return false;
+  node=node.parentElement;
+ }
+ return true;
+}
+function scanTargets(){
+ const openModal=[...document.querySelectorAll(".modal-bg")].find(el=>!el.classList.contains("hidden"));
+ const root=openModal||document.body;
+ const selector="button,summary,[role='button']";
+ let targets=[...root.querySelectorAll(selector)].filter(isVisibleForScan);
+ if(!openModal){
+  targets=targets.filter(el=>{
+   if(el.closest("#settingsBar")&&!document.body.classList.contains("settings-open"))return false;
+   if(el.closest("header")&&!document.body.classList.contains("settings-open")&&state.view!=="lobby")return false;
+   return true;
+  });
+ }
+ return targets;
+}
+function scanLabel(el){
+ const label=(el.getAttribute("aria-label")||el.textContent||"").replace(/\s+/g," ").trim();
+ return label.slice(0,42)||L3("呢個掣","这个按钮","this button");
+}
+function clearScanHighlight(){
+ document.querySelectorAll(".scan-highlight").forEach(el=>el.classList.remove("scan-highlight"));
+ scanCurrent=null;
+}
+function scanTick(){
+ if(!state.v21.a11y.scan)return;
+ const targets=scanTargets();
+ if(!targets.length){
+  clearScanHighlight();
+  const btn=$("scanSelectBtn");
+  if(btn)btn.textContent=L3("暫時未有可選大掣","暂时未有可选大按钮","No large button to choose yet");
+  return;
+ }
+ const previous=scanCurrent;
+ scanIndex=(scanIndex+1)%targets.length;
+ if(previous&&targets.includes(previous)&&targets.length>1&&targets[scanIndex]===previous){
+  scanIndex=(scanIndex+1)%targets.length;
+ }
+ clearScanHighlight();
+ scanCurrent=targets[scanIndex];
+ scanCurrent.classList.add("scan-highlight");
+ const btn=$("scanSelectBtn");
+ if(btn)btn.textContent=L3(`揀呢個：${scanLabel(scanCurrent)}`,`选这个：${scanLabel(scanCurrent)}`,`Choose: ${scanLabel(scanCurrent)}`);
+}
+function startScanning(){
+ stopScanning(false);
+ if(!state.v21.a11y.scan)return;
+ document.body.classList.add("switch-scanning");
+ scanIndex=-1;
+ scanTick();
+ scanTimer=setInterval(scanTick,state.v21.a11y.scanSpeed);
+}
+function stopScanning(removeClass){
+ if(scanTimer)clearInterval(scanTimer);
+ scanTimer=null;scanIndex=-1;clearScanHighlight();
+ if(removeClass!==false)document.body.classList.remove("switch-scanning");
+ const btn=$("scanSelectBtn");
+ if(btn)btn.textContent=L3("揀呢個","选这个","Choose this");
+}
+function selectScanTarget(){
+ if(!state.v21.a11y.scan||!scanCurrent||!scanCurrent.isConnected)return false;
+ const target=scanCurrent;
+ clearScanHighlight();
+ target.click();
+ setTimeout(()=>{if(state.v21.a11y.scan)scanTick()},120);
+ return true;
+}
+function dwellEligible(el){
+ if(!state.v21.a11y.dwell||!el)return false;
+ const target=el.closest?el.closest("button,summary,[role='button']"):null;
+ if(!target||target.disabled||target.id==="scanSelectBtn"||target.id==="lockBtn")return false;
+ if(target.closest("input,select,textarea"))return false;
+ const rect=target.getBoundingClientRect();
+ return rect.width>=44&&rect.height>=44?target:false;
+}
+function cancelDwell(){
+ if(dwellTimer)clearTimeout(dwellTimer);
+ dwellTimer=null;
+ if(dwellTarget)dwellTarget.classList.remove("dwell-progress");
+ dwellTarget=null;
+}
+function startDwell(target){
+ if(!target||dwellTarget===target)return;
+ cancelDwell();
+ dwellTarget=target;
+ target.classList.add("dwell-progress");
+ dwellTimer=setTimeout(()=>{
+  const chosen=dwellTarget;
+  cancelDwell();
+  if(chosen&&chosen.isConnected&&state.v21.a11y.dwell){
+   dwellSuppressTarget=chosen;
+   dwellSuppressUntil=Date.now()+700;
+   chosen.click();
+  }
+ },state.v21.a11y.dwellMs);
+}
+function applyV21A11y(){
+ const a=state.v21.a11y;
+ document.body.classList.toggle("high-contrast",!!a.contrast);
+ document.documentElement.dataset.v21Font=String(a.font||1);
+ if(a.scan)startScanning();else stopScanning(true);
+ if(!a.dwell)cancelDwell();
+}
+document.addEventListener("keydown",e=>{
+ if(!state.v21||!state.v21.a11y.scan)return;
+ const tag=e.target&&e.target.tagName;
+ if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"||(e.target&&e.target.isContentEditable))return;
+ if(e.code==="Space"||e.key===" "){
+  e.preventDefault();e.stopPropagation();selectScanTarget();
+ }
+},true);
+document.addEventListener("pointerover",e=>{
+ if(!state.v21||!state.v21.a11y.dwell||e.pointerType==="touch")return;
+ const target=dwellEligible(e.target);
+ if(target)startDwell(target);
+});
+document.addEventListener("pointerout",e=>{
+ if(!dwellTarget)return;
+ const next=e.relatedTarget;
+ if(next&&dwellTarget.contains(next))return;
+ if(e.target===dwellTarget||dwellTarget.contains(e.target))cancelDwell();
+});
+document.addEventListener("pointerdown",e=>{
+ if(!state.v21||!state.v21.a11y.dwell)return;
+ const target=dwellEligible(e.target);
+ if(target)startDwell(target);
+});
+["pointerup","pointercancel"].forEach(type=>document.addEventListener(type,()=>{
+ if(dwellTarget)cancelDwell();
+}));
+document.addEventListener("click",e=>{
+ if(dwellSuppressTarget&&Date.now()<dwellSuppressUntil){
+  const target=e.target.closest?e.target.closest("button,summary,[role='button']"):null;
+  if(target===dwellSuppressTarget){
+   e.preventDefault();e.stopPropagation();
+  }
+ }
+},true);
+</script>
+<script>
+/* ---- v2.1 integration wrappers + init ---- */
+const _v21ShowView=showView;
+showView=function(v){
+ _v21ShowView(v);
+ const life=$("lifeView"),festival=$("festivalView");
+ if(life)life.classList.toggle("hidden",v!=="life");
+ if(festival)festival.classList.toggle("hidden",v!=="festival");
+ if(v==="life"||v==="festival"){
+  document.querySelectorAll("#bottomNav [data-nav]").forEach(b=>{
+   if(b.dataset.nav==="lobby")b.setAttribute("aria-current","page");
+   else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:state.calm?"auto":"smooth"});
+ }
+ cancelDwell();clearScanHighlight();
+ if(v==="life")renderLife();
+ if(v==="festival")renderFestival();
+ if(state.v21.a11y.scan)setTimeout(scanTick,80);
+};
+const _v21RenderLobbyBanners=renderLobbyBanners;
+renderLobbyBanners=function(){
+ _v21RenderLobbyBanners();
+ v21RenderLobbyBanners();
+};
+const _v21RenderShop=renderShop;
+renderShop=function(){
+ _v21RenderShop();
+ if(!$("festivalDecorShop")){
+  const awning=$("shopAwning");
+  if(awning)awning.insertAdjacentHTML("afterend",'<div id="festivalDecorShop"></div>');
+ }
+ renderFestivalDecor();
+ v21UpdateSuccessVariantButton();
+};
+const _v21RenderParent=renderParent;
+renderParent=function(){
+ _v21RenderParent();
+ renderV21ParentCard(true);
+};
+const _v21RenderAiCard=renderAiCard;
+renderAiCard=function(){
+ _v21RenderAiCard();
+ injectTargetedPracticeButton();
+};
+const _v21ApplyI18n=applyI18n;
+applyI18n=function(){
+ _v21ApplyI18n();
+ v21RenderStaticLabels();
+ renderV21A11ySettings();
+ v21RenderLobbyBanners();
+ v21UpdateSuccessVariantButton();
+ if(state.view==="life")renderLife();
+ if(state.view==="festival")renderFestival();
+ if(state.view==="parent")renderV21ParentCard(true);
+ if($("guideModal")&&!$("guideModal").classList.contains("hidden"))renderGuide();
+ if($("variantModal")&&!$("variantModal").classList.contains("hidden"))renderVariant();
+ if(state.v21.a11y.scan&&scanCurrent){
+  const btn=$("scanSelectBtn");
+  if(btn)btn.textContent=L3(`揀呢個：${scanLabel(scanCurrent)}`,`选这个：${scanLabel(scanCurrent)}`,`Choose: ${scanLabel(scanCurrent)}`);
+ }
+};
+const _v21RefreshAllUI=refreshAllUI;
+refreshAllUI=function(){
+ _v21RefreshAllUI();
+ applyV21A11y();
+ v21RenderStaticLabels();
+ renderV21A11ySettings();
+ v21RenderLobbyBanners();
+ v21UpdateSuccessVariantButton();
+ if(state.view==="life")renderLife();
+ if(state.view==="festival")renderFestival();
+ if(state.view==="parent")renderV21ParentCard(true);
+};
+const _v21CompleteTask=completeTask;
+completeTask=function(extraText){
+ const wasDone=state.taskDone;
+ const ctx={shopId:state.shop?state.shop.id:null,mode:state.mode,diff:state.diff,
+  mission:state.mission.slice(),adjust:state.taskAdjust};
+ _v21CompleteTask(extraText);
+ if(!wasDone&&state.taskDone){
+  recordTargetedCompletion(ctx);
+  v21UpdateSuccessVariantButton();
+  v21RenderLobbyBanners();
+ }
+};
+const _v21RecordDiagWrong=recordDiagWrong;
+recordDiagWrong=function(){
+ _v21RecordDiagWrong();
+ ensureVariantFromWrong();
+};
+const _v21ShowImportPreview=showImportPreview;
+showImportPreview=function(data){
+ _v21ShowImportPreview(data);
+ const box=$("importPreview");
+ if(!box||box.classList.contains("hidden")||!pendingImport)return;
+ if(box.querySelector("[data-v21-import-diff]"))return;
+ const banner=box.querySelector(".banner");
+ if(!banner)return;
+ const diff=document.createElement("div");
+ diff.dataset.v21ImportDiff="1";
+ diff.innerHTML=importDiffHTML(pendingImport);
+ const actions=banner.querySelector(".flex.flex-wrap.gap-2.mt-3");
+ if(actions)banner.insertBefore(diff,actions);
+ else banner.appendChild(diff);
+};
+v21CreateDom();
+v21RenderStaticLabels();
+renderV21A11ySettings();
+v21RenderLobbyBanners();
+v21UpdateSuccessVariantButton();
+renderV21ParentCard(false);
+applyV21A11y();
+const scanSelectButton=$("scanSelectBtn");
+if(scanSelectButton){
+ scanSelectButton.onclick=e=>{e.preventDefault();selectScanTarget()};
+ scanSelectButton.addEventListener("pointerdown",e=>e.stopPropagation());
+}
+if(state.view==="parent")renderParent();
+if(state.view==="life")renderLife();
+if(state.view==="festival")renderFestival();
+/* First-run guide first; update check waits until it is closed. */
+if(!state.v21.guideSeen&&state.view==="lobby"){
+ setTimeout(()=>{
+  const anyModal=[...document.querySelectorAll(".modal-bg")].some(el=>!el.classList.contains("hidden"));
+  if(!anyModal&&state.view==="lobby")openGuide(0);
+ },700);
+ const waitForGuide=setInterval(()=>{
+  const guide=$("guideModal");
+  if(state.v21.guideSeen||!guide||guide.classList.contains("hidden")){
+   clearInterval(waitForGuide);
+   scheduleUpdateChecks();
+  }
+ },1500);
+}else{
+ scheduleUpdateChecks();
+}
+/* Small test/inspection surface for parents, teachers and automated checks.
+   It exposes no keys, no child name and no way to bypass privacy previews. */
+window.HappyMiniMallV21={
+ version:APP_VERSION,
+ compareVersions,shouldShowUpdate,checkForUpdates,
+ simulateUpdate:(version,notes)=>showUpdatePrompt({version,notes}),
+ backupReminderDue,makeChangeVariant,pilotSummaryText,quickCardText,
+ startTargetedPractice,openLife,openFestival,openGuide,
+ getState:()=>({view:state.view,stars:state.stars,level:state.level,
+  profiles:profiles.length,activeProfileId,v21:v21Clone(state.v21)})
+};
 </script>
 </body>
 </html>
