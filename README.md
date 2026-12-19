@@ -1,10 +1,10 @@
 # 快樂小商場 Happy Mini Mall
 
-**版本：v2.1.0** ｜ 專為 K1–P3 學童（特別照顧 SEN 特殊教育需要學童）而設的互動教育 WebApp，在平板電腦或桌面瀏覽器練習香港日常購物、認識港幣、點算與找續，以及三語詞彙溝通。
+**版本：v2.2.0** ｜ 專為 K1–P3 學童（特別照顧 SEN 特殊教育需要學童）而設的互動教育 WebApp，在平板電腦或桌面瀏覽器練習香港日常購物、認識港幣、點算與找續，以及三語詞彙溝通。
 
 🌐 **即玩（GitHub Pages）**：https://matthewksc1219.github.io/happy-mini-mall/
 
-> 本程式為單一 HTML 檔案、真離線運作（零外部請求），亦可下載 `index.html` 後離線開啟。兒童／SEN 程式**永不賣廣告**，無廣告位、無追蹤。
+> 本程式為單一 HTML 檔案、真離線運作（除同源 `version.json` 溫和更新檢查外零外部請求），亦可下載 `index.html` 後離線開啟。兒童／SEN 程式**永不賣廣告**，無廣告位、無追蹤。
 
 ---
 
@@ -16,6 +16,19 @@
 - **2 層共 10 間店舖**：1F 超級市場、港式小食店（魚蛋燒賣）、香噴噴麵包屋、花香寵物店、彩虹文具店；2F 夢幻玩具屋、甜蜜雪糕屋、活力運動館、星光音樂畫室、奇趣故事書局。大廳分層地圖＋店內摺疊迷你地圖。
 - **商場闖關大冒險**：連續逛 10 店，戰利品存入「🎒 背包」並可佈置「我嘅小房間」，完成後自動升 Level，價格隨等級微調。
 - **禮貌社交對話**：結帳前禮貌句按鈕（如「唔該，我想買呢啲！」），三語朗讀社交句型。
+
+### v2.2.0 新增：電子錢包小管家 · 生活購物
+
+大廳新增大入口卡，入獨立學習區（唔令首頁變長變逼），分齡三層：K 層認拍卡／掃碼概念＋先問大人；P1–P2 睇餘額、扣款前後、增值、核對金額；P3 比較現金／電子付款、睇交易紀錄收據、安全情境。**全程模擬、唔用真錢、唔接真付款**；幼童唔自己開電子錢包戶口，要大人陪同。付款方式用通用模擬圖示（八達通拍卡、掃二維碼、感應付款），唔抄品牌標誌、唔暗示合作；家長說明文字提及香港常見例子 PayMe、AlipayHK、WeChat Pay HK、轉數快 FPS 概念。
+
+- **付款練習（8 個情境輪換）**：揀商品 → 揀付款方式 → 核對店名金額 → 問大人 → 拍卡／掃碼／感應 → 睇餘額變化同電子收據；餘額不足溫和提示＋大人增值練習，唔扣星、無失敗畫面、無限時。
+- **行下場景（3 個步行模擬）**：商場（地圖揀店、扶手電梯禮儀、排隊收銀、走失搵職員／服務台）、小商店（打招呼、貨架搵嘢、問價、撞跌貨品要講對唔住）、街市（生果／菜／乾貨檔、禮貌問價、半斤一斤概念、現金找續、環保袋、地下濕慢慢行）。每場先有社交故事預告（會見到乜、要做乜、嘈唔嘈）；撳目的地大掣先開始行，角色雙腳交替、手臂擺動沿腳印路徑行，背景輕微視差，途經景物逐個出現；途中可停一停休息，到達三語朗讀；頂部路徑進度（入口 → 店舖 → 收銀 → 出口）。專注／減少動畫模式自動改為直接到達，保留腳印進度；腳步聲跟現有音量、可關。
+- **生活情境任務（8 個）**：便利店買水／麵包、超市跟清單比較價格預算、麵包店需要 vs 想要、文具店上學用品、街市生果檔問價、巴士／港鐵拍卡睇餘額（練習車費，唔寫死真車費）、自動售賣機、學校小賣部健康小食＋儲蓄；貫穿購物清單、預算 $20／$50、需要 vs 想要、儲蓄目標、比較價格、檢查找續、睇收據、禮貌三語句子。價錢標示「練習價錢，唔同店舖會有唔同」，唔用真品牌／真店名／真車費。
+- **安全小偵探（6 題）＋購買時情況（10 題）**：金額唔啱唔確認、陌生人二維碼唔掃、密碼／驗證碼唔話畀人知、付款前問大人、睇收據核對；排隊唔打尖、唔夠錢點算、只有大額紙幣、找續唔啱禮貌講（多咗都要誠實講）、餘額不足／拍卡失敗、缺貨、價牌與收銀金額唔同、退換要收據、唔記得環保袋、陌生人叫掃碼／付款／畀密碼一律唔好。答錯溫和提示再試，星星只升不跌、防重複刷星。
+- **付款前檢查清單圖卡**：睇清單 → 睇價錢 → 夠唔夠錢 → 問大人 → 排隊付款 → 數找續／睇餘額 → 拎收據同貨品 → 講多謝，SEN 小朋友跟住一步步做。
+- **三語齊全**：所有新介面、情境、回饋、安全句廣東話（繁體香港用字）／普通話（簡體）／英文即時切換並記住；12 個電子貨幣詞彙卡（電子貨幣、餘額、掃碼、拍卡、感應付款、收據、增值、確認金額、找續、預算、需要、想要）連粵拼／拼音／英文拼讀，撳詞朗讀。
+- **家長區**：電子錢包學習統計＋「生活實踐卡」每週一個真實小任務（超市搵價牌、便利店自己畀錢拎收據、檢查八達通餘額等），可勾選完成，唔收集位置／相片／私人資料。新進度入學童檔案／localStorage，舊進度自動遷移，匯出／匯入一併包埋。
+- **誠實未驗項**：真機語音質素（廣東話／普通話／英文朗讀）、平板真機手感與步行動畫流暢度、PWA 真機安裝，待 Kenny 真機確認；審核環境截圖不等於真機已驗。
 
 ### SEN 友善無障礙設計
 - **分級難度 3 級**：K1–K2 認識與點算（只用 $1／$2／$5／$10 硬幣、價格 $5 內、買 1 件）；K3–P1 整數購物（加入 $10／$20／$50 紙幣、2 件組合）；P2–P3 進階找續（大額紙幣＋找續減法）。智能難度按表現溫和建議升／降級，確認才切換。
@@ -40,18 +53,18 @@
 - **Key 只儲存在用戶裝置（localStorage），絕不上傳任何後端**；匯出進度時自動剔除 Key；無 Key 時本機功能照常可用。請勿將 Key 分享給他人，兒童使用時建議由成人設定並啟用教師鎖。
 
 ### 離線與私隱
-- **真離線**：單一 HTML、零外部請求，下載後斷網亦可完整遊玩（語音朗讀質素視乎裝置內置語音）。
+- **真離線**：單一 HTML，除同源 `version.json` 更新檢查外零外部請求，下載後斷網亦可完整遊玩（語音朗讀質素視乎裝置內置語音）。
 - 進度（星星、精靈、貼紙、背包、八達通餘額等）只儲存在裝置 localStorage，可匯出／匯入 JSON 或代碼換裝置還原；不收集兒童個人資料、無帳號、無追蹤、無廣告。
 
 ---
 
 ## 简体中文简介
 
-《快乐小商场 Happy Mini Mall》v2.1.0 是专为 K1–P3 学童（特别照顾 SEN 特殊教育需要学童）设计的互动教育 WebApp，在平板或桌面浏览器练习香港日常购物、认识港币、点算与找续，以及粤语／普通话／英文三语词汇沟通。包含顾客／店员双模式、10 间店铺闯关、八达通模拟、三级难度、圆点提示、数上去找续引导、护眼专注模式、教师锁与家长仪表板。单文件真离线、永不卖广告；AI 分析为可选功能，Key 只存用户装置、绝不上传，导出自动剔除。
+《快乐小商场 Happy Mini Mall》v2.2.0 是专为 K1–P3 学童（特别照顾 SEN 特殊教育需要学童）设计的互动教育 WebApp，在平板或桌面浏览器练习香港日常购物、认识港币、点算与找续，以及粤语／普通话／英文三语词汇沟通。包含顾客／店员双模式、10 间店铺闯关、八达通模拟、三级难度、圆点提示、数上去找续引导、护眼专注模式、教师锁与家长仪表板。单文件真离线（除同源 version.json 更新检查外零外部请求）、永不卖广告；AI 分析为可选功能，Key 只存用户装置、绝不上传，导出自动剔除。
 
 ## English Summary
 
-**Happy Mini Mall v2.1.0** is a single-file interactive educational WebApp for K1–P3 children (with dedicated SEN-friendly design for ASD, ADHD, dyslexia and dyscalculia) to practise Hong Kong everyday shopping, HKD coins and notes, counting, change-making, and trilingual vocabulary (Cantonese zh-HK, Mandarin zh-CN, English en-US) on tablets or desktop browsers. It features customer/cashier modes, 10 mall shops with an adventure route, Octopus card simulation, three difficulty levels, visual counters, counting-up change guidance, a calm focus mode, a teacher gate, and a parent/teacher dashboard. Fully offline with zero external requests and never any ads; optional AI analysis keeps any user-supplied API key on-device only and excludes it from exports.
+**Happy Mini Mall v2.2.0** is a single-file interactive educational WebApp for K1–P3 children (with dedicated SEN-friendly design for ASD, ADHD, dyslexia and dyscalculia) to practise Hong Kong everyday shopping, HKD coins and notes, counting, change-making, and trilingual vocabulary (Cantonese zh-HK, Mandarin zh-CN, English en-US) on tablets or desktop browsers. It features customer/cashier modes, 10 mall shops with an adventure route, Octopus card simulation, three difficulty levels, visual counters, counting-up change guidance, a calm focus mode, a teacher gate, and a parent/teacher dashboard. Fully offline with zero external requests apart from the same-origin version.json update check and never any ads; optional AI analysis keeps any user-supplied API key on-device only and excludes it from exports.
 
 ---
 
@@ -65,6 +78,10 @@
 
 本程式供教育學習用途免費使用。精靈、圖示與介面為原創設計；港幣面額與八達通為模擬教學呈現，與香港金融管理局及八達通卡有限公司無關，亦不構成任何官方認可。
 
-## v2.1.0 新增
+## v2.2.0 新增
 
 新版本溫和提示（version.json）、生活遷移任務（屋企小賣部／價牌閱讀／預算購物）、AI 一鍵針對練習連錯題變體、親子合作模式、2／4／6 星期課堂試點、進階無障礙（開關掃描／停留選擇／高對比／字體三檔）、備份提醒與還原差異預覽、教學中心、全年可補玩節日市集。
+
+## v2.2.0 新增（摘要）
+
+電子錢包小管家（拍卡／掃碼／感應、餘額增值、收據紀錄）、8 個香港生活情境、商場／小商店／街市步行模擬連社交故事預告、安全小偵探 6 題、購買時情況 10 題、付款前檢查清單、三語電子貨幣詞彙、家長生活實踐卡；全程模擬唔用真錢，保留全部原有玩法同舊進度，永不賣廣告。

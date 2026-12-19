@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ff8fb8">
-<meta name="description" content="快樂小商場 Happy Mini Mall v2.1.0 — 香港 K1–P3／SEN 三語港幣購物練習，離線可用，永不賣廣告。">
+<meta name="description" content="快樂小商場 Happy Mini Mall v2.2.0 — 香港 K1–P3／SEN 三語港幣購物練習，離線可用，永不賣廣告。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="快樂小商場">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23fff7e8%22%2F%3E%3Cpath%20d%3D%22M56%20150h400l-36%2092H92z%22%20fill%3D%22%23ff8fb8%22%2F%3E%3Cpath%20d%3D%22M156%20150h72l-14%2092h-72zM300%20150h72l14%2092h-72z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M92%20242a34%2034%200%200%200%2068%200%2034%2034%200%200%200%2068%200%2034%2034%200%200%200%2068%200%2034%2034%200%200%200%2068%200%2034%2034%200%200%200%2056%200%22%20fill%3D%22none%22%20stroke%3D%22%237fd8c9%22%20stroke-width%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22368%22%20r%3D%2286%22%20fill%3D%22%23f6c453%22%20stroke%3D%22%23d99a26%22%20stroke-width%3D%2214%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22398%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2292%22%20font-weight%3D%22900%22%20fill%3D%22%236b5310%22%3E%24%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -729,6 +729,115 @@
     outline:5px solid #000;outline-offset:3px;box-shadow:0 0 0 8px #ffd400}
   body.high-contrast.calm{background:#fff!important}
   @media print{#scanSelectBtn,.v21-decor{display:none!important}}
+
+  /* ================= v2.2.0 E-Wallet Helper + real-life shopping ================= */
+  .epay-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:14px;
+    background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border:3px solid #059669;color:#12312a;
+    border-radius:24px;padding:14px 18px;min-height:76px;font-weight:900}
+  .epay-entry .epay-entry-icon{font-size:2.4rem;line-height:1;flex:0 0 auto}
+  .epay-entry .epay-entry-title{font-size:1.35rem;display:block;line-height:1.25}
+  .epay-entry .epay-entry-sub{font-size:1.05rem;font-weight:800;color:#33524a;display:block;line-height:1.35}
+  body.calm .epay-entry{background:#eef3f6;border-color:#7d97a8}
+  .epay{font-size:18px;color:#2b2140}
+  .epay p,.epay li,.epay summary{font-size:1.125rem;line-height:1.55}
+  .epay button{min-height:56px;font-size:1.125rem;font-weight:900;overflow-wrap:anywhere}
+  .epay .epay-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+  @media(min-width:700px){.epay .epay-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1024px){.epay .epay-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  .epay .epay-tabs button{border-radius:20px;background:#fff;border:3px solid #c7d2fe;padding:10px 8px;color:#2b2140}
+  .epay .epay-tabs button[aria-pressed="true"]{background:#5b21b6;border-color:#5b21b6;color:#fff}
+  .epay .epay-levels{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+  .epay .epay-levels button{border-radius:999px;background:#fff;border:3px solid #a7f3d0;padding:10px 18px;color:#12312a}
+  .epay .epay-levels button[aria-pressed="true"]{background:#065f46;border-color:#065f46;color:#fff}
+  .epay-panel{margin-top:16px;padding:20px}
+  @media(max-width:480px){.epay-panel{padding:16px 14px}}
+  .epay-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:640px){.epay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1024px){.epay-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .epay-choice{min-height:120px;border-radius:24px;background:#fff;border:3px solid #ddd6fe;padding:16px;text-align:center;color:#2b2140}
+  .epay-choice[aria-pressed="true"]{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 4px rgba(5,150,105,.25)}
+  .epay-choice .big{font-size:3rem;line-height:1.15;display:block}
+  .epay-choice .name{font-size:1.25rem;display:block;margin-top:4px}
+  .epay-price{display:inline-block;margin-top:8px;background:#fde68a;color:#451a03;border:3px solid #b45309;
+    border-radius:10px 18px 18px 10px;padding:2px 16px;font-size:1.5rem;font-weight:900}
+  .epay-wallet{background:#12312a;color:#ecfdf5;border-radius:24px;padding:18px;margin-top:14px}
+  .epay-wallet .bal{font-size:2.4rem;font-weight:900;line-height:1.15}
+  .epay-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .epay-steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid #e9d5ff;
+    border-radius:18px;padding:12px 14px;font-weight:800}
+  .epay-steps li.done{border-color:#059669;background:#ecfdf5}
+  .epay-steps li.current{border-color:#b45309;background:#fffbeb}
+  .epay-step-num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#ede9fe;color:#3b0764;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+  .epay-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+  .epay-primary{background:#065f46;color:#fff;border:3px solid #065f46;border-radius:999px;padding:14px 26px;min-height:64px}
+  .epay-secondary{background:#fff;color:#2b2140;border:3px solid #c7d2fe;border-radius:999px;padding:12px 22px;min-height:60px}
+  .epay-device{width:100%;min-height:150px;border-radius:28px;background:#fff;border:4px dashed #059669;
+    color:#12312a;padding:18px;text-align:center;margin-top:14px}
+  .epay-device svg{width:92px;height:92px;max-width:100%}
+  .epay-receipt{background:#fff;border:3px solid #94a3b8;border-radius:18px;padding:16px;margin-top:14px;
+    font-weight:800;overflow-wrap:anywhere}
+  .epay-receipt .row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:2px dashed #cbd5e1}
+  .epay-receipt .row:last-child{border-bottom:none}
+  .epay-feedback{margin-top:14px}
+  .epay details.epay-box{margin-top:14px;background:#fff;border:3px solid #ddd6fe;border-radius:20px;padding:6px 16px 14px}
+  .epay details.epay-box>summary{min-height:56px;display:flex;align-items:center;font-weight:900;cursor:pointer}
+  .epay-vocab{min-height:132px;border-radius:22px;background:#fff;border:3px solid #bae6fd;padding:14px;text-align:center;color:#12312a}
+  .epay-vocab .word{font-size:1.6rem;display:block}
+  .epay-vocab .sub{display:block;font-weight:800;color:#334155;margin-top:4px;overflow-wrap:anywhere}
+  .epay-practice{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:2px solid #d7e0ea;
+    border-radius:16px;padding:14px;margin-top:10px;font-weight:800}
+  .epay-practice input{width:30px;height:30px;flex:0 0 auto;margin-top:2px}
+  .epay-practice.week{border-color:#059669;background:#ecfdf5}
+  .epay-progress{height:22px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:10px;border:2px solid #94a3b8}
+  .epay-progress>i{display:block;height:100%;background:#059669}
+  body.calm .epay-decor{display:none!important}
+  @media(prefers-reduced-motion:reduce){.epay *{animation:none!important;transition:none!important}}
+
+  #epayTitle{font-size:1.65rem;line-height:1.25}
+  #epayTitle:focus{outline:none}
+  .epay-intro{margin-top:8px;background:rgba(255,255,255,.9);border:3px solid #ddd6fe;border-radius:18px;padding:4px 14px 10px}
+  .epay-intro>summary{min-height:48px;display:flex;align-items:center;font-weight:900;cursor:pointer;font-size:1.05rem}
+  .epay .epay-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .epay .epay-levels>strong{grid-column:1/-1}
+  .epay .epay-levels button{padding:8px 6px;font-size:1rem;line-height:1.3}
+  @media(max-width:480px){.epay .epay-tabs button{font-size:1rem;padding:8px 4px}}
+  body.high-contrast .epay-entry,body.high-contrast .epay-choice,body.high-contrast .epay-vocab,
+  body.high-contrast .epay-receipt,body.high-contrast .epay details.epay-box,
+  body.high-contrast .epay-steps li{background:#fff!important;color:#000;border-color:#000!important}
+  body.high-contrast .epay-wallet{background:#000!important;color:#fff;border:3px solid #000}
+  body.high-contrast .epay .epay-tabs button[aria-pressed="true"],
+  body.high-contrast .epay .epay-levels button[aria-pressed="true"]{background:#000!important;color:#fff!important;border-color:#000!important}
+  body.high-contrast .epay-primary{background:#005c2e!important;color:#fff!important;border-color:#000!important}
+  body.high-contrast .epay-price{background:#ffd400!important;color:#000;border-color:#000}
+  .epay-route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .epay-route .stop{background:#fff;border:3px solid #c7d2fe;border-radius:999px;padding:8px 14px;font-weight:900;min-height:48px;display:inline-flex;align-items:center}
+  .epay-route .stop.done{border-color:#059669;background:#ecfdf5}
+  .epay-route .stop.current{border-color:#b45309;background:#fffbeb;box-shadow:0 0 0 3px rgba(180,83,9,.25)}
+  .epay-walk{position:relative;overflow:hidden;border:3px solid #a7f3d0;border-radius:24px;background:linear-gradient(#e0f2fe 0 58%,#fef3c7 58% 100%);min-height:230px;margin-top:14px}
+  body.calm .epay-walk{background:#eef3f6}
+  .epay-walk-bg{position:absolute;inset:0;display:flex;align-items:flex-start;gap:56px;padding:18px 24px;white-space:nowrap;transition:transform .12s linear}
+  .epay-walk-bg .scenery{font-size:3rem;line-height:1.2;text-align:center;font-weight:900}
+  .epay-walk-bg .scenery small{display:block;font-size:1rem}
+  .epay-walk-ground{position:absolute;left:0;right:0;bottom:34px;border-top:5px dashed #b45309;opacity:.55}
+  .epay-footprints{position:absolute;left:4%;right:4%;bottom:12px;display:flex;justify-content:space-between;font-size:1.3rem}
+  .epay-footprints span{opacity:.25}
+  .epay-footprints span.on{opacity:1}
+  .epay-walker{position:absolute;bottom:38px;width:84px;height:118px;transform:translateX(-50%);transition:left .12s linear}
+  .epay-walker svg{width:84px;height:118px;overflow:visible}
+  .epay-walker .leg-l,.epay-walker .leg-r,.epay-walker .arm-l,.epay-walker .arm-r{transform-origin:50% 8%}
+  .epay-walker.walking .leg-l{animation:epay-step .62s ease-in-out infinite alternate}
+  .epay-walker.walking .leg-r{animation:epay-step .62s ease-in-out infinite alternate-reverse}
+  .epay-walker.walking .arm-l{animation:epay-step .62s ease-in-out infinite alternate-reverse}
+  .epay-walker.walking .arm-r{animation:epay-step .62s ease-in-out infinite alternate}
+  .epay-walker.walking .body-bob{animation:epay-bob .62s ease-in-out infinite alternate}
+  @keyframes epay-step{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+  @keyframes epay-bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+  .epay-walk-status{position:absolute;left:12px;top:10px;background:rgba(255,255,255,.94);border:3px solid #a7f3d0;border-radius:16px;padding:8px 12px;font-weight:900;max-width:calc(100% - 24px)}
+  @media(prefers-reduced-motion:reduce){.epay-walker,.epay-walk-bg{transition:none!important}.epay-walker *{animation:none!important}}
+  body.calm .epay-walker *,body.calm .epay-walk-bg{animation:none!important;transition:opacity .25s ease!important}
+  body.high-contrast .epay-walk{background:#fff;border-color:#000}
+  body.high-contrast .epay-route .stop{background:#fff;color:#000;border-color:#000}
 </style>
 <script>
 "use strict";
@@ -785,6 +894,25 @@ window.uiIcon=function(name){
  return '<span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+(window.ICON_PATHS[name]||"")+'</svg></span>';
 };
 </script>
+<style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
 </head>
 <body>
 <div class="awning" aria-hidden="true"></div>
@@ -2352,6 +2480,10 @@ function profileSnapshot(){
  if(state.v21)data.v21=JSON.parse(JSON.stringify(state.v21));
  else{const p=(typeof profiles!=="undefined"&&profiles.find(x=>x.id===activeProfileId))||null;
   if(p&&p.data&&p.data.v21)data.v21=p.data.v21}
+ /* v2.2 e-wallet data: same early-save preservation as v21 above. */
+ if(state.epay)data.epay=JSON.parse(JSON.stringify(state.epay));
+ else{const p2=(typeof profiles!=="undefined"&&profiles.find(x=>x.id===activeProfileId))||null;
+  if(p2&&p2.data&&p2.data.epay)data.epay=p2.data.epay}
  return data;
 }
 function resetChildState(){
@@ -3590,7 +3722,7 @@ applyReadingSpacing();applyVolumes();setClassroom(false);applyI18n();
    agent they configured. Keys: sessionStorage by default, localStorage only
    if parent ticks remember; separate store stripped from progress export. */
 "use strict";
-const APP_VERSION="2.1.0";
+const APP_VERSION="2.2.0";
 const AI_STORE_KEY="happy-mini-mall-ai-agents-v1";
 const clamp100=v=>Math.max(0,Math.min(100,Math.round(v)));
 const diffName=d=>["🌱 K1–K2","🛒 K3–P1","🧮 P2–P3"][d-1];
@@ -4027,7 +4159,7 @@ function renderAboutCard(){
    <li>${L3("加入後用商場遮陽棚＋硬幣圖示開啟；進度仍只存呢部裝置。","加入后用商场遮阳棚＋硬币图示开启；进度仍只存这台设备。","Opens with the mall-awning + coin icon; progress still stays on this device.")}</li>
   </ul>
   <div class="flex flex-wrap gap-3 mt-3"><button id="installBtn" class="jelly bg-sky-100 rounded-full px-5 py-3 font-black hidden">${uiIcon("home")}${L3("安裝到主畫面","安装到主画面","Install to Home Screen")}</button></div>
-  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：新增溫和新版本提示、生活遷移任務、AI 一鍵針對練習與找續變體、親子合作、課堂試點、開關掃描／停留選擇／高對比／字體三檔、備份提醒與還原差異預覽、教學中心及節日市集；保留本機 AI 分析、全部原有玩法同舊進度，永不賣廣告。","更新摘要：新增温和新版本提示、生活迁移任务、AI 一键针对练习与找零变体、亲子合作、课堂试点、开关扫描／停留选择／高对比／字体三档、备份提醒与还原差异预览、教学中心及节日市集；保留本机 AI 分析、全部原有玩法和旧进度，永不卖广告。","What's new: gentle update prompts, real-life transfer tasks, one-tap AI targeted practice with change variants, parent-child co-op, classroom pilot tools, switch scanning / dwell selection / high contrast / three font sizes, backup reminders with restore diff preview, a teaching centre and festival market. On-device AI analysis, all existing play and old progress are kept; never any ads.")}</p>`;
+  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：新增電子錢包小管家（拍卡／掃碼／感應、餘額增值、收據紀錄）、8 個香港生活情境、商場／小商店／街市步行模擬、安全小偵探、購買時情況、付款檢查清單、三語電子貨幣詞彙同家長生活實踐卡；全程模擬唔用真錢，保留全部原有玩法同舊進度，永不賣廣告。","更新摘要：新增电子钱包小管家（拍卡／扫码／感应、余额充值、收据记录）、8 个香港生活情境、商场／小商店／街市步行模拟、安全小侦探、购买时情况、付款检查清单、三语电子货币词汇和家长生活实践卡；全程模拟不用真钱，保留全部原有玩法和旧进度，永不卖广告。","What's new: E-Wallet Helper (tap/scan/contactless, balance and top-up, receipts and records), 8 Hong Kong real-life tasks, walk-through mall / neighbourhood shop / wet market simulations, Safety Detective, buying situations, a before-you-pay checklist, trilingual e-money words and parent real-life practice cards. Fully simulated with no real money; all existing play and old progress are kept; never any ads.")}</p>`;
  card.open=wasOpen;
  const ib=$("installBtn");
  if(window.__hmmInstallPrompt){ib.classList.remove("hidden");
@@ -6418,6 +6550,1481 @@ window.HappyMiniMallV21={
  startTargetedPractice,openLife,openFestival,openGuide,
  getState:()=>({view:state.view,stars:state.stars,level:state.level,
   profiles:profiles.length,activeProfileId,v21:v21Clone(state.v21)})
+};
+</script>
+<script>
+/* ================= v2.2.0 E-Wallet Helper + real-life shopping =================
+   Simulated electronic money, Hong Kong real-life scenes (mall / neighbourhood
+   shop / wet market), buying situations and safety detective. No real money,
+   no real payment, no brand logos, no ads, no external requests.
+   Per-child data lives in profile.epay; old progress migrates untouched. */
+"use strict";
+const epT=(yue,cmn,en)=>({yue,cmn,en});
+const epX=o=>o?(o[state.lang]||o.yue||""):"";
+const epInt=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
+function epayDefault(){
+ return{version:1,balance:50,payDone:0,topupDone:0,
+  safetyDoneIds:[],situationDoneIds:[],lifeDone:{},sceneDone:{},
+  vocabSeen:[],transactions:[],practiceDone:[],
+  saving:{goal:30,saved:0},lastAt:0};
+}
+function epaySanitize(raw){
+ const out=epayDefault();
+ if(!raw||typeof raw!=="object")return out;
+ if(Number.isFinite(raw.balance)&&raw.balance>=0)out.balance=Math.min(9999,raw.balance);
+ out.payDone=epInt(raw.payDone);out.topupDone=epInt(raw.topupDone);out.lastAt=epInt(raw.lastAt);
+ const ids=a=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==="string"))].slice(0,60):[];
+ out.safetyDoneIds=ids(raw.safetyDoneIds);out.situationDoneIds=ids(raw.situationDoneIds);
+ out.vocabSeen=ids(raw.vocabSeen);out.practiceDone=ids(raw.practiceDone);
+ ["lifeDone","sceneDone"].forEach(k=>{
+  if(raw[k]&&typeof raw[k]==="object")Object.keys(raw[k]).slice(0,30).forEach(id=>{
+   if(typeof id==="string")out[k][id]=epInt(raw[k][id]);});
+ });
+ if(Array.isArray(raw.transactions))out.transactions=raw.transactions
+  .filter(x=>x&&typeof x==="object"&&Number.isFinite(x.price))
+  .slice(-10).map(x=>({at:epInt(x.at),price:x.price,before:Number.isFinite(x.before)?x.before:0,
+   after:Number.isFinite(x.after)?x.after:0,method:typeof x.method==="string"?x.method:"tap",
+   item:(x.item&&typeof x.item==="object")?{yue:String(x.item.yue||""),cmn:String(x.item.cmn||""),en:String(x.item.en||"")}:epT("商品","商品","Item"),
+   shop:(x.shop&&typeof x.shop==="object")?{yue:String(x.shop.yue||""),cmn:String(x.shop.cmn||""),en:String(x.shop.en||"")}:epT("商店","商店","Shop")}));
+ if(raw.saving&&typeof raw.saving==="object"){
+  out.saving.goal=[20,30,50].includes(raw.saving.goal)?raw.saving.goal:30;
+  out.saving.saved=Math.min(out.saving.goal,epInt(raw.saving.saved));
+ }
+ return out;
+}
+(function initEpayState(){
+ let raw=null;
+ try{const p=activeProfile();raw=p&&p.data?p.data.epay:null}catch(e){}
+ state.epay=epaySanitize(raw);
+})();
+const _epProfileSnapshot=profileSnapshot;
+profileSnapshot=function(){
+ const data=_epProfileSnapshot();
+ data.epay=JSON.parse(JSON.stringify(state.epay||epayDefault()));
+ return data;
+};
+const _epResetChildState=resetChildState;
+resetChildState=function(){_epResetChildState();state.epay=epayDefault();};
+const _epApplyProfileData=applyProfileData;
+applyProfileData=function(data){
+ _epApplyProfileData(data);
+ state.epay=epaySanitize(data&&typeof data==="object"?data.epay:null);
+};
+const _epActivityText=activityText;
+activityText=function(a){
+ switch(a.type){
+  case "epay-pay":return L3("完成電子錢包付款練習","完成电子钱包付款练习","Finished an e-wallet payment practice");
+  case "epay-life":return L3("完成生活情境任務","完成生活情境任务","Finished a real-life scene task");
+  case "epay-scene":return L3("完成商場／小店／街市模擬","完成商场／小店／街市模拟","Finished a mall / shop / market simulation");
+  case "epay-safety":return L3("完成安全小偵探題","完成安全小侦探题","Finished a safety detective question");
+  case "epay-situation":return L3("完成購買情況題","完成购买情况题","Finished a buying-situation question");
+  default:return _epActivityText(a);
+ }
+};
+function epayAward(kind,amount){
+ const awarded=(typeof v21AwardStars==="function")?v21AwardStars(kind,amount):0;
+ if(awarded)state.stars=state.stars; /* v21AwardStars already added */
+ return awarded;
+}
+function epayFinish(type){
+ state.epay.lastAt=Date.now();
+ logActivity(type,{});
+ saveProgress();renderStatus();
+}
+
+/* ---------- shared content ---------- */
+const EPAY_METHODS={
+ tap:{icon:"💳",name:epT("八達通拍卡","八达通拍卡","Octopus tap"),
+  action:epT("將卡輕輕拍一拍感應器","将卡轻轻拍一拍感应器","Tap the card gently on the reader"),
+  done:epT("嘟！拍卡成功。","嘟！拍卡成功。","Beep! Tap successful.")},
+ qr:{icon:"📱",name:epT("掃二維碼","扫二维码","Scan a QR code"),
+  action:epT("大人用手機掃店舖二維碼，再核對金額","大人用手机扫店铺二维码，再核对金额","A grown-up scans the shop QR code and checks the amount"),
+  done:epT("掃碼成功，金額已核對。","扫码成功，金额已核对。","Scan successful; amount checked.")},
+ contactless:{icon:"📶",name:epT("感應付款","感应付款","Contactless payment"),
+  action:epT("將卡或手機靠近感應器，等一等","将卡或手机靠近感应器，等一等","Hold the card or phone near the reader and wait"),
+  done:epT("感應成功，唔使再拍。","感应成功，不用再拍。","Contactless payment successful — no need to tap again.")}
+};
+function epayMethodArt(method){
+ if(method==="qr")return `<svg viewBox="0 0 100 100" role="img" aria-label="QR"><rect x="8" y="8" width="84" height="84" rx="10" fill="#fff" stroke="#12312a" stroke-width="4"/><rect x="18" y="18" width="22" height="22" fill="#12312a"/><rect x="60" y="18" width="22" height="22" fill="#12312a"/><rect x="18" y="60" width="22" height="22" fill="#12312a"/><rect x="25" y="25" width="8" height="8" fill="#fff"/><rect x="67" y="25" width="8" height="8" fill="#fff"/><rect x="25" y="67" width="8" height="8" fill="#fff"/><rect x="52" y="52" width="10" height="10" fill="#12312a"/><rect x="70" y="62" width="12" height="8" fill="#12312a"/><rect x="54" y="76" width="8" height="8" fill="#12312a"/></svg>`;
+ if(method==="contactless")return `<svg viewBox="0 0 100 100" role="img" aria-label="Contactless"><circle cx="28" cy="50" r="7" fill="#065f46"/><path d="M42 34a22 22 0 0 1 0 32M56 24a36 36 0 0 1 0 52M70 14a50 50 0 0 1 0 72" fill="none" stroke="#065f46" stroke-width="7" stroke-linecap="round"/></svg>`;
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="Card"><rect x="8" y="22" width="84" height="56" rx="12" fill="#fde68a" stroke="#92400e" stroke-width="4"/><rect x="8" y="36" width="84" height="12" fill="#92400e"/><circle cx="76" cy="64" r="8" fill="#fff" stroke="#92400e" stroke-width="3"/><path d="M18 64h34" stroke="#92400e" stroke-width="5" stroke-linecap="round"/></svg>`;
+}
+const EPAY_CHECKLIST=[
+ epT("睇購物清單","看购物清单","Check the shopping list"),
+ epT("睇價錢牌","看价钱牌","Read the price tag"),
+ epT("諗下夠唔夠錢","想想够不够钱","Think: is there enough money?"),
+ epT("付款前先問大人","付款前先问大人","Ask a grown-up before paying"),
+ epT("排隊付款，唔打尖","排队付款，不插队","Queue to pay — no pushing in"),
+ epT("數找續，或者睇餘額","数找零，或者看余额","Count the change, or check the balance"),
+ epT("拎收據同貨品","拿收据和货品","Take the receipt and the goods"),
+ epT("講多謝，慢慢離開","说谢谢，慢慢离开","Say thank you and leave slowly")
+];
+const EPAY_POLITE=[
+ {label:epT("問價錢","问价钱","Ask the price"),
+  yue:"唔該，請問幾多錢？",cmn:"请问多少钱？",en:"Excuse me, how much is it?"},
+ {label:epT("講多謝","说谢谢","Say thank you"),
+  yue:"多謝晒！",cmn:"谢谢！",en:"Thank you!"},
+ {label:epT("講想要乜","说想要什么","Say what you want"),
+  yue:"唔該，我想買呢樣。",cmn:"你好，我想买这个。",en:"Excuse me, I would like to buy this."}
+];
+function epayChecklistHTML(open){
+ return `<details class="epay-box" ${open?"open":""}>
+  <summary>🧾 ${L3("付款前檢查清單圖卡（跟住一步步做）","付款前检查清单图卡（跟着一步步做）","Before-you-pay checklist card (follow step by step)")}</summary>
+  <ol class="epay-steps">${EPAY_CHECKLIST.map((s,i)=>`<li><span class="epay-step-num">${i+1}</span><span>${esc(epX(s))}</span></li>`).join("")}</ol>
+  <div class="epay-actions"><button class="epay-secondary jelly" data-epay-speak-checklist>${uiIcon("volume")}${L3("朗讀清單","朗读清单","Read the checklist")}</button></div>
+ </details>`;
+}
+function epayPoliteHTML(){
+ return `<details class="epay-box">
+  <summary>💬 ${L3("禮貌三語句子（撳掣跟讀）","礼貌三语句子（点按钮跟读）","Polite sentences in 3 languages (tap to listen)")}</summary>
+  ${EPAY_POLITE.map((p,i)=>`<div class="epay-receipt"><strong>${esc(epX(p.label))}</strong>
+   <div class="row"><span>${esc(p.yue)}</span><button class="epay-secondary jelly" data-epay-polite="${i}:yue" aria-label="${esc(p.yue)}">${uiIcon("volume")}廣東話</button></div>
+   <div class="row"><span>${esc(p.cmn)}</span><button class="epay-secondary jelly" data-epay-polite="${i}:cmn" aria-label="${esc(p.cmn)}">${uiIcon("volume")}普通话</button></div>
+   <div class="row"><span>${esc(p.en)}</span><button class="epay-secondary jelly" data-epay-polite="${i}:en" aria-label="${esc(p.en)}">${uiIcon("volume")}English</button></div>
+  </div>`).join("")}
+ </details>`;
+}
+function epayWireShared(root){
+ root.querySelectorAll("[data-epay-speak-checklist]").forEach(b=>b.onclick=()=>{
+  sfx.bubble();speak(EPAY_CHECKLIST.map((s,i)=>(i+1)+". "+epX(s)).join("。"));
+ });
+ root.querySelectorAll("[data-epay-polite]").forEach(b=>b.onclick=()=>{
+  const [i,lang]=b.dataset.epayPolite.split(":");
+  sfx.bubble();speak(EPAY_POLITE[+i][lang],lang);
+ });
+}
+function epayDialogueHTML(d){
+ if(!d)return"";
+ return `<div class="epay-receipt" aria-label="${L3("對白","对白","Dialogue")}">
+  <strong>💬 ${L3("跟讀對白","跟读对白","Say it together")}</strong>
+  <div class="row"><span>${esc(d.yue)}</span><button class="epay-secondary jelly" data-epay-dlg="yue">${uiIcon("volume")}廣東話</button></div>
+  <div class="row"><span>${esc(d.cmn)}</span><button class="epay-secondary jelly" data-epay-dlg="cmn">${uiIcon("volume")}普通话</button></div>
+  <div class="row"><span>${esc(d.en)}</span><button class="epay-secondary jelly" data-epay-dlg="en">${uiIcon("volume")}English</button></div>
+ </div>`;
+}
+function epayWireDialogue(root,d){
+ if(!d)return;
+ root.querySelectorAll("[data-epay-dlg]").forEach(b=>b.onclick=()=>{
+  sfx.bubble();speak(d[b.dataset.epayDlg],b.dataset.epayDlg);
+ });
+}
+</script>
+<script>
+/* ---------- v2.2 payment practice: 8 rotating scenarios ---------- */
+const EPAY_SCENARIOS=[
+ {id:"conv-water",emoji:"🏪",shop:epT("便利店","便利店","Convenience store"),balance:30,
+  items:[["💧",epT("樽裝水","瓶装水","Bottled water"),8],["🍞",epT("麵包","面包","Bread"),10],["🥛",epT("鮮奶","鲜奶","Fresh milk"),12]]},
+ {id:"bakery-bun",emoji:"🥐",shop:epT("麵包店","面包店","Bakery"),balance:6,
+  items:[["🥐",epT("牛角包","牛角包","Croissant"),9],["🍰",epT("蛋糕仔","小蛋糕","Mini cake"),13],["🥧",epT("蛋撻","蛋挞","Egg tart"),11]]},
+ {id:"super-milk",emoji:"🛒",shop:epT("超級市場","超级市场","Supermarket"),balance:50,
+  items:[["🥛",epT("牛奶","牛奶","Milk"),14],["🍎",epT("蘋果","苹果","Apples"),16],["🍚",epT("白米","白米","Rice"),28]]},
+ {id:"stationery",emoji:"✏️",shop:epT("文具店","文具店","Stationery shop"),balance:20,
+  items:[["✏️",epT("鉛筆套裝","铅笔套装","Pencil set"),12],["🧽",epT("擦膠","橡皮","Eraser"),5],["📏",epT("間尺","尺子","Ruler"),8]]},
+ {id:"snack",emoji:"🍢",shop:epT("小食店","小吃店","Snack shop"),balance:10,
+  items:[["🍢",epT("魚蛋","鱼蛋","Fish balls"),15],["🥟",epT("燒賣","烧卖","Siu mai"),12],["🧋",epT("珍珠奶茶","珍珠奶茶","Bubble tea"),18]]},
+ {id:"book",emoji:"📚",shop:epT("書局","书店","Bookshop"),balance:60,
+  items:[["📖",epT("圖畫書","图画书","Picture book"),28],["🔖",epT("書籤","书签","Bookmark"),9],["🖍️",epT("顏色筆","彩色笔","Colour pencils"),22]]},
+ {id:"vending",emoji:"🥤",shop:epT("自動售賣機","自动售卖机","Vending machine"),balance:25,
+  items:[["🧃",epT("果汁","果汁","Juice"),7],["💧",epT("樽裝水","瓶装水","Bottled water"),6],["🥛",epT("豆奶","豆奶","Soy milk"),8]]},
+ {id:"tuckshop",emoji:"🍎",shop:epT("學校小賣部","学校小卖部","School tuck shop"),balance:18,
+  items:[["🍎",epT("蘋果","苹果","Apple"),6],["🍌",epT("香蕉","香蕉","Banana"),5],["🍪",epT("餅乾","饼干","Biscuits"),7]]}
+];
+let epayTab="pay";
+let epayLevel=null; /* k | p12 | p3 */
+let epayPay=null;
+function epayLevelNow(){
+ if(epayLevel)return epayLevel;
+ return state.diff===1?"k":state.diff===3?"p3":"p12";
+}
+function epayScenarioPool(){
+ const lv=epayLevelNow();
+ if(lv==="k")return EPAY_SCENARIOS.filter(s=>["conv-water","vending","tuckshop"].includes(s.id));
+ return EPAY_SCENARIOS;
+}
+function epayNewPayRound(offset){
+ const pool=epayScenarioPool();
+ const idx=((state.epay.payDone+(offset||0))%pool.length+pool.length)%pool.length;
+ const sc=pool[idx];
+ epayPay={scenarioId:sc.id,step:0,item:null,method:null,
+  balance:sc.balance,before:sc.balance,topupTotal:0,feedback:"",done:false,awarded:0};
+}
+function epayScenario(){return EPAY_SCENARIOS.find(s=>s.id===(epayPay&&epayPay.scenarioId))||EPAY_SCENARIOS[0]}
+function epayPayPrice(){return epayPay&&epayPay.item?epayPay.item[2]:0}
+function epayRenderPay(panel){
+ if(!epayPay)epayNewPayRound(0);
+ const sc=epayScenario(),lv=epayLevelNow(),p=epayPay,price=epayPayPrice();
+ const stepNames=[
+  L3("揀商品","选商品","Choose an item"),
+  L3("揀付款方式","选付款方式","Choose how to pay"),
+  L3("核對店名同金額","核对店名和金额","Check shop and amount"),
+  L3("問大人","问大人","Ask a grown-up"),
+  L3("拍卡／掃碼／感應","拍卡／扫码／感应","Tap / scan / contactless"),
+  L3("睇餘額同收據","看余额和收据","Check balance and receipt")];
+ let body="";
+ if(p.step===0){
+  body=`<p class="font-black text-xl">${sc.emoji} ${esc(epX(sc.shop))} · ${L3("揀一樣想買嘅嘢，睇清楚價錢牌。","选一样想买的东西，看清楚价钱牌。","Choose one item and read its price tag carefully.")}</p>
+   <div class="epay-grid three" role="group" aria-label="${L3("揀商品","选商品","Choose an item")}">
+   ${sc.items.map((it,i)=>`<button class="epay-choice jelly" data-epay-item="${i}" aria-pressed="${p.item===it}">
+     <span class="big" aria-hidden="true">${it[0]}</span><span class="name">${esc(epX(it[1]))}</span>
+     <span class="epay-price">$${it[2]}</span></button>`).join("")}</div>`;
+ }else if(p.step===1){
+  body=`<p class="font-black text-xl">${p.item[0]} ${esc(epX(p.item[1]))} · $${price} — ${L3("揀一種電子付款方式（大人陪同）。","选一种电子付款方式（大人陪同）。","Choose one electronic payment method (with a grown-up).")}</p>
+   <div class="epay-grid three" role="group" aria-label="${L3("揀付款方式","选付款方式","Choose how to pay")}">
+   ${Object.keys(EPAY_METHODS).map(m=>`<button class="epay-choice jelly" data-epay-method="${m}" aria-pressed="${p.method===m}">
+     <span class="big" aria-hidden="true">${EPAY_METHODS[m].icon}</span>
+     <span class="name">${esc(epX(EPAY_METHODS[m].name))}</span>
+     <span class="block font-bold mt-1">${esc(epX(EPAY_METHODS[m].action))}</span></button>`).join("")}</div>
+   <details class="epay-box"><summary>👨‍👩‍👧 ${L3("俾大人睇：香港常見電子付款例子","给大人看：香港常见电子付款例子","For grown-ups: common Hong Kong e-payment examples")}</summary>
+    <p class="font-bold">${L3("香港常見有 PayMe、AlipayHK、WeChat Pay HK 同轉數快（FPS）等。小朋友唔自己開電子錢包戶口，只可以喺大人陪同下認識；呢度全部係模擬圖示，唔係真品牌，亦唔會真付款。",
+     "香港常见有 PayMe、AlipayHK、WeChat Pay HK 和转数快（FPS）等。小朋友不自己开电子钱包户口，只可以在大人陪同下认识；这里全部是模拟图示，不是真品牌，也不会真付款。",
+     "Common Hong Kong examples include PayMe, AlipayHK, WeChat Pay HK and FPS. Children do not open e-wallet accounts themselves and only learn with a grown-up. Everything here is a generic simulation — no real brands and no real payment.")}</p></details>`;
+ }else if(p.step===2){
+  const hint=state.hintLevel===1
+    ?L3(`提示：餘額 $${p.balance}，買 $${price}，${p.balance>=price?`付款後剩 $${p.balance-price}`:"餘額唔夠，要搵大人增值"}。`,
+        `提示：余额 $${p.balance}，买 $${price}，${p.balance>=price?`付款后剩 $${p.balance-price}`:"余额不够，要找大人充值"}。`,
+        `Hint: balance $${p.balance}, price $${price}; ${p.balance>=price?`$${p.balance-price} left after paying`:"not enough — ask a grown-up to top up"}.`)
+    :state.hintLevel===2
+    ?L3(`提示：先睇餘額 $${p.balance}，再睇價錢 $${price}。`,`提示：先看余额 $${p.balance}，再看价钱 $${price}。`,
+        `Hint: look at the balance $${p.balance}, then the price $${price}.`)
+    :L3("自己慢慢諗：店名啱唔啱？金額啱唔啱？","自己慢慢想：店名对不对？金额对不对？","Think slowly: is the shop name right? Is the amount right?");
+  body=`<div class="epay-receipt" aria-live="polite">
+    <div class="row"><span>${L3("店舖","店铺","Shop")}</span><strong>${sc.emoji} ${esc(epX(sc.shop))}</strong></div>
+    <div class="row"><span>${L3("商品","商品","Item")}</span><strong>${p.item[0]} ${esc(epX(p.item[1]))}</strong></div>
+    <div class="row"><span>${L3("要畀","要付","Amount to pay")}</span><strong>$${price}</strong></div>
+    <div class="row"><span>${L3("付款方式","付款方式","Payment method")}</span><strong>${esc(epX(EPAY_METHODS[p.method].name))}</strong></div>
+   </div><p class="font-bold mt-3">💡 ${esc(hint)}</p>
+   <div class="epay-actions"><button id="epayCheckOk" class="epay-primary jelly">${uiIcon("check")}${L3("店名同金額都啱","店名和金额都对","Shop and amount are correct")}</button>
+   <button id="epayCheckSpeak" class="epay-secondary jelly">${uiIcon("volume")}${L3("朗讀金額","朗读金额","Read the amount")}</button></div>`;
+ }else if(p.step===3){
+  body=`<p class="font-black text-xl">🧑‍🤝‍🧑 ${L3("付款之前，先問大人：「唔該，我可唔可以買呢樣？」大人話可以，先至付款。",
+    "付款之前，先问大人：「你好，我可以买这个吗？」大人说可以，才付款。",
+    "Before paying, ask a grown-up: “Excuse me, may I buy this?” Only pay when the grown-up says yes.")}</p>
+   ${epayDialogueHTML({yue:"唔該，我可唔可以買呢樣？",cmn:"你好，我可以买这个吗？",en:"Excuse me, may I buy this?"})}
+   <div class="epay-actions"><button id="epayAskOk" class="epay-primary jelly">${uiIcon("check")}${L3("我問咗大人，大人話可以","我问了大人，大人说可以","I asked a grown-up and they said yes")}</button></div>`;
+ }else if(p.step===4){
+  if(p.balance<price){
+   body=`<div class="banner banner-yellow epay-feedback" aria-live="polite">💛 ${L3(`餘額 $${p.balance}，唔夠畀 $${price}，仲差 $${price-p.balance}。唔使驚，唔扣星：搵大人幫手增值，或者揀平啲嘅嘢。唔好自己入密碼。`,
+     `余额 $${p.balance}，不够付 $${price}，还差 $${price-p.balance}。不用怕，不扣星：找大人帮忙充值，或者选便宜一点的东西。不要自己输入密码。`,
+     `Balance $${p.balance} is not enough for $${price} — $${price-p.balance} more is needed. No worries and no stars deducted: ask a grown-up to top up, or choose something cheaper. Never enter a password yourself.`)}</div>
+    <p class="font-black text-xl mt-3">${L3("大人增值練習：揀增值金額","大人充值练习：选充值金额","Grown-up top-up practice: choose an amount")}</p>
+    <div class="epay-grid three">${[10,20,50].map(v=>`<button class="epay-choice jelly" data-epay-topup="${v}">
+      <span class="big" aria-hidden="true">➕</span><span class="name">${L3("增值","充值","Top up")} $${v}</span>
+      <span class="block font-bold mt-1">$${p.balance} + $${v} = $${p.balance+v}</span></button>`).join("")}</div>
+    <div class="epay-actions"><button id="epayChooseCheaper" class="epay-secondary jelly">${L3("返去揀平啲嘅嘢","回去选便宜一点的东西","Go back and choose something cheaper")}</button></div>`;
+  }else{
+   body=`<p class="font-black text-xl">${esc(epX(EPAY_METHODS[p.method].action))}。${L3("只拍／掃一次，成功就唔好重複亂拍。","只拍／扫一次，成功就不要重复乱拍。","Tap or scan once only — do not keep tapping after success.")}</p>
+    <button id="epayPayDevice" class="epay-device jelly" aria-label="${esc(epX(EPAY_METHODS[p.method].name))} $${price}">
+     ${epayMethodArt(p.method)}
+     <span class="block font-black text-2xl mt-2">${esc(epX(EPAY_METHODS[p.method].name))} · $${price}</span>
+     <span class="block font-bold">${L3("撳呢度模擬付款（唔用真錢）","点这里模拟付款（不用真钱）","Tap here to simulate payment (no real money)")}</span>
+    </button>`;
+  }
+ }else if(p.step===5){
+  const after=p.before-price;
+  body=`<div class="banner banner-green epay-feedback" aria-live="polite">🎉 ${esc(epX(EPAY_METHODS[p.method].done))} ${L3("付款完成！","付款完成！","Payment complete!")}${p.awarded?L3(` 得到 ${p.awarded} 粒星星 ⭐` ,` 得到 ${p.awarded} 颗星星 ⭐`,` You earned ${p.awarded} star(s) ⭐`):""}</div>
+   <div class="epay-receipt" aria-label="${L3("收據","收据","Receipt")}">
+    <strong>🧾 ${L3("電子收據（練習）","电子收据（练习）","E-receipt (practice)")}</strong>
+    <div class="row"><span>${esc(epX(sc.shop))} · ${p.item[0]} ${esc(epX(p.item[1]))}</span><strong>$${price}</strong></div>
+    <div class="row"><span>${L3("付款前餘額","付款前余额","Balance before")}</span><strong>$${p.before}</strong></div>
+    <div class="row"><span>${L3("扣款","扣款","Paid")}</span><strong>− $${price}</strong></div>
+    <div class="row"><span>${L3("付款後餘額","付款后余额","Balance after")}</span><strong>$${p.before} − $${price} = $${after}</strong></div>
+    <div class="row"><span>${L3("付款方式","付款方式","Method")}</span><strong>${esc(epX(EPAY_METHODS[p.method].name))}</strong></div>
+   </div>
+   ${lv==="p3"?`<details class="epay-box" open><summary>⚖️ ${L3("現金定電子付款？點揀好？","现金还是电子付款？怎么选？","Cash or e-payment — how to choose?")}</summary>
+     <p class="font-bold">${L3("現金：睇得見摸得到，要數找續；電子付款：快、有紀錄，但要睇餘額同核對金額，唔好亂掃碼。兩種都要先問大人、拎收據。",
+      "现金：看得见摸得到，要数找零；电子付款：快、有记录，但要看余额和核对金额，不要乱扫码。两种都要先问大人、拿收据。",
+      "Cash: you can see and touch it, but must count change. E-payment: fast with a record, but check the balance and amount and never scan random codes. Either way, ask a grown-up first and take the receipt.")}</p>
+     <p class="font-black mt-2">${L3("最近交易紀錄","最近交易记录","Recent transactions")}</p>
+     ${state.epay.transactions.slice(-5).reverse().map(x=>`<div class="epay-receipt"><div class="row"><span>${esc(epX(x.shop))} · ${esc(epX(x.item))}</span><strong>−$${x.price} · $${x.before}→$${x.after}</strong></div></div>`).join("")||`<p class="font-bold">${L3("暫時未有紀錄。","暂时未有记录。","No records yet.")}</p>`}
+    </details>`:""}
+   <div class="epay-actions">
+    <button id="epayReceiptOk" class="epay-primary jelly">${uiIcon("check")}${L3("我核對咗收據，多謝！","我核对了收据，谢谢！","I checked the receipt. Thank you!")}</button>
+    <button id="epayNextRound" class="epay-secondary jelly">${uiIcon("refresh")}${L3("下一題","下一题","Next practice")}</button>
+   </div>`;
+ }
+ panel.innerHTML=`
+  <h3 class="text-2xl font-black">${uiIcon("card")}${L3("電子錢包付款練習","电子钱包付款练习","E-Wallet Payment Practice")}</h3>
+  <p class="font-bold text-slate-600 mt-1">${L3("全程模擬，唔用真錢。練習價錢，唔同店舖會有唔同。幼童唔自己開電子錢包戶口，要大人陪同。",
+   "全程模拟，不用真钱。练习价钱，不同店铺会有不同。幼童不自己开电子钱包户口，要大人陪同。",
+   "Fully simulated — no real money. Practice prices; real shops may charge differently. Young children do not open e-wallet accounts and must be with a grown-up.")}</p>
+  <div class="epay-wallet" aria-live="polite">
+   <div>${L3("練習錢包餘額","练习钱包余额","Practice wallet balance")}</div>
+   <div class="bal">$${p.balance}</div>
+   <div>${sc.emoji} ${esc(epX(sc.shop))}${p.item?` · ${p.item[0]} ${esc(epX(p.item[1]))} $${price}`:""}</div>
+  </div>
+  <ol class="epay-steps">${stepNames.map((s,i)=>`<li class="${i<p.step||p.done?"done":i===p.step?"current":""}">
+    <span class="epay-step-num">${i<p.step||p.done?"✓":i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>
+  <div class="mt-4">${body}</div>
+  ${p.feedback?`<div class="banner banner-yellow epay-feedback" aria-live="polite">${esc(p.feedback)}</div>`:""}
+  <p class="font-bold text-slate-600 mt-3">${L3(`已完成付款練習 ${state.epay.payDone} 次 · 增值練習 ${state.epay.topupDone} 次。答錯唔扣星，冇限時。`,
+   `已完成付款练习 ${state.epay.payDone} 次 · 充值练习 ${state.epay.topupDone} 次。答错不扣星，没有限时。`,
+   `Payment practices done: ${state.epay.payDone} · Top-up practices: ${state.epay.topupDone}. No stars deducted, no time limit.`)}</p>
+  ${epayChecklistHTML(false)}`;
+ panel.querySelectorAll("[data-epay-item]").forEach(b=>b.onclick=()=>{
+  p.item=sc.items[+b.dataset.epayItem];p.step=1;p.feedback="";sfx.bubble();
+  speak(L3(`${epX(p.item[1])}，${p.item[2]} 蚊。揀付款方式啦。`,`${epX(p.item[1])}，${p.item[2]} 元。选付款方式吧。`,
+   `${epX(p.item[1])}, ${p.item[2]} dollars. Choose how to pay.`));
+  renderEpay();
+ });
+ panel.querySelectorAll("[data-epay-method]").forEach(b=>b.onclick=()=>{
+  p.method=b.dataset.epayMethod;p.step=2;p.feedback="";sfx.bubble();renderEpay();
+ });
+ const checkOk=$("epayCheckOk");if(checkOk)checkOk.onclick=()=>{p.step=3;sfx.bubble();renderEpay()};
+ const checkSpeak=$("epayCheckSpeak");if(checkSpeak)checkSpeak.onclick=()=>speak(L3(
+  `${epX(sc.shop)}，${epX(p.item[1])}，要畀 ${price} 蚊。`,`${epX(sc.shop)}，${epX(p.item[1])}，要付 ${price} 元。`,
+  `${epX(sc.shop)}, ${epX(p.item[1])}, pay ${price} dollars.`));
+ const askOk=$("epayAskOk");if(askOk)askOk.onclick=()=>{p.step=4;sfx.bubble();renderEpay()};
+ epayWireDialogue(panel,{yue:"唔該，我可唔可以買呢樣？",cmn:"你好，我可以买这个吗？",en:"Excuse me, may I buy this?"});
+ panel.querySelectorAll("[data-epay-topup]").forEach(b=>b.onclick=()=>{
+  const v=+b.dataset.epayTopup,before=p.balance;
+  p.balance+=v;p.topupTotal+=v;state.epay.topupDone++;state.epay.balance=p.balance;
+  saveProgress();sfx.octopus();
+  p.feedback=L3(`大人增值成功：$${before} + $${v} = $${p.balance}。而家可以付款啦。`,
+   `大人充值成功：$${before} + $${v} = $${p.balance}。现在可以付款啦。`,
+   `Top-up done by a grown-up: $${before} + $${v} = $${p.balance}. Now you can pay.`);
+  speak(p.feedback);renderEpay();
+ });
+ const cheaper=$("epayChooseCheaper");if(cheaper)cheaper.onclick=()=>{p.step=0;p.item=null;p.method=null;sfx.bubble();renderEpay()};
+ const device=$("epayPayDevice");if(device)device.onclick=()=>{
+  if(p.done)return;
+  p.before=p.balance;p.balance=p.before-price;p.done=true;p.step=5;
+  state.epay.balance=p.balance;state.epay.payDone++;
+  state.epay.transactions.push({at:Date.now(),price,before:p.before,after:p.balance,method:p.method,
+   item:p.item[1],shop:sc.shop});
+  state.epay.transactions=state.epay.transactions.slice(-10);
+  p.awarded=epayAward("epay-pay",2);
+  epayFinish("epay-pay");sfx.octopus();if(typeof confetti==="function"&&!state.calm)confetti();
+  speak(L3(`${epX(EPAY_METHODS[p.method].done)}付款前 ${p.before} 蚊，減 ${price} 蚊，剩返 ${p.balance} 蚊。`,
+   `${epX(EPAY_METHODS[p.method].done)}付款前 ${p.before} 元，减 ${price} 元，剩返 ${p.balance} 元。`,
+   `${epX(EPAY_METHODS[p.method].done)} Before ${p.before} dollars, minus ${price}, leaving ${p.balance} dollars.`));
+  renderEpay();
+ };
+ const receiptOk=$("epayReceiptOk");if(receiptOk)receiptOk.onclick=()=>{
+  sfx.chord();speak(L3("做得好！記得拎收據同貨品，講多謝。","做得好！记得拿收据和货品，说谢谢。",
+   "Well done! Remember the receipt and your goods, and say thank you."));
+  epayNewPayRound(0);renderEpay();
+ };
+ const next=$("epayNextRound");if(next)next.onclick=()=>{epayNewPayRound(0);sfx.bubble();renderEpay()};
+ epayWireShared(panel);
+}
+</script>
+<script>
+/* ---------- v2.2 real-life tasks: 8 Hong Kong daily scenes ---------- */
+const EPAY_LIFE=[
+ {id:"convenience",emoji:"🏪",title:epT("便利店買水同麵包","便利店买水和面包","Convenience store: water and bread"),
+  skill:epT("睇價牌 · 排隊 · 拎收據","看价牌 · 排队 · 拿收据","Price tags · queue · receipt"),
+  intro:epT("練習價錢：水 $8，麵包 $10，合共 $18。你帶咗 $20。收銀處有人排緊隊，應該點做？",
+   "练习价钱：水 $8，面包 $10，合共 $18。你带了 $20。收银处有人排队，应该怎么做？",
+   "Practice prices: water $8, bread $10, total $18. You have $20. People are queueing at the till. What should you do?"),
+  options:[
+   [epT("企喺隊尾慢慢等，輪到先畀錢","站在队尾慢慢等，轮到才付钱","Join the end of the queue and pay when it is your turn"),true],
+   [epT("打尖行去最前","插队走到最前","Push to the front of the queue"),false],
+   [epT("拎咗嘢就走，唔使畀錢","拿了东西就走，不用付钱","Take the items and leave without paying"),false]],
+  explain:epT("啱啦！排隊等，畀 $20，找返 $2，拎收據同貨品，講多謝。",
+   "对啦！排队等，付 $20，找回 $2，拿收据和货品，说谢谢。",
+   "Correct! Queue, pay $20, get $2 change, take the receipt and goods, and say thank you."),
+  steps:[epT("睇價牌：水 $8 + 麵包 $10 = $18","看价牌：水 $8 + 面包 $10 = $18","Read tags: water $8 + bread $10 = $18"),
+   epT("排隊等候，唔打尖","排队等候，不插队","Queue patiently — no pushing in"),
+   epT("畀 $20，或者大人陪同拍卡","付 $20，或者大人陪同拍卡","Pay $20, or tap a card with a grown-up"),
+   epT("數找續 $2，拎收據，講多謝","数找零 $2，拿收据，说谢谢","Count $2 change, take the receipt, say thank you")]},
+ {id:"supermarket",emoji:"🛒",title:epT("超市跟購物清單","超市跟购物清单","Supermarket shopping list"),
+  skill:epT("清單 · 比較價格 · 預算 $50","清单 · 比较价格 · 预算 $50","List · compare prices · $50 budget"),
+  intro:epT("清單要買牛奶同蘋果，預算 $50。牛奶 A $14、B $17；蘋果 $16。邊個揀法啱？",
+   "清单要买牛奶和苹果，预算 $50。牛奶 A $14、B $17；苹果 $16。哪个选法对？",
+   "The list says milk and apples, budget $50. Milk A is $14, Milk B is $17; apples are $16. Which choice is right?"),
+  options:[
+   [epT("買牛奶 A 同蘋果：$14 + $16 = $30，唔超預算","买牛奶 A 和苹果：$14 + $16 = $30，不超预算","Buy Milk A and apples: $14 + $16 = $30, within budget"),true],
+   [epT("清單冇寫都買好多糖，超過 $50","清单没写也买很多糖，超过 $50","Buy lots of sweets not on the list, over $50"),false],
+   [epT("唔睇價錢，拎最貴嗰盒","不看价钱，拿最贵那盒","Do not look at prices; take the most expensive box"),false]],
+  explain:epT("啱啦！跟清單、比較價格、唔超預算，仲剩 $20。",
+   "对啦！跟清单、比较价格、不超预算，还剩 $20。",
+   "Correct! Follow the list, compare prices, stay in budget — $20 left."),
+  steps:[epT("先睇購物清單","先看购物清单","Read the shopping list first"),
+   epT("比較兩盒牛奶邊盒平啲","比较两盒牛奶哪盒便宜一点","Compare which milk is cheaper"),
+   epT("加埋總數，唔超過 $50","加起总数，不超过 $50","Add the total; keep it under $50"),
+   epT("排隊付款，拎收據","排队付款，拿收据","Queue, pay, take the receipt")]},
+ {id:"bakery",emoji:"🥐",title:epT("麵包店買早餐","面包店买早餐","Bakery breakfast"),
+  skill:epT("需要 vs 想要 · 找續檢查","需要 vs 想要 · 找零检查","Needs vs wants · check change"),
+  intro:epT("你帶 $20，要買早餐麵包 $9（需要）。蛋糕 $14 好吸引（想要）。買齊兩樣要 $23，唔夠錢。點揀？",
+   "你带 $20，要买早餐面包 $9（需要）。蛋糕 $14 好吸引（想要）。买齐两样要 $23，不够钱。怎么选？",
+   "You have $20. Breakfast bread is $9 (a need). Cake is $14 (a want). Both cost $23 — not enough. What do you choose?"),
+  options:[
+   [epT("先買需要嘅麵包 $9，找返 $11；蛋糕下次儲夠錢先買","先买需要的面包 $9，找回 $11；蛋糕下次存够钱才买","Buy the needed bread for $9, get $11 change; save for cake next time"),true],
+   [epT("兩樣都拎，唔夠錢都走","两样都拿，不够钱也走","Take both and leave without enough money"),false],
+   [epT("唔買早餐，只買蛋糕，之後肚餓","不买早餐，只买蛋糕，之后肚子饿","Skip breakfast, buy only cake, then feel hungry"),false]],
+  explain:epT("啱啦！先買需要嘅嘢，數清楚找續 $11，唔夠錢嘅想要可以儲蓄再買。",
+   "对啦！先买需要的东西，数清楚找零 $11，不够钱的想要可以储蓄再买。",
+   "Correct! Buy needs first, count the $11 change, and save up for wants."),
+  steps:[epT("分清楚：麵包係需要，蛋糕係想要","分清楚：面包是需要，蛋糕是想要","Sort it out: bread is a need, cake is a want"),
+   epT("畀 $20 買 $9 麵包","付 $20 买 $9 面包","Pay $20 for the $9 bread"),
+   epT("數找續：$9 + $11 = $20","数找零：$9 + $11 = $20","Count change: $9 + $11 = $20"),
+   epT("講多謝，拎好早餐","说谢谢，拿好早餐","Say thank you and hold your breakfast")]},
+ {id:"stationery",emoji:"✏️",title:epT("文具店買上學用品","文具店买上学用品","Stationery for school"),
+  skill:epT("清單 · 唔買多餘嘢 · 預算 $20","清单 · 不买多余东西 · 预算 $20","List · no extras · $20 budget"),
+  intro:epT("清單：鉛筆 $6、擦膠 $5、間尺 $8，合共 $19，預算 $20。店入面仲有好多玩具。點做？",
+   "清单：铅笔 $6、橡皮 $5、尺子 $8，合共 $19，预算 $20。店里还有很多玩具。怎么做？",
+   "List: pencil $6, eraser $5, ruler $8 — total $19, budget $20. There are many toys in the shop. What do you do?"),
+  options:[
+   [epT("只買清單三樣，合共 $19，剩 $1","只买清单三样，合共 $19，剩 $1","Buy only the three list items for $19; $1 left"),true],
+   [epT("買埋玩具，超過預算","连玩具也买，超过预算","Buy toys too and go over budget"),false],
+   [epT("唔買擦膠同間尺，上堂冇得用","不买橡皮和尺子，上课没得用","Skip the eraser and ruler, then have none in class"),false]],
+  explain:epT("啱啦！跟清單買齊上學用品，唔買多餘嘢，唔超預算。",
+   "对啦！跟清单买齐上学用品，不买多余东西，不超预算。",
+   "Correct! Buy the school items on the list, no extras, within budget."),
+  steps:[epT("睇清單：鉛筆、擦膠、間尺","看清单：铅笔、橡皮、尺子","Read the list: pencil, eraser, ruler"),
+   epT("逐樣搵，睇價錢","逐样找，看价钱","Find each item and read its price"),
+   epT("合共 $19，唔超過 $20","合共 $19，不超过 $20","Total $19 — under $20"),
+   epT("付款，拎收據，放入書包","付款，拿收据，放进书包","Pay, take the receipt, put items in your school bag")]},
+ {id:"market-fruit",emoji:"🍊",title:epT("街市生果檔問價","街市生果档问价","Wet-market fruit stall"),
+  skill:epT("禮貌問價 · 件數／重量概念","礼貌问价 · 件数／重量概念","Ask politely · count and weight"),
+  intro:epT("生果檔有橙，牌寫「練習價：半斤 $12，一斤 $22」。你想買半斤，應該點講？",
+   "生果档有橙，牌写「练习价：半斤 $12，一斤 $22」。你想买半斤，应该怎么说？",
+   "Oranges at the stall: practice price half a catty $12, one catty $22. You want half a catty. What do you say?"),
+  options:[
+   [epT("唔該，我想買半斤橙，幾多錢？","你好，我想买半斤橙，多少钱？","Excuse me, I would like half a catty of oranges. How much is it?"),true],
+   [epT("自己拎橙走，唔使問","自己拿橙走，不用问","Take oranges yourself without asking"),false],
+   [epT("摸晒啲橙先揀","摸遍所有橙才选","Touch every orange before choosing"),false]],
+  explain:epT("啱啦！禮貌問價，講清楚半斤定一斤，畀錢後用環保袋拎走。",
+   "对啦！礼貌问价，说清楚半斤还是一斤，付钱后用环保袋拿走。",
+   "Correct! Ask politely, say half or one catty clearly, pay, and use a reusable bag."),
+  steps:[epT("企定，禮貌問：「唔該，呢個幾多錢？」","站好，礼貌问：「唔该，呢个几多钱？」","Stand still and ask politely: “Excuse me, how much is this?”"),
+   epT("講清楚要半斤定一斤，睇住秤","说清楚要半斤还是一斤，看着秤","Say half or one catty clearly; watch the scale"),
+   epT("畀現金，數找續","付现金，数找零","Pay cash and count the change"),
+   epT("放入自備環保袋，講多謝","放进自备环保袋，说谢谢","Put fruit in your reusable bag and say thank you")]},
+ {id:"transport",emoji:"🚌",title:epT("搭巴士／港鐵拍卡","搭巴士／港铁拍卡","Bus / MTR tap"),
+  skill:epT("八達通餘額 · 唔夠搵大人","八达通余额 · 不够找大人","Octopus balance · ask a grown-up"),
+  intro:epT("練習車費 $6（唔係真車費）。八達通餘額得 $4，拍卡前應該點做？",
+   "练习车费 $6（不是真车费）。八达通余额只有 $4，拍卡前应该怎么做？",
+   "Practice fare $6 (not a real fare). Your Octopus balance is $4. What should you do before tapping?"),
+  options:[
+   [epT("話畀大人知餘額唔夠，請大人增值先搭車","告诉大人余额不够，请大人充值先搭车","Tell a grown-up the balance is not enough and ask them to top up first"),true],
+   [epT("不停亂拍卡","不停乱拍卡","Keep tapping the card again and again"),false],
+   [epT("唔畀錢就上車","不付钱就上车","Get on without paying"),false]],
+  explain:epT("啱啦！先睇餘額，唔夠就搵大人增值；增值 $20 後餘額 $24，扣練習車費 $6，剩 $18。",
+   "对啦！先看余额，不够就找大人充值；充值 $20 后余额 $24，扣练习车费 $6，剩 $18。",
+   "Correct! Check the balance first; if it is low, a grown-up tops up. After $20 top-up: $24, minus $6 practice fare, $18 left."),
+  steps:[epT("上車前睇餘額","上车前看余额","Check the balance before boarding"),
+   epT("餘額唔夠，搵大人增值","余额不够，找大人充值","If it is low, ask a grown-up to top up"),
+   epT("排隊上車，拍卡一次，聽到嘟聲","排队上车，拍卡一次，听到嘟声","Queue, tap once, listen for the beep"),
+   epT("扶穩企好，落車前準備好","扶稳站好，下车前准备好","Hold on tight and get ready before your stop")]},
+ {id:"vending",emoji:"🥤",title:epT("自動售賣機買飲品","自动售卖机买饮料","Vending machine drink"),
+  skill:epT("揀飲品 · 入錢／拍卡 · 拎找續","选饮料 · 入钱／拍卡 · 拿找零","Choose · pay · take change"),
+  intro:epT("果汁練習價 $7，你入咗 $10。飲品跌咗落嚟，之後要做乜？",
+   "果汁练习价 $7，你入了 $10。饮料掉下来了，之后要做什么？",
+   "Juice practice price $7; you put in $10. The drink has dropped down. What next?"),
+  options:[
+   [epT("拎飲品，再拎找續 $3，唔好亂撳掣","拿饮料，再拿找零 $3，不要乱按按钮","Take the drink and the $3 change; do not press buttons randomly"),true],
+   [epT("不停撳所有掣","不停按所有按钮","Keep pressing every button"),false],
+   [epT("唔拎找續就走","不拿找零就走","Leave without taking the change"),false]],
+  explain:epT("啱啦！揀好先入錢／拍卡，拎貨同找續 $3，唔亂撳。",
+   "对啦！选好才入钱／拍卡，拿货和找零 $3，不乱按。",
+   "Correct! Choose first, then pay; take the drink and $3 change without random pressing."),
+  steps:[epT("先揀飲品，睇價錢 $7","先选饮料，看价钱 $7","Choose the drink and read the $7 price"),
+   epT("入 $10 或者大人陪同拍卡","入 $10 或者大人陪同拍卡","Insert $10, or tap a card with a grown-up"),
+   epT("等飲品跌落，慢慢拎","等饮料掉下，慢慢拿","Wait for the drink to drop, take it slowly"),
+   epT("拎找續 $3，檢查清楚","拿找零 $3，检查清楚","Take the $3 change and check it")]},
+ {id:"tuckshop",emoji:"🍎",title:epT("學校小賣部茶點","学校小卖部茶点","School tuck-shop snack"),
+  skill:epT("零用錢 · 健康小食 · 儲蓄","零用钱 · 健康小食 · 储蓄","Pocket money · healthy snack · saving"),
+  intro:epT("你有零用錢 $10。蘋果 $6（健康），糖 $8。你想留返少少儲蓄買圖畫書。點揀？",
+   "你有零用钱 $10。苹果 $6（健康），糖 $8。你想留返少少储蓄买图画书。怎么选？",
+   "You have $10 pocket money. Apple $6 (healthy), sweets $8. You want to save a little for a picture book. What do you choose?"),
+  options:[
+   [epT("買蘋果 $6，留 $4 儲蓄","买苹果 $6，留 $4 储蓄","Buy the apple for $6 and save $4"),true],
+   [epT("買糖 $8，差唔多使晒啲錢","买糖 $8，差不多花光钱","Buy sweets for $8 and spend almost everything"),false],
+   [epT("借同學錢買晒兩樣","借同学钱买齐两样","Borrow a classmate's money to buy both"),false]],
+  explain:epT("啱啦！揀健康小食，留返 $4 儲蓄，慢慢儲夠買心儀物品。",
+   "对啦！选健康小食，留返 $4 储蓄，慢慢存够买心仪物品。",
+   "Correct! Choose a healthy snack and save $4 towards something you really want."),
+  steps:[epT("睇下零用錢有幾多：$10","看看零用钱有多少：$10","Check your pocket money: $10"),
+   epT("揀健康小食：蘋果 $6","选健康小食：苹果 $6","Choose a healthy snack: apple $6"),
+   epT("留 $4 放入儲蓄目標","留 $4 放进储蓄目标","Put $4 towards your saving goal"),
+   epT("講多謝，慢慢食","说谢谢，慢慢吃","Say thank you and eat slowly")]}
+];
+let epayLife=null;
+function epayRenderLife(panel){
+ const saving=state.epay.saving;
+ if(!epayLife){
+  panel.innerHTML=`
+   <h3 class="text-2xl font-black">${uiIcon("home")}${L3("生活情境任務","生活情境任务","Real-Life Tasks")}</h3>
+   <p class="font-bold text-slate-600 mt-1">${L3("貼近香港日常：便利店、超市、麵包店、文具店、街市、巴士／港鐵、售賣機、學校小賣部。練習價錢，唔同店舖會有唔同；唔用真品牌、真店名或真車費。",
+    "贴近香港日常：便利店、超市、面包店、文具店、街市、巴士／港铁、售卖机、学校小卖部。练习价钱，不同店铺会有不同；不用真品牌、真店名或真车费。",
+    "Everyday Hong Kong life: convenience store, supermarket, bakery, stationery shop, wet market, bus/MTR, vending machine and school tuck shop. Practice prices only — no real brands, shop names or fares.")}</p>
+   <div class="epay-grid" role="group" aria-label="${L3("揀生活情境","选生活情境","Choose a real-life task")}">
+   ${EPAY_LIFE.map(s=>`<button class="epay-choice jelly" data-epay-life="${s.id}" aria-pressed="false">
+     <span class="big" aria-hidden="true">${s.emoji}</span><span class="name">${esc(epX(s.title))}</span>
+     <span class="block font-bold mt-1">${esc(epX(s.skill))}</span>
+     <span class="block font-black mt-1">${(state.epay.lifeDone[s.id]||0)>0?"✅ "+L3(`完成 ${state.epay.lifeDone[s.id]} 次`,`完成 ${state.epay.lifeDone[s.id]} 次`,`Done ${state.epay.lifeDone[s.id]} time(s)`):L3("未完成，慢慢嚟","未完成，慢慢来","Not done yet — take your time")}</span>
+    </button>`).join("")}</div>
+   <details class="epay-box" open><summary>🐷 ${L3("儲蓄目標小豬錢罌","储蓄目标小猪钱罐","Saving-goal piggy bank")}</summary>
+    <p class="font-bold">${L3(`目標 $${saving.goal} 買心儀物品，而家儲咗 $${saving.saved}，仲差 $${saving.goal-saving.saved}。呢度係練習儲蓄，唔用真錢。`,
+     `目标 $${saving.goal} 买心仪物品，现在存了 $${saving.saved}，还差 $${saving.goal-saving.saved}。这里是练习储蓄，不用真钱。`,
+     `Goal $${saving.goal} for something you want. Saved $${saving.saved}; $${saving.goal-saving.saved} to go. Practice saving only — no real money.`)}</p>
+    <div class="epay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${saving.goal}" aria-valuenow="${saving.saved}"
+      aria-label="${L3("儲蓄進度","储蓄进度","Saving progress")}"><i style="width:${saving.goal?saving.saved/saving.goal*100:0}%"></i></div>
+    <div class="epay-actions">
+     ${[2,5].map(v=>`<button class="epay-secondary jelly" data-epay-save="${v}" ${saving.saved>=saving.goal?"disabled":""}>➕ ${L3("儲","存","Save")} $${v}</button>`).join("")}
+     <button class="epay-secondary jelly" id="epaySaveReset">${L3("大人陪同重新開始儲蓄","大人陪同重新开始储蓄","Restart saving with a grown-up")}</button>
+    </div>
+    ${saving.saved>=saving.goal?`<div class="banner banner-green epay-feedback">🎉 ${L3("儲夠啦！同大人商量買心儀物品，記得拎收據。","存够啦！和大人商量买心仪物品，记得拿收据。","Goal reached! Talk with a grown-up about buying it, and remember the receipt.")}</div>`:""}
+   </details>
+   ${epayPoliteHTML()}${epayChecklistHTML(false)}`;
+  panel.querySelectorAll("[data-epay-life]").forEach(b=>b.onclick=()=>{
+   epayLife={id:b.dataset.epayLife,phase:"q",step:0,feedback:"",selected:null,awarded:0};
+   sfx.bubble();renderEpay();
+  });
+  panel.querySelectorAll("[data-epay-save]").forEach(b=>b.onclick=()=>{
+   const v=+b.dataset.epaySave;
+   state.epay.saving.saved=Math.min(state.epay.saving.goal,state.epay.saving.saved+v);
+   saveProgress();sfx.coin();
+   speak(L3(`儲咗 ${state.epay.saving.saved} 蚊，目標 ${state.epay.saving.goal} 蚊。`,
+    `存了 ${state.epay.saving.saved} 元，目标 ${state.epay.saving.goal} 元。`,
+    `Saved ${state.epay.saving.saved} dollars towards ${state.epay.saving.goal} dollars.`));
+   renderEpay();
+  });
+  const reset=$("epaySaveReset");if(reset)reset.onclick=()=>{
+   state.epay.saving.saved=0;saveProgress();sfx.bubble();renderEpay();
+  };
+  epayWireShared(panel);return;
+ }
+ const s=EPAY_LIFE.find(x=>x.id===epayLife.id)||EPAY_LIFE[0];
+ const order=s.options.map((o,i)=>i);
+ const rot=EPAY_LIFE.indexOf(s)%order.length;
+ const shown=order.slice(rot).concat(order.slice(0,rot));
+ let body="";
+ if(epayLife.phase==="q"){
+  body=`<p class="font-black text-xl">${esc(epX(s.intro))}</p>
+   <div class="epay-grid" role="group" aria-label="${L3("揀正確做法","选正确做法","Choose the right thing to do")}">
+   ${shown.map(i=>`<button class="epay-choice jelly" data-epay-life-opt="${i}" aria-pressed="${epayLife.selected===i}">
+     <span class="name">${esc(epX(s.options[i][0]))}</span></button>`).join("")}</div>`;
+ }else if(epayLife.phase==="steps"){
+  body=`<div class="banner banner-green epay-feedback" aria-live="polite">${esc(epX(s.explain))}</div>
+   <p class="font-black text-xl mt-3">${L3("跟住一步步做，做完一步撳一下。","跟着一步步做，做完一步点一下。","Follow step by step. Tap when each step is done.")}</p>
+   <ol class="epay-steps">${s.steps.map((st,i)=>`<li class="${i<epayLife.step?"done":i===epayLife.step?"current":""}">
+     <span class="epay-step-num">${i<epayLife.step?"✓":i+1}</span><span>${esc(epX(st))}</span></li>`).join("")}</ol>
+   <div class="epay-actions"><button id="epayLifeStep" class="epay-primary jelly">${uiIcon("check")}${L3("呢一步做完啦","这一步做完啦","This step is done")}</button>
+   <button id="epayLifeSpeak" class="epay-secondary jelly">${uiIcon("volume")}${L3("朗讀而家一步","朗读现在一步","Read this step")}</button></div>`;
+ }else{
+  body=`<div class="banner banner-green epay-feedback" aria-live="polite">🎉 ${L3("生活任務完成！你將學到嘅嘢用返喺真生活啦。","生活任务完成！你把学到的东西用回真生活啦。","Real-life task complete! You used your skills in real life.")}${epayLife.awarded?L3(` 得到 ${epayLife.awarded} 粒星星 ⭐`,` 得到 ${epayLife.awarded} 颗星星 ⭐`,` You earned ${epayLife.awarded} star(s) ⭐`):""}</div>
+   <div class="epay-actions"><button id="epayLifeAgain" class="epay-primary jelly">${uiIcon("refresh")}${L3("揀另一個生活情境","选另一个生活情境","Choose another task")}</button></div>`;
+ }
+ panel.innerHTML=`
+  <h3 class="text-2xl font-black">${s.emoji} ${esc(epX(s.title))}</h3>
+  <p class="font-bold text-slate-600 mt-1">${esc(epX(s.skill))} · ${L3("練習價錢，唔同店舖會有唔同。","练习价钱，不同店铺会有不同。","Practice prices; real shops may differ.")}</p>
+  <div class="mt-3">${body}</div>
+  ${epayLife.feedback?`<div class="banner banner-yellow epay-feedback" aria-live="polite">${esc(epayLife.feedback)}</div>`:""}
+  <div class="epay-actions">
+   <button id="epayLifeBack" class="epay-secondary jelly">${uiIcon("back")}${L3("返生活情境清單","返生活情境清单","Back to task list")}</button>
+   <button id="epayLifeRead" class="epay-secondary jelly">${uiIcon("volume")}${L3("朗讀題目","朗读题目","Read the question")}</button>
+  </div>
+  ${epayPoliteHTML()}`;
+ panel.querySelectorAll("[data-epay-life-opt]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.epayLifeOpt;epayLife.selected=i;
+  if(s.options[i][1]){
+   epayLife.phase="steps";epayLife.step=0;epayLife.feedback="";sfx.bubble();
+   speak(epX(s.explain));
+  }else{
+   epayLife.feedback=L3("💛 慢慢諗下：邊個做法最安全、最禮貌，又唔會超預算？再試一次，唔扣星。",
+    "💛 慢慢想想：哪个做法最安全、最礼貌，又不会超预算？再试一次，不扣星。",
+    "💛 Think slowly: which choice is safest, most polite and within budget? Try again — no stars deducted.");
+   speak(epayLife.feedback);
+  }
+  renderEpay();
+ });
+ const stepBtn=$("epayLifeStep");if(stepBtn)stepBtn.onclick=()=>{
+  epayLife.step++;
+  if(epayLife.step>=s.steps.length){
+   epayLife.phase="done";
+   state.epay.lifeDone[s.id]=(state.epay.lifeDone[s.id]||0)+1;
+   epayLife.awarded=epayAward("epay-life",2);
+   epayFinish("epay-life");sfx.chord();if(typeof confetti==="function"&&!state.calm)confetti();
+  }else sfx.bubble();
+  renderEpay();
+ };
+ const speakStep=$("epayLifeSpeak");if(speakStep)speakStep.onclick=()=>
+  speak(epX(s.steps[Math.min(epayLife.step,s.steps.length-1)]));
+ const again=$("epayLifeAgain");if(again)again.onclick=()=>{epayLife=null;sfx.bubble();renderEpay()};
+ $("epayLifeBack").onclick=()=>{epayLife=null;sfx.bubble();renderEpay()};
+ $("epayLifeRead").onclick=()=>speak(epX(s.intro));
+ epayWireShared(panel);
+}
+</script>
+<script>
+/* ---------- v2.2 safety detective (6) + buying situations (10) ---------- */
+function epQ(id,emoji,q,options,explain){return{id,emoji,q,options,explain}}
+const EPAY_SAFETY=[
+ epQ("amount-wrong","🧾",epT("收銀機顯示 $80，但價牌寫 $8。應該點做？","收银机显示 $80，但价牌写 $8。应该怎么做？","The till shows $80 but the price tag says $8. What should you do?"),
+  [[epT("唔好確認，禮貌問店員同大人核對","不要确认，礼貌问店员和大人核对","Do not confirm; politely ask the shopkeeper and a grown-up to check"),true],
+   [epT("即刻撳確認付款","立刻按确认付款","Press confirm and pay at once"),false],
+   [epT("唔出聲，照畀 $80","不出声，照付 $80","Say nothing and pay $80"),false]],
+  epT("啱啦！金額唔啱唔好確認，先核對清楚先付款。","对啦！金额不对不要确认，先核对清楚才付款。","Correct! If the amount is wrong, do not confirm — check first, then pay.")),
+ epQ("stranger-qr","📱",epT("陌生人叫你掃佢個二維碼，話有免費禮物。應該點做？","陌生人叫你扫他的二维码，说有免费礼物。应该怎么做？","A stranger asks you to scan their QR code for a free gift. What should you do?"),
+  [[epT("唔好掃，即刻搵可信大人","不要扫，立刻找可信大人","Do not scan it; find a trusted grown-up at once"),true],
+   [epT("快啲掃，攞禮物","快点扫，拿礼物","Scan quickly to get the gift"),false],
+   [epT("掃完先話畀大人知","扫完才告诉大人","Scan first, tell a grown-up later"),false]],
+  epT("啱啦！陌生人二維碼唔好掃，搵可信大人最安全。","对啦！陌生人二维码不要扫，找可信大人最安全。","Correct! Never scan a stranger's QR code — find a trusted grown-up.")),
+ epQ("password","🔐",epT("有人問你電子錢包密碼或者驗證碼。應該點做？","有人问你电子钱包密码或者验证码。应该怎么做？","Someone asks for your e-wallet password or verification code. What should you do?"),
+  [[epT("唔好話畀任何人知，即刻搵大人","不要告诉任何人，立刻找大人","Never tell anyone; find a grown-up at once"),true],
+   [epT("細聲話畀佢知","小声告诉他","Whisper it to them"),false],
+   [epT("寫低畀佢睇","写下来给他看","Write it down for them"),false]],
+  epT("啱啦！密碼同驗證碼係秘密，唔好話畀人知。","对啦！密码和验证码是秘密，不要告诉别人。","Correct! Passwords and codes are secret — never share them.")),
+ epQ("ask-adult","🧑‍🤝‍🧑",epT("你想用大人手機掃碼買玩具。付款前要做乜？","你想用大人手机扫码买玩具。付款前要做什么？","You want to use a grown-up's phone to scan and buy a toy. What first?"),
+  [[epT("先問大人，得到同意先付款","先问大人，得到同意才付款","Ask the grown-up first; pay only with permission"),true],
+   [epT("趁大人唔留意自己掃","趁大人不留意自己扫","Scan it yourself while they are not looking"),false],
+   [epT("掃完先講","扫完才说","Scan first and tell them later"),false]],
+  epT("啱啦！付款前先問大人，係最重要嘅安全習慣。","对啦！付款前先问大人，是最重要的安全习惯。","Correct! Asking a grown-up before paying is the key safety habit.")),
+ epQ("receipt-check","🧾",epT("付款後，收據寫 $25，但你買嘅嘢係 $15。應該點做？","付款后，收据写 $25，但你买的东西是 $15。应该怎么做？","After paying, the receipt says $25 but your item was $15. What should you do?"),
+  [[epT("拎住收據，禮貌請店員同大人幫手核對","拿着收据，礼貌请店员和大人帮忙核对","Keep the receipt and politely ask the shopkeeper and a grown-up to check"),true],
+   [epT("掉咗張收據","扔掉收据","Throw the receipt away"),false],
+   [epT("唔理，照走","不理，照走","Ignore it and leave"),false]],
+  epT("啱啦！睇收據核對金額，有問題禮貌問清楚。","对啦！看收据核对金额，有问题礼貌问清楚。","Correct! Check the receipt amount and ask politely if something is wrong.")),
+ epQ("help-pay","🙅",epT("陌生人話自己冇錢，叫你幫佢付款。應該點做？","陌生人说自己没钱，叫你帮他付款。应该怎么做？","A stranger says they have no money and asks you to pay for them. What should you do?"),
+  [[epT("唔好幫佢付款，即刻搵可信大人","不要帮他付款，立刻找可信大人","Do not pay for them; find a trusted grown-up at once"),true],
+   [epT("幫佢畀錢","帮他付钱","Pay for them"),false],
+   [epT("畀自己張卡佢用","给自己的卡他用","Give them your card to use"),false]],
+  epT("啱啦！唔幫陌生人付款，唔畀卡人用，搵可信大人。","对啦！不帮陌生人付款，不给卡人用，找可信大人。","Correct! Never pay for a stranger or lend your card — find a trusted grown-up."))
+];
+const EPAY_SITUATIONS=[
+ epQ("queue","🚶",epT("收銀處排緊長龍，你好想快啲買。應該點做？","收银处排着长龙，你好想快点买。应该怎么做？","There is a long queue at the till and you want to buy quickly. What should you do?"),
+  [[epT("企喺隊尾等，唔打尖，輪到先講要買乜","站在队尾等，不插队，轮到才说要买什么","Join the end of the queue, do not push in, and speak when it is your turn"),true],
+   [epT("打尖去最前","插队去最前","Push to the front"),false],
+   [epT("推開前面嘅人","推开前面的人","Push the people in front"),false]],
+  epT("啱啦！排隊等候係禮貌，唔打尖。","对啦！排队等候是礼貌，不插队。","Correct! Queueing patiently is polite — no pushing in.")),
+ epQ("not-enough","💸",epT("你有 $15，想買麵包 $9 同蛋糕 $12，合共 $21，唔夠錢。應該點做？","你有 $15，想买面包 $9 和蛋糕 $12，合共 $21，不够钱。应该怎么做？","You have $15. Bread $9 and cake $12 total $21 — not enough. What should you do?"),
+  [[epT("放低想要嘅蛋糕，或者搵大人商量","放下想要的蛋糕，或者找大人商量","Put back the cake you want, or talk to a grown-up"),true],
+   [epT("拎走兩樣唔畀錢","拿走两样不付钱","Take both without paying"),false],
+   [epT("大聲喊到店員畀你","大声喊到店员给你","Shout until the shopkeeper gives them to you"),false]],
+  epT("啱啦！唔夠錢就放低想要嘅嘢，或者搵大人，唔好拎走唔畀錢。","对啦！不够钱就放下想要的东西，或者找大人，不要拿走不付钱。","Correct! If money is short, put back a want or ask a grown-up — never take without paying.")),
+ epQ("big-note","💵",epT("你冇散紙，只有一張 $50 紙幣買 $12 嘅嘢。應該點做？","你没散纸，只有一张 $50 纸币买 $12 的东西。应该怎么做？","You have no coins, only a $50 note, for a $12 item. What should you do?"),
+  [[epT("禮貌畀店員，耐心等找續 $38，數清楚先走","礼貌给店员，耐心等找零 $38，数清楚才走","Give it politely, wait for $38 change, and count it before leaving"),true],
+   [epT("唔使找續，畀晒 $50","不用找零，给足 $50","Give the whole $50 with no change"),false],
+   [epT("拎咗嘢就走","拿了东西就走","Take the item and leave"),false]],
+  epT("啱啦！大額紙幣都可以禮貌付款，等找續同數清楚。","对啦！大额纸币也可以礼貌付款，等找零和数清楚。","Correct! A big note is fine — wait for change and count it carefully.")),
+ epQ("change-wrong","🪙",epT("買 $12，畀 $20，應該找 $8，但店員找咗 $6。應該點講？","买 $12，付 $20，应该找 $8，但店员找了 $6。应该怎么说？","You paid $20 for $12; change should be $8 but you got $6. What do you say?"),
+  [[epT("唔該，好似找少咗 $2，可唔可以幫我睇下？","你好，好像找少了 $2，可不可以帮我看一下？","Excuse me, I think the change is $2 short. Could you please check?"),true],
+   [epT("唔出聲，照走","不出声，照走","Say nothing and leave"),false],
+   [epT("大聲鬧店員","大声骂店员","Shout at the shopkeeper"),false]],
+  epT("啱啦！找續唔啱要有禮貌講清楚；如果找多咗，都要誠實話畀店員知。","对啦！找零不对要有礼貌说清楚；如果找多了，也要诚实告诉店员。","Correct! Politely point out wrong change — and if you get too much, honestly tell the shopkeeper.")),
+ epQ("pay-fail","📶",epT("拍卡失敗，螢幕話餘額不足。應該點做？","拍卡失败，屏幕说余额不足。应该怎么做？","The tap failed and the screen says insufficient balance. What should you do?"),
+  [[epT("停一停，睇清楚提示，搵大人增值或改用現金","停一停，看清楚提示，找大人充值或改用现金","Stop, read the message, and ask a grown-up to top up or use cash"),true],
+   [epT("不停亂拍亂掃","不停乱拍乱扫","Keep tapping and scanning randomly"),false],
+   [epT("自己入大人密碼","自己输入大人密码","Enter the grown-up's password yourself"),false]],
+  epT("啱啦！失敗唔好亂拍亂掃，睇提示、搵大人，唔自己入密碼。","对啦！失败不要乱拍乱扫，看提示、找大人，不自己输入密码。","Correct! Do not keep tapping — read the message, find a grown-up, never enter their password.")),
+ epQ("sold-out","🧸",epT("你想要嘅玩具賣晒啦。應該點做？","你想要的玩具卖完了。应该怎么做？","The toy you want is sold out. What should you do?"),
+  [[epT("揀替代品，或者下次再買","选替代品，或者下次再买","Choose an alternative, or buy it next time"),true],
+   [epT("扭計喊到店員變出嚟","闹脾气喊到店员变出来","Have a tantrum until it appears"),false],
+   [epT("拎其他人手上嗰個","拿其他人手上那个","Take the one in someone else's hand"),false]],
+  epT("啱啦！賣晒可以揀替代品或下次再買，唔扭計。","对啦！卖完可以选替代品或下次再买，不闹脾气。","Correct! If it is sold out, choose an alternative or come back next time.")),
+ epQ("price-mismatch","🏷️",epT("價牌寫 $10，收銀顯示 $16。付款前應該點做？","价牌写 $10，收银显示 $16。付款前应该怎么做？","The tag says $10 but the till shows $16. What should you do before paying?"),
+  [[epT("禮貌問店員／搵大人核對先付款","礼貌问店员／找大人核对先付款","Politely ask the shopkeeper or a grown-up to check before paying"),true],
+   [epT("唔理，照畀 $16","不理，照付 $16","Ignore it and pay $16"),false],
+   [epT("自己改價牌","自己改价牌","Change the price tag yourself"),false]],
+  epT("啱啦！價錢唔同先核對，清楚先付款。","对啦！价钱不同先核对，清楚才付款。","Correct! If prices differ, check first and pay when it is clear.")),
+ epQ("return","🧾",epT("買錯咗唔啱用嘅嘢，想退換。應該點做？","买错了不合用的东西，想退换。应该怎么做？","You bought the wrong item and want to exchange it. What should you do?"),
+  [[epT("保留收據同包裝，大人陪同去問店員","保留收据和包装，大人陪同去问店员","Keep the receipt and packaging, and ask the shopkeeper with a grown-up"),true],
+   [epT("拆爛包裝，掉咗收據","拆烂包装，扔掉收据","Tear the packaging and throw away the receipt"),false],
+   [epT("自己拎去換，唔話畀大人知","自己拿去换，不告诉大人","Exchange it yourself without telling a grown-up"),false]],
+  epT("啱啦！退換要收據、唔好拆爛包裝、大人陪同。","对啦！退换要收据、不要拆烂包装、大人陪同。","Correct! Exchanges need the receipt, intact packaging and a grown-up.")),
+ epQ("eco-bag","🛍️",epT("你唔記得帶環保袋，買咗兩樣細嘢。應該點諗？","你忘记带环保袋，买了两样小东西。应该怎么想？","You forgot your reusable bag and bought two small items. What should you think?"),
+  [[epT("諗下自己拎唔拎得晒，需唔需要買膠袋","想想自己拿不拿得完，需不需要买胶袋","Think whether you can carry them, and whether you really need a plastic bag"),true],
+   [epT("一定要買好多膠袋","一定要买很多胶袋","Always buy many plastic bags"),false],
+   [epT("將貨品掉低唔要","将货品扔下不要","Leave the goods behind"),false]],
+  epT("啱啦！自備環保袋最好；唔記得帶，就諗清楚需唔需要買膠袋。","对啦！自备环保袋最好；忘记带，就想清楚需不需要买胶袋。","Correct! A reusable bag is best; if forgotten, think whether a plastic bag is really needed.")),
+ epQ("stranger-pay","🙅",epT("陌生人叫你掃碼、幫佢付款，仲問你密碼。應該點做？","陌生人叫你扫码、帮他付款，还问你密码。应该怎么做？","A stranger asks you to scan, pay for them, and tell them your password. What should you do?"),
+  [[epT("一律唔好，即刻搵可信大人","一律不要，立刻找可信大人","Never do it — find a trusted grown-up at once"),true],
+   [epT("幫佢掃碼付款","帮他扫码付款","Scan and pay for them"),false],
+   [epT("話密碼畀佢知","告诉他密码","Tell them the password"),false]],
+  epT("啱啦！陌生人掃碼、付款、密碼，一律唔好，即刻搵可信大人。","对啦！陌生人扫码、付款、密码，一律不要，立刻找可信大人。","Correct! Stranger scanning, paying and passwords — never. Find a trusted grown-up."))
+];
+let epayQuiz=null; /* {kind:'safety'|'situation', index, feedback, answered, awarded} */
+function epayQuizList(kind){return kind==="safety"?EPAY_SAFETY:EPAY_SITUATIONS}
+function epayRenderQuiz(panel,kind){
+ const list=epayQuizList(kind);
+ if(!epayQuiz||epayQuiz.kind!==kind){
+  const doneIds=kind==="safety"?state.epay.safetyDoneIds:state.epay.situationDoneIds;
+  let start=list.findIndex(q=>!doneIds.includes(q.id));
+  if(start<0)start=0;
+  epayQuiz={kind,index:start,feedback:"",answered:false,awarded:0};
+ }
+ const q=list[epayQuiz.index%list.length];
+ const doneIds=kind==="safety"?state.epay.safetyDoneIds:state.epay.situationDoneIds;
+ const rot=epayQuiz.index%q.options.length;
+ const shown=q.options.map((o,i)=>i).slice(rot).concat(q.options.map((o,i)=>i).slice(0,rot));
+ panel.innerHTML=`
+  <h3 class="text-2xl font-black">${kind==="safety"?"🕵️ "+L3("安全小偵探","安全小侦探","Safety Detective"):"🛍️ "+L3("購買時情況","购买时情况","Buying Situations")}</h3>
+  <p class="font-bold text-slate-600 mt-1">${kind==="safety"
+    ?L3("揀最安全嘅做法。答錯溫和提示再試，唔扣星，冇限時。","选最安全的做法。答错温和提示再试，不扣星，没有限时。","Choose the safest action. Gentle hints if wrong — no stars deducted, no time limit.")
+    :L3("買嘢時會遇到嘅真實情況，揀正確做法。答錯溫和提示再試，唔扣星，冇限時。","买东西时会遇到的真实情况，选正确做法。答错温和提示再试，不扣星，没有限时。","Real situations when buying things — choose the right action. Gentle hints, no stars deducted, no time limit.")}</p>
+  <p class="font-black mt-3">${L3(`第 ${epayQuiz.index+1} / ${list.length} 題 · 已答啱 ${doneIds.length} / ${list.length} 題`,
+   `第 ${epayQuiz.index+1} / ${list.length} 题 · 已答对 ${doneIds.length} / ${list.length} 题`,
+   `Question ${epayQuiz.index+1} of ${list.length} · Answered correctly: ${doneIds.length} of ${list.length}`)}</p>
+  <div class="epay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${doneIds.length}"
+    aria-label="${L3("完成進度","完成进度","Progress")}"><i style="width:${doneIds.length/list.length*100}%"></i></div>
+  <p class="font-black text-xl mt-4">${q.emoji} ${esc(epX(q.q))}</p>
+  <div class="epay-grid" role="group" aria-label="${L3("揀正確做法","选正确做法","Choose the right action")}">
+  ${shown.map(i=>`<button class="epay-choice jelly" data-epay-quiz="${i}" aria-pressed="${epayQuiz.answered&&q.options[i][1]}" ${epayQuiz.answered?"disabled":""}>
+    <span class="name">${epayQuiz.answered&&q.options[i][1]?"✅ ":""}${esc(epX(q.options[i][0]))}</span></button>`).join("")}</div>
+  ${epayQuiz.feedback?`<div class="banner ${epayQuiz.answered?"banner-green":"banner-yellow"} epay-feedback" aria-live="polite">${esc(epayQuiz.feedback)}</div>`:""}
+  <div class="epay-actions">
+   ${epayQuiz.answered?`<button id="epayQuizNext" class="epay-primary jelly">${uiIcon("next")}${L3("下一題","下一题","Next question")}</button>`:""}
+   <button id="epayQuizSpeak" class="epay-secondary jelly">${uiIcon("volume")}${L3("朗讀題目","朗读题目","Read the question")}</button>
+  </div>
+  ${kind==="situation"?epayChecklistHTML(false):""}`;
+ panel.querySelectorAll("[data-epay-quiz]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.epayQuiz;
+  if(q.options[i][1]){
+   epayQuiz.answered=true;
+   const ids=kind==="safety"?state.epay.safetyDoneIds:state.epay.situationDoneIds;
+   if(!ids.includes(q.id))ids.push(q.id);
+   epayQuiz.awarded=epayAward(kind==="safety"?"epay-safety":"epay-situation",1);
+   epayQuiz.feedback=epX(q.explain)+(epayQuiz.awarded?L3(` 得到 ${epayQuiz.awarded} 粒星星 ⭐`,` 得到 ${epayQuiz.awarded} 颗星星 ⭐`,` You earned ${epayQuiz.awarded} star(s) ⭐`):"");
+   epayFinish(kind==="safety"?"epay-safety":"epay-situation");sfx.chord();
+   speak(epayQuiz.feedback);
+  }else{
+   epayQuiz.feedback=L3("💛 慢慢諗下：邊個做法最安全、最禮貌？再試一次，唔扣星。",
+    "💛 慢慢想想：哪个做法最安全、最礼貌？再试一次，不扣星。",
+    "💛 Think slowly: which action is safest and most polite? Try again — no stars deducted.");
+   speak(epayQuiz.feedback);
+  }
+  renderEpay();
+ });
+ const next=$("epayQuizNext");if(next)next.onclick=()=>{
+  epayQuiz.index=(epayQuiz.index+1)%list.length;
+  epayQuiz.feedback="";epayQuiz.answered=false;epayQuiz.awarded=0;sfx.bubble();renderEpay();
+ };
+ $("epayQuizSpeak").onclick=()=>speak(epX(q.q)+" "+q.options.map(o=>epX(o[0])).join("。"));
+ epayWireShared(panel);
+}
+
+/* ---------- v2.2 e-money vocabulary cards ---------- */
+const EPAY_VOCAB=[
+ ["emoney","💳",epT("電子貨幣","电子货币","e-money"),"din6 zi2 fo3 bai6","diàn zǐ huò bì","e-mon-ey"],
+ ["balance","👛",epT("餘額","余额","balance"),"jyu4 ngaak6","yú é","bal-ance"],
+ ["scan","📱",epT("掃碼","扫码","scan a code"),"sou3 maa5","sǎo mǎ","scan a code"],
+ ["tap","💳",epT("拍卡","拍卡","tap the card"),"paak3 kaat1","pāi kǎ","tap the card"],
+ ["contactless","📶",epT("感應付款","感应付款","contactless payment"),"gam2 jing3 fu6 fun2","gǎn yìng fù kuǎn","con-tact-less pay-ment"],
+ ["receipt","🧾",epT("收據","收据","receipt"),"sau1 geoi3","shōu jù","re-ceipt"],
+ ["topup","➕",epT("增值","充值","top up"),"zang1 zik6","chōng zhí","top up"],
+ ["confirm","✅",epT("確認金額","确认金额","confirm the amount"),"kok3 jing6 gam1 ngaak6","què rèn jīn é","con-firm the a-mount"],
+ ["change","🪙",epT("找續","找零","change"),"zaau2 zuk6","zhǎo líng","change"],
+ ["budget","🎯",epT("預算","预算","budget"),"jyu6 syun3","yù suàn","budg-et"],
+ ["need","🍞",epT("需要","需要","need"),"seoi1 jiu3","xū yào","need"],
+ ["want","🧸",epT("想要","想要","want"),"soeng2 jiu3","xiǎng yào","want"]
+];
+function epayRenderVocab(panel){
+ panel.innerHTML=`
+  <h3 class="text-2xl font-black">${uiIcon("book")}${L3("電子貨幣三語詞彙卡","电子货币三语词汇卡","E-Money Word Cards (3 Languages)")}</h3>
+  <p class="font-bold text-slate-600 mt-1">${L3("撳詞彙卡朗讀。廣東話連粵拼、普通話連拼音、英文連拼讀，一齊學。",
+   "点词汇卡朗读。广东话连粤拼、普通话连拼音、英文连拼读，一齐学。",
+   "Tap a card to hear it. Cantonese with Jyutping, Putonghua with Pinyin, English with syllables.")}</p>
+  <div class="epay-grid three" role="group" aria-label="${L3("電子貨幣詞彙","电子货币词汇","E-money words")}">
+  ${EPAY_VOCAB.map(v=>`<button class="epay-vocab jelly" data-epay-vocab="${v[0]}"
+     aria-label="${esc(epX(v[2]))} ${esc(v[2].en)}">
+    <span class="big" aria-hidden="true" style="font-size:2.6rem">${v[1]}</span>
+    <span class="word">${esc(v[2].yue)}${state.epay.vocabSeen.includes(v[0])?" ✅":""}</span>
+    <span class="sub">${esc(v[3])}</span>
+    <span class="sub">${esc(v[2].cmn)} · ${esc(v[4])}</span>
+    <span class="sub">${esc(v[2].en)} · ${esc(v[5])}</span>
+   </button>`).join("")}</div>
+  <p class="font-bold text-slate-600 mt-3">${L3(`已學詞彙 ${state.epay.vocabSeen.length} / ${EPAY_VOCAB.length} 個。`,
+   `已学词汇 ${state.epay.vocabSeen.length} / ${EPAY_VOCAB.length} 个。`,
+   `Words learned: ${state.epay.vocabSeen.length} of ${EPAY_VOCAB.length}.`)}</p>
+  ${epayPoliteHTML()}`;
+ panel.querySelectorAll("[data-epay-vocab]").forEach(b=>b.onclick=()=>{
+  const v=EPAY_VOCAB.find(x=>x[0]===b.dataset.epayVocab);
+  if(!state.epay.vocabSeen.includes(v[0])){state.epay.vocabSeen.push(v[0]);saveProgress()}
+  sfx.bubble();
+  if(state.triple)speakSeq([["yue","cmn","en"].map(l=>[v[2][l],l])][0]);
+  else speak(v[2][state.lang],state.lang);
+  renderEpay();
+ });
+ epayWireShared(panel);
+}
+</script>
+<script>
+/* ---------- v2.2 walk-through simulations: mall / neighbourhood shop / wet market ----------
+   Social-story preview, tap destination to walk (legs/arms swing, footprints,
+   gentle parallax), pause/rest, arrival speech. Calm / reduced-motion:
+   no walking animation — fade/direct arrival, footprints still show progress. */
+function epNode(type,data){return Object.assign({type},data||{})}
+const EPAY_SCENES=[
+ {id:"mall",emoji:"🏬",title:epT("商場模擬","商场模拟","Mall Simulation"),
+  payNote:epT("商場多數可以用現金、八達通或者掃碼，電子付款要大人陪同。",
+   "商场多数可以用现金、八达通或者扫码，电子付款要大人陪同。",
+   "Malls usually take cash, Octopus or QR codes; e-payment needs a grown-up."),
+  route:[epT("商場入口","商场入口","Mall entrance"),epT("麵包店","面包店","Bakery"),
+   epT("收銀處","收银处","Till"),epT("出口","出口","Exit")],
+  scenery:[["🏬",epT("商場","商场","Mall")],["🛒",epT("超市","超市","Supermarket")],
+   ["✏️",epT("文具店","文具店","Stationery")],["🧸",epT("玩具店","玩具店","Toy shop")],["🥐",epT("麵包店","面包店","Bakery")]],
+  preview:{see:epT("會見到商場地圖、店舖招牌、扶手電梯同收銀處。",
+     "会见到商场地图、店铺招牌、扶手电梯和收银处。",
+     "You will see a mall map, shop signs, an escalator and a till."),
+   do:epT("任務：睇地圖行去麵包店，買早餐麵包，排隊付款，拎收據。",
+     "任务：看地图走到面包店，买早餐面包，排队付款，拿收据。",
+     "Mission: follow the map to the bakery, buy breakfast bread, queue, pay and take the receipt."),
+   noise:epT("商場可能有啲嘈，慢慢行就得；唔舒服可以停一停休息，或者搵大人。",
+     "商场可能有点吵，慢慢走就可以；不舒服可以停一停休息，或者找大人。",
+     "A mall can be a bit noisy. Walk slowly; if it feels too much, pause and rest or find a grown-up.")},
+  nodes:[
+   epNode("walk",{route:1,to:epT("麵包店","面包店","the bakery"),
+    arrive:epT("到啦，呢度係麵包店。","到啦，这里是面包店。","We are here — this is the bakery.")}),
+   epNode("choice",{route:1,emoji:"🗺️",
+    q:epT("睇商場地圖：麵包店喺邊個招牌下面？","看商场地图：面包店在哪个招牌下面？","Look at the mall map: which sign is the bakery under?"),
+    options:[[epT("🥐 麵包店招牌","🥐 面包店招牌","🥐 Bakery sign"),true],
+     [epT("🧸 玩具店招牌","🧸 玩具店招牌","🧸 Toy shop sign"),false],
+     [epT("✏️ 文具店招牌","✏️ 文具店招牌","✏️ Stationery sign"),false]],
+    explain:epT("啱啦！跟住招牌行，唔好跑。","对啦！跟着招牌走，不要跑。","Correct! Follow the signs and do not run.")}),
+   epNode("choice",{route:1,emoji:"🛗",
+    q:epT("搭扶手電梯去麵包店，應該點做？","搭扶手电梯去面包店，应该怎么做？","On the escalator to the bakery, what should you do?"),
+    options:[[epT("企定扶穩，唔好跑、唔好跳","站好扶稳，不要跑、不要跳","Stand still, hold on, do not run or jump"),true],
+     [epT("喺電梯上面跑","在电梯上面跑","Run on the escalator"),false],
+     [epT("坐喺電梯級上面","坐在电梯级上面","Sit on the escalator steps"),false]],
+    explain:epT("啱啦！扶手電梯企定扶穩，商場入面唔好跑。","对啦！扶手电梯站好扶稳，商场里面不要跑。","Correct! Stand still and hold on; never run in the mall.")}),
+   epNode("item",{route:1,emoji:"🥐",
+    q:epT("揀一樣早餐，睇清楚練習價錢。","选一样早餐，看清楚练习价钱。","Choose a breakfast item and read the practice price."),
+    items:[["🥐",epT("牛角包","牛角包","Croissant"),9],["🍞",epT("方包","方包","Sliced bread"),12],["🥧",epT("蛋撻","蛋挞","Egg tart"),11]],
+    dialogue:{yue:"唔該，我想買呢樣。",cmn:"你好，我想买这个。",en:"Excuse me, I would like to buy this."}}),
+   epNode("walk",{route:2,to:epT("收銀處排隊","收银处排队","the till queue"),
+    arrive:epT("到啦，呢度係收銀處，企喺隊尾等。","到啦，这里是收银处，站在队尾等。","We are here — the till. Join the end of the queue.")}),
+   epNode("pay",{route:2,methods:["cash","tap","qr"],balance:40,
+    shop:epT("商場麵包店","商场面包店","Mall bakery")}),
+   epNode("choice",{route:2,emoji:"🧭",
+    q:epT("如果喺商場走失咗，搵唔到大人，應該點做？","如果在商场走失了，找不到大人，应该怎么做？","If you get lost in the mall and cannot find your grown-up, what should you do?"),
+    options:[[epT("企定唔好亂行，搵商場職員或者服務台幫手","站定不要乱走，找商场职员或者服务台帮忙","Stay where you are and ask mall staff or the service desk for help"),true],
+     [epT("跟陌生人走","跟陌生人走","Go with a stranger"),false],
+     [epT("自己跑出商場","自己跑出商场","Run out of the mall alone"),false]],
+    explain:epT("啱啦！走失要企定，搵職員／服務台，唔跟陌生人走。","对啦！走失要站定，找职员／服务台，不跟陌生人走。","Correct! If lost, stay put and ask staff or the service desk — never go with a stranger.")}),
+   epNode("walk",{route:3,to:epT("商場出口","商场出口","the mall exit"),
+    arrive:epT("到啦，呢度係出口。拎好收據同麵包，講多謝。","到啦，这里是出口。拿好收据和面包，说谢谢。","We are here — the exit. Hold your receipt and bread, and say thank you."),
+    dialogue:{yue:"多謝晒，再見！",cmn:"谢谢，再见！",en:"Thank you, goodbye!"}})
+  ]},
+ {id:"shop",emoji:"🏪",title:epT("小商店模擬","小商店模拟","Neighbourhood Shop Simulation"),
+  payNote:epT("街坊小店可以用現金找續，或者大人陪同拍卡。",
+   "街坊小店可以用现金找零，或者大人陪同拍卡。",
+   "Neighbourhood shops take cash with change, or card tap with a grown-up."),
+  route:[epT("小店門口","小店门口","Shop door"),epT("貨架","货架","Shelves"),
+   epT("櫃檯","柜台","Counter"),epT("門口離開","门口离开","Leave by the door")],
+  scenery:[["🏪",epT("小商店","小商店","Little shop")],["🥛",epT("牛奶","牛奶","Milk")],
+   ["🍞",epT("麵包","面包","Bread")],["🥚",epT("雞蛋","鸡蛋","Eggs")],["🧃",epT("果汁","果汁","Juice")]],
+  preview:{see:epT("會見到街坊小店、老闆、貨架同櫃檯。店細，通道窄。",
+     "会见到街坊小店、老板、货架和柜台。店小，通道窄。",
+     "You will see a small neighbourhood shop, the shopkeeper, shelves and a counter. The shop is small with narrow aisles."),
+   do:epT("任務：同老闆打招呼，喺貨架搵牛奶，問價，付款，講多謝再見。",
+     "任务：和老板打招呼，在货架找牛奶，问价，付款，说谢谢再见。",
+     "Mission: greet the shopkeeper, find milk on the shelf, ask the price, pay, and say thank you and goodbye."),
+   noise:epT("小店比較靜，但人多時要慢慢行，唔好撞跌貨品。",
+     "小店比较静，但人多时要慢慢走，不要撞跌货品。",
+     "The shop is quieter, but walk slowly when it is busy so nothing gets knocked over.")},
+  nodes:[
+   epNode("info",{route:0,emoji:"👋",
+    text:epT("入到小店，先同老闆打招呼。","进到小店，先和老板打招呼。","When you enter, greet the shopkeeper first."),
+    dialogue:{yue:"你好！唔該，我想買牛奶。",cmn:"你好！我想买牛奶。",en:"Hello! Excuse me, I would like to buy milk."}}),
+   epNode("walk",{route:1,to:epT("貨架搵牛奶","货架找牛奶","the shelves to find milk"),
+    arrive:epT("到啦，呢度係貨架，慢慢行，唔好撞跌嘢。","到啦，这里是货架，慢慢走，不要撞跌东西。","We are here — the shelves. Walk slowly and do not knock things over.")}),
+   epNode("item",{route:1,emoji:"🥛",
+    q:epT("喺貨架揀一樣，睇清楚練習價錢。","在货架选一样，看清楚练习价钱。","Choose one item from the shelf and read the practice price."),
+    items:[["🥛",epT("牛奶","牛奶","Milk"),12],["🍞",epT("麵包","面包","Bread"),10],["🧃",epT("果汁","果汁","Juice"),8]],
+    dialogue:{yue:"唔該，呢個幾多錢？",cmn:"请问，这个多少钱？",en:"Excuse me, how much is this?"}}),
+   epNode("choice",{route:1,emoji:"🧃",
+    q:epT("如果唔小心撞跌咗貨品，應該點做？","如果不小心撞跌了货品，应该怎么做？","If you accidentally knock something over, what should you do?"),
+    options:[[epT("話畀老闆知，講對唔住，唔好自己執碎嘢","告诉老板，说对不起，不要自己捡碎东西","Tell the shopkeeper, say sorry, and do not pick up broken pieces yourself"),true],
+     [epT("唔出聲，快啲走","不出声，快点走","Say nothing and hurry away"),false],
+     [epT("用腳踢埋一邊","用脚踢到一边","Kick it aside"),false]],
+    explain:epT("啱啦！撞跌要話畀老闆知同講對唔住，碎嘢由大人處理。","对啦！撞跌要告诉老板和说对不起，碎东西由大人处理。","Correct! Tell the shopkeeper and say sorry; grown-ups handle broken pieces.")}),
+   epNode("walk",{route:2,to:epT("櫃檯付款","柜台付款","the counter to pay"),
+    arrive:epT("到啦，呢度係櫃檯。","到啦，这里是柜台。","We are here — the counter.")}),
+   epNode("pay",{route:2,methods:["cash","tap"],balance:30,
+    shop:epT("街坊小商店","街坊小商店","Neighbourhood shop")}),
+   epNode("walk",{route:3,to:epT("小店門口","小店门口","the shop door"),
+    arrive:epT("到啦，拎好貨品同收據。","到啦，拿好货品和收据。","We are here — hold your goods and receipt."),
+    dialogue:{yue:"多謝晒，再見！",cmn:"谢谢，再见！",en:"Thank you, goodbye!"}})
+  ]},
+ {id:"market",emoji:"🥬",title:epT("街市模擬","街市模拟","Wet Market Simulation"),
+  payNote:epT("街市多數用現金，畀錢後要數找續；自備環保袋。",
+   "街市多数用现金，付钱后要数找零；自备环保袋。",
+   "Wet markets mostly use cash — count your change and bring a reusable bag."),
+  route:[epT("街市入口","街市入口","Market entrance"),epT("生果檔","生果档","Fruit stall"),
+   epT("菜檔","菜档","Vegetable stall"),epT("出口","出口","Exit")],
+  scenery:[["🥬",epT("街市","街市","Wet market")],["🍊",epT("生果檔","生果档","Fruit stall")],
+   ["🥦",epT("菜檔","菜档","Vegetable stall")],["🧺",epT("乾貨檔","干货档","Dry-goods stall")],["🛍️",epT("環保袋","环保袋","Reusable bag")]],
+  preview:{see:epT("會見到生果檔、菜檔、乾貨檔同好多攤檔。地下可能濕。",
+     "会见到生果档、菜档、干货档和很多摊档。地下可能湿。",
+     "You will see fruit, vegetable and dry-goods stalls. The floor may be wet."),
+   do:epT("任務：去生果檔禮貌問價，買半斤橙，用現金付款數找續，放入環保袋。",
+     "任务：去生果档礼貌问价，买半斤橙，用现金付款数找零，放进环保袋。",
+     "Mission: ask the price politely at the fruit stall, buy half a catty of oranges, pay cash, count change, and use a reusable bag."),
+   noise:epT("街市會比較嘈同濕，慢慢行，扶住大人；唔好摸晒啲食物，唔好自己拎生肉海鮮。",
+     "街市会比较吵和湿，慢慢走，扶住大人；不要摸遍食物，不要自己拿生肉海鲜。",
+     "The market can be noisy and wet. Walk slowly with a grown-up; do not touch all the food or pick up raw meat or seafood yourself.")},
+  nodes:[
+   epNode("walk",{route:1,to:epT("生果檔","生果档","the fruit stall"),
+    arrive:epT("到啦，呢度係生果檔，地下濕，慢慢行。","到啦，这里是生果档，地下湿，慢慢走。","We are here — the fruit stall. The floor is wet, so walk slowly.")}),
+   epNode("info",{route:1,emoji:"🍊",
+    text:epT("禮貌問價，講清楚要半斤定一斤。練習價：半斤橙 $12，一斤 $22。",
+     "礼貌问价，说清楚要半斤还是一斤。练习价：半斤橙 $12，一斤 $22。",
+     "Ask politely and say half or one catty clearly. Practice price: half a catty of oranges $12, one catty $22."),
+    dialogue:{yue:"唔該，呢個幾多錢？我想買半斤橙。",cmn:"请问，这个多少钱？我想买半斤橙。",en:"Excuse me, how much is this? I would like half a catty of oranges."}}),
+   epNode("item",{route:1,emoji:"🍊",
+    q:epT("揀買幾多，睇住秤同練習價錢。","选买多少，看着秤和练习价钱。","Choose how much to buy; watch the scale and practice price."),
+    items:[["🍊",epT("半斤橙","半斤橙","Half a catty of oranges"),12],
+     ["🍊",epT("一斤橙","一斤橙","One catty of oranges"),22],
+     ["🍎",epT("半斤蘋果","半斤苹果","Half a catty of apples"),14]]}),
+   epNode("choice",{route:1,emoji:"👀",
+    q:epT("點揀新鮮生果先啱？","怎么选新鲜生果才对？","How do you choose fresh fruit properly?"),
+    options:[[epT("用眼睇顏色，輕輕揀，唔好摸晒所有食物","用眼看颜色，轻轻选，不要摸遍所有食物","Look at the colour and choose gently; do not touch all the food"),true],
+     [epT("逐個拎起嚟揑","逐个拿起来捏","Pick up and squeeze every piece"),false],
+     [epT("自己去拎生肉海鮮","自己去拿生肉海鲜","Go and pick up raw meat and seafood yourself"),false]],
+    explain:epT("啱啦！用眼睇、輕輕揀，唔摸晒食物，唔自己拎生肉海鮮。","对啦！用眼看、轻轻选，不摸遍食物，不自己拿生肉海鲜。","Correct! Look with your eyes, choose gently, and never handle raw meat or seafood yourself.")}),
+   epNode("walk",{route:2,to:epT("菜檔旁邊付款","菜档旁边付款","beside the vegetable stall to pay"),
+    arrive:epT("到啦，企定付款，唔好阻住通道。","到啦，站好付款，不要阻住通道。","We are here — stand still to pay and do not block the walkway.")}),
+   epNode("pay",{route:2,methods:["cash"],balance:0,
+    shop:epT("街市生果檔","街市生果档","Wet-market fruit stall")}),
+   epNode("choice",{route:2,emoji:"🛍️",
+    q:epT("買完生果，點拎返屋企最好？","买完生果，怎么拿回家最好？","After buying fruit, what is the best way to carry it home?"),
+    options:[[epT("放入自備環保袋","放进自备环保袋","Put it in your reusable bag"),true],
+     [epT("逐個橙用手拎，跌晒落地","逐个橙用手拿，跌满地","Carry each orange by hand and drop them"),false],
+     [epT("唔拎走，留喺檔口","不拿走，留在档口","Leave it at the stall"),false]],
+    explain:epT("啱啦！自備環保袋，又環保又拎得穩。","对啦！自备环保袋，又环保又拿得稳。","Correct! A reusable bag is greener and steadier to carry.")}),
+   epNode("walk",{route:3,to:epT("街市出口","街市出口","the market exit"),
+    arrive:epT("到啦，呢度係出口。慢慢行，唔好跑。","到啦，这里是出口。慢慢走，不要跑。","We are here — the exit. Walk slowly, do not run."),
+    dialogue:{yue:"多謝晒，再見！",cmn:"谢谢，再见！",en:"Thank you, goodbye!"}})
+  ]}
+];
+let epayScene=null; /* {id,node,phase,feedback,item,method,changeChoice,awarded,walk:{...}} */
+function epaySceneById(id){return EPAY_SCENES.find(s=>s.id===id)||EPAY_SCENES[0]}
+function epayReducedMotion(){
+ try{return state.calm||window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return !!state.calm}
+}
+function epayWalkerSVG(){
+ return `<svg viewBox="0 0 84 118" role="img" aria-label="${L3("小朋友行路","小朋友走路","Child walking")}">
+  <g class="body-bob">
+   <circle cx="42" cy="18" r="14" fill="#fde68a" stroke="#92400e" stroke-width="3"/>
+   <circle cx="37" cy="16" r="2.4" fill="#2b2140"/><circle cx="47" cy="16" r="2.4" fill="#2b2140"/>
+   <path d="M36 24q6 5 12 0" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+   <rect x="28" y="34" width="28" height="34" rx="10" fill="#34d399" stroke="#065f46" stroke-width="3"/>
+   <rect x="36" y="42" width="12" height="16" rx="4" fill="#ecfdf5"/>
+  </g>
+  <g class="arm-l"><path d="M30 42 16 62" stroke="#065f46" stroke-width="8" stroke-linecap="round"/></g>
+  <g class="arm-r"><path d="M54 42 68 62" stroke="#065f46" stroke-width="8" stroke-linecap="round"/></g>
+  <g class="leg-l"><path d="M36 68 30 100" stroke="#5b21b6" stroke-width="9" stroke-linecap="round"/>
+   <path d="M30 100h14" stroke="#2b2140" stroke-width="7" stroke-linecap="round"/></g>
+  <g class="leg-r"><path d="M48 68 54 100" stroke="#5b21b6" stroke-width="9" stroke-linecap="round"/>
+   <path d="M54 100h14" stroke="#2b2140" stroke-width="7" stroke-linecap="round"/></g>
+ </svg>`;
+}
+function epayWalkHTML(scene,node,progress,walking,arrived){
+ const pct=Math.max(4,Math.min(92,4+progress*0.88));
+ const steps=8,lit=Math.round(progress/100*steps);
+ return `<div class="epay-walk" role="img" aria-label="${esc(L3(`步行去${epX(node.to)}，進度 ${Math.round(progress)}%`,
+    `步行去${epX(node.to)}，进度 ${Math.round(progress)}%`,
+    `Walking to ${epX(node.to)}, ${Math.round(progress)} percent`))}">
+  <div class="epay-walk-bg" style="transform:translateX(${-progress*1.6}px)" aria-hidden="true">
+   ${scene.scenery.map(s=>`<span class="scenery">${s[0]}<small>${esc(epX(s[1]))}</small></span>`).join("")}
+  </div>
+  <div class="epay-walk-status" aria-live="polite">${arrived?"✅ "+esc(epX(node.arrive))
+    :walking?L3(`🚶 行緊去${epX(node.to)}…慢慢行，唔使急。`,`🚶 走着去${epX(node.to)}…慢慢走，不用急。`,`🚶 Walking to ${epX(node.to)}… slowly, no rush.`)
+    :L3(`📍 而家喺度，下一步行去${epX(node.to)}。`,`📍 现在在这里，下一步走到${epX(node.to)}。`,`📍 You are here. Next, walk to ${epX(node.to)}.`)}</div>
+  <div class="epay-walk-ground" aria-hidden="true"></div>
+  <div class="epay-walker ${walking?"walking":""}" style="left:${pct}%" aria-hidden="true">${epayWalkerSVG()}</div>
+  <div class="epay-footprints" aria-hidden="true">${Array.from({length:steps},(_,i)=>`<span class="${i<lit?"on":""}">👣</span>`).join("")}</div>
+ </div>
+ <div class="epay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"
+   aria-label="${L3("步行進度","步行进度","Walking progress")}"><i style="width:${progress}%"></i></div>`;
+}
+function epayStopWalkTimer(){
+ if(epayScene&&epayScene.walk&&epayScene.walk.timer){
+  clearInterval(epayScene.walk.timer);epayScene.walk.timer=null;
+ }
+}
+function epayStartWalk(scene,node){
+ const w=epayScene.walk;
+ if(epayReducedMotion()){
+  w.progress=100;w.walking=false;w.arrived=true;w.paused=false;
+  sfx.bubble();speak(epX(node.arrive));renderEpay();return;
+ }
+ if(w.walking)return;
+ w.walking=true;w.paused=false;w.arrived=false;
+ let stepCount=0;
+ epayStopWalkTimer();
+ w.timer=setInterval(()=>{
+  if(!epayScene||epayScene.walk!==w){clearInterval(w.timer);return}
+  if(w.paused)return;
+  w.progress=Math.min(100,w.progress+2.2);
+  stepCount++;
+  if(stepCount%6===0&&!state.muted&&typeof tone==="function"){
+   try{tone(180,.07,"sine",0,.035)}catch(e){}
+  }
+  if(w.progress>=100){
+   clearInterval(w.timer);w.timer=null;w.walking=false;w.arrived=true;
+   sfx.bubble();speak(epX(node.arrive));renderEpay();return;
+  }
+  /* Light DOM update only — no full re-render while walking. */
+  const walker=document.querySelector(".epay-walker");
+  const bg=document.querySelector(".epay-walk-bg");
+  const bar=document.querySelector(".epay-progress>i");
+  const prog=document.querySelector(".epay-progress");
+  if(walker)walker.style.left=(4+w.progress*0.88)+"%";
+  if(bg)bg.style.transform=`translateX(${-w.progress*1.6}px)`;
+  if(bar)bar.style.width=w.progress+"%";
+  if(prog)prog.setAttribute("aria-valuenow",String(Math.round(w.progress)));
+  const prints=document.querySelectorAll(".epay-footprints span");
+  prints.forEach((el,i)=>el.classList.toggle("on",i<Math.round(w.progress/100*prints.length)));
+ },90);
+ renderEpay();
+}
+</script>
+<script>
+/* ---------- v2.2 scene renderer ---------- */
+function epaySceneNext(scene){
+ epayStopWalkTimer();
+ epayScene.node++;
+ epayScene.feedback="";epayScene.selected=null;
+ epayScene.walk={progress:0,walking:false,paused:false,arrived:false,timer:null};
+ if(epayScene.node>=scene.nodes.length){
+  epayScene.phase="done";
+  state.epay.sceneDone[scene.id]=(state.epay.sceneDone[scene.id]||0)+1;
+  epayScene.awarded=epayAward("epay-scene",2);
+  epayFinish("epay-scene");sfx.chord();
+  if(typeof confetti==="function"&&!state.calm)confetti();
+ }else sfx.bubble();
+ renderEpay();epayScrollPanel();
+}
+function epayRenderScene(panel){
+ if(!epayScene){
+  panel.innerHTML=`
+   <h3 class="text-2xl font-black">🚶 ${L3("入去行下：商場／小商店／街市","进去走走：商场／小商店／街市","Walk Through: Mall / Little Shop / Wet Market")}</h3>
+   <p class="font-bold text-slate-600 mt-1">${L3("三個模擬場景，撳目的地先開始行，行到先做下一步。專注／減少動畫模式會直接到達，唔會搖晃鏡頭。",
+    "三个模拟场景，点目的地才开始走，走到才做下一步。专注／减少动画模式会直接到达，不会摇晃镜头。",
+    "Three simulations. Tap a destination to start walking; the next task opens when you arrive. Calm / reduced-motion mode arrives directly with no camera shake.")}</p>
+   <div class="epay-grid three" role="group" aria-label="${L3("揀模擬場景","选模拟场景","Choose a simulation")}">
+   ${EPAY_SCENES.map(s=>`<button class="epay-choice jelly" data-epay-scene="${s.id}" aria-pressed="false">
+     <span class="big" aria-hidden="true">${s.emoji}</span><span class="name">${esc(epX(s.title))}</span>
+     <span class="block font-bold mt-1">${s.route.map(r=>esc(epX(r))).join(" → ")}</span>
+     <span class="block font-black mt-1">${(state.epay.sceneDone[s.id]||0)>0?"✅ "+L3(`完成 ${state.epay.sceneDone[s.id]} 次`,`完成 ${state.epay.sceneDone[s.id]} 次`,`Done ${state.epay.sceneDone[s.id]} time(s)`):L3("未完成，慢慢行","未完成，慢慢走","Not done yet — walk slowly")}</span>
+    </button>`).join("")}</div>
+   ${epayChecklistHTML(false)}`;
+  panel.querySelectorAll("[data-epay-scene]").forEach(b=>b.onclick=()=>{
+   epayScene={id:b.dataset.epayScene,node:-1,phase:"preview",feedback:"",selected:null,
+    item:null,method:null,changeChoice:null,awarded:0,
+    walk:{progress:0,walking:false,paused:false,arrived:false,timer:null}};
+   sfx.bubble();renderEpay();
+  });
+  epayWireShared(panel);return;
+ }
+ const scene=epaySceneById(epayScene.id);
+ const routeHTML=routeIdx=>`<nav class="epay-route" aria-label="${L3("路徑進度","路径进度","Route progress")}">
+   ${scene.route.map((r,i)=>`<span class="stop ${i<routeIdx?"done":i===routeIdx?"current":""}" ${i===routeIdx?'aria-current="step"':""}>${i<routeIdx?"✅ ":i===routeIdx?"📍 ":"👣 "}${esc(epX(r))}</span>${i<scene.route.length-1?'<span aria-hidden="true">→</span>':""}`).join("")}
+  </nav>`;
+ if(epayScene.phase==="preview"){
+  panel.innerHTML=`
+   <h3 class="text-2xl font-black">${scene.emoji} ${esc(epX(scene.title))}</h3>
+   ${routeHTML(0)}
+   <div class="epay-receipt" aria-label="${L3("社交故事預告","社交故事预告","Social story preview")}">
+    <strong>👀 ${L3("社交故事預告：先知會發生乜","社交故事预告：先知道会发生什么","Social story preview: know what will happen first")}</strong>
+    <div class="row"><span>👀 ${L3("會見到乜","会见到什么","What you will see")}</span><strong>${esc(epX(scene.preview.see))}</strong></div>
+    <div class="row"><span>🎯 ${L3("要做乜","要做什么","What you will do")}</span><strong>${esc(epX(scene.preview.do))}</strong></div>
+    <div class="row"><span>🔊 ${L3("嘈唔嘈","吵不吵","Noise and comfort")}</span><strong>${esc(epX(scene.preview.noise))}</strong></div>
+    <div class="row"><span>💳 ${L3("點付款","怎么付款","How to pay")}</span><strong>${esc(epX(scene.payNote))}</strong></div>
+   </div>
+   <div class="epay-actions">
+    <button id="epaySceneStart" class="epay-primary jelly">${uiIcon("play")}${L3("準備好，入去行下","准备好，进去走走","Ready — go in and walk")}</button>
+    <button id="epayScenePreviewSpeak" class="epay-secondary jelly">${uiIcon("volume")}${L3("朗讀預告","朗读预告","Read the preview")}</button>
+    <button id="epaySceneBack" class="epay-secondary jelly">${uiIcon("back")}${L3("返場景清單","返场景清单","Back to scene list")}</button>
+   </div>`;
+  $("epaySceneStart").onclick=()=>{epayScene.phase="play";epayScene.node=0;
+   epayScene.walk={progress:0,walking:false,paused:false,arrived:false,timer:null};
+   sfx.bubble();renderEpay()};
+  $("epayScenePreviewSpeak").onclick=()=>speak(epX(scene.preview.see)+" "+epX(scene.preview.do)+" "+epX(scene.preview.noise));
+  $("epaySceneBack").onclick=()=>{epayScene=null;sfx.bubble();renderEpay()};
+  return;
+ }
+ if(epayScene.phase==="done"){
+  panel.innerHTML=`
+   <h3 class="text-2xl font-black">${scene.emoji} ${esc(epX(scene.title))}</h3>
+   ${routeHTML(scene.route.length-1)}
+   <div class="banner banner-green epay-feedback" aria-live="polite">🎉 ${L3("場景完成！你行晒成條路，買到嘢，又有禮貌。",
+    "场景完成！你走完整条路，买到东西，又有礼貌。",
+    "Scene complete! You walked the whole route, bought your item and were polite.")}${epayScene.awarded?L3(` 得到 ${epayScene.awarded} 粒星星 ⭐`,` 得到 ${epayScene.awarded} 颗星星 ⭐`,` You earned ${epayScene.awarded} star(s) ⭐`):""}</div>
+   <div class="epay-actions">
+    <button id="epaySceneAgain" class="epay-primary jelly">${uiIcon("refresh")}${L3("揀另一個場景","选另一个场景","Choose another scene")}</button>
+    <button id="epaySceneReplay" class="epay-secondary jelly">${uiIcon("play")}${L3("再行一次呢個場景","再走一次这个场景","Walk this scene again")}</button>
+   </div>`;
+  $("epaySceneAgain").onclick=()=>{epayScene=null;sfx.bubble();renderEpay()};
+  $("epaySceneReplay").onclick=()=>{
+   epayScene={id:scene.id,node:-1,phase:"preview",feedback:"",selected:null,item:null,method:null,
+    changeChoice:null,awarded:0,walk:{progress:0,walking:false,paused:false,arrived:false,timer:null}};
+   sfx.bubble();renderEpay();
+  };
+  return;
+ }
+ const node=scene.nodes[epayScene.node];
+ const price=epayScene.item?epayScene.item[2]:0;
+ let body="";
+ if(node.type==="walk"){
+  const w=epayScene.walk;
+  body=`${epayWalkHTML(scene,node,w.progress,w.walking,w.arrived)}
+   <div class="epay-actions">
+    ${!w.arrived&&!w.walking?`<button id="epayWalkGo" class="epay-primary jelly">🚶 ${L3(`行去${epX(node.to)}`,`走到${epX(node.to)}`,`Walk to ${epX(node.to)}`)}</button>`:""}
+    ${w.walking?`<button id="epayWalkPause" class="epay-secondary jelly" aria-pressed="${w.paused}">${w.paused?uiIcon("play")+L3("繼續行","继续走","Keep walking"):"⏸️ "+L3("停一停休息","停一停休息","Pause and rest")}</button>`:""}
+    ${w.arrived?`<button id="epayNodeNext" class="epay-primary jelly">${uiIcon("check")}${L3("到啦，繼續下一步","到啦，继续下一步","Arrived — next step")}</button>`:""}
+   </div>
+   ${epayReducedMotion()?`<p class="font-bold text-slate-600 mt-2">${L3("專注／減少動畫模式：唔播步行動畫，撳目的地直接到達，腳印路徑照樣顯示進度。",
+     "专注／减少动画模式：不播步行动画，点目的地直接到达，脚印路径照样显示进度。",
+     "Calm / reduced-motion mode: no walking animation — tap the destination to arrive directly; footprints still show progress.")}</p>`:""}
+   ${w.arrived?epayDialogueHTML(node.dialogue):""}`;
+ }else if(node.type==="info"){
+  body=`<p class="font-black text-xl">${node.emoji||""} ${esc(epX(node.text))}</p>
+   ${epayDialogueHTML(node.dialogue)}
+   <div class="epay-actions"><button id="epayNodeNext" class="epay-primary jelly">${uiIcon("check")}${L3("知道啦，繼續","知道了，继续","Got it — continue")}</button>
+   <button id="epayNodeSpeak" class="epay-secondary jelly">${uiIcon("volume")}${L3("朗讀","朗读","Read aloud")}</button></div>`;
+ }else if(node.type==="choice"){
+  const rot=epayScene.node%node.options.length;
+  const shown=node.options.map((o,i)=>i).slice(rot).concat(node.options.map((o,i)=>i).slice(0,rot));
+  body=`<p class="font-black text-xl">${node.emoji||""} ${esc(epX(node.q))}</p>
+   <div class="epay-grid" role="group" aria-label="${L3("揀正確做法","选正确做法","Choose the right action")}">
+   ${shown.map(i=>`<button class="epay-choice jelly" data-epay-node-opt="${i}" aria-pressed="${epayScene.selected===i}">
+     <span class="name">${esc(epX(node.options[i][0]))}</span></button>`).join("")}</div>`;
+ }else if(node.type==="item"){
+  body=`<p class="font-black text-xl">${node.emoji||""} ${esc(epX(node.q))}</p>
+   <div class="epay-grid three" role="group" aria-label="${L3("揀貨品","选货品","Choose an item")}">
+   ${node.items.map((it,i)=>`<button class="epay-choice jelly" data-epay-node-item="${i}" aria-pressed="${epayScene.item===it}">
+     <span class="big" aria-hidden="true">${it[0]}</span><span class="name">${esc(epX(it[1]))}</span>
+     <span class="epay-price">$${it[2]}</span></button>`).join("")}</div>
+   ${epayDialogueHTML(node.dialogue)}`;
+ }else if(node.type==="pay"){
+  const paid=[10,20,50,100].find(v=>v>=price)||100;
+  const change=paid-price;
+  if(!epayScene.method){
+   body=`<p class="font-black text-xl">${epayScene.item[0]} ${esc(epX(epayScene.item[1]))} · $${price} — ${L3("揀付款方式。付款前先問大人，核對金額。",
+     "选付款方式。付款前先问大人，核对金额。",
+     "Choose how to pay. Ask a grown-up and check the amount first.")}</p>
+    <p class="font-bold">${esc(epX(scene.payNote))}</p>
+    <div class="epay-grid three" role="group" aria-label="${L3("揀付款方式","选付款方式","Choose how to pay")}">
+    ${node.methods.map(m=>m==="cash"
+      ?`<button class="epay-choice jelly" data-epay-node-method="cash" aria-pressed="false">
+         <span class="big" aria-hidden="true">💵</span><span class="name">${L3("現金付款","现金付款","Pay cash")}</span>
+         <span class="block font-bold mt-1">${L3(`畀 $${paid}，數找續`,`付 $${paid}，数找零`,`Pay $${paid}, count change`)}</span></button>`
+      :`<button class="epay-choice jelly" data-epay-node-method="${m}" aria-pressed="false">
+         <span class="big" aria-hidden="true">${EPAY_METHODS[m].icon}</span>
+         <span class="name">${esc(epX(EPAY_METHODS[m].name))}</span>
+         <span class="block font-bold mt-1">${L3(`餘額 $${node.balance}，大人陪同`,`余额 $${node.balance}，大人陪同`,`Balance $${node.balance}, with a grown-up`)}</span></button>`).join("")}
+    </div>`;
+  }else if(epayScene.method==="cash"){
+   const opts=[...new Set([change,change+2,Math.max(0,change-1),change+5])].slice(0,3);
+   const rot=price%opts.length;
+   const shown=opts.slice(rot).concat(opts.slice(0,rot));
+   body=`<p class="font-black text-xl">💵 ${L3(`買 $${price}，畀 $${paid}，應該找返幾多？慢慢數，唔扣星。`,
+     `买 $${price}，付 $${paid}，应该找回多少？慢慢数，不扣星。`,
+     `Price $${price}, paid $${paid}. How much change? Count slowly — no stars deducted.`)}</p>
+    <p class="font-bold">💡 ${L3(`數上去：$${price} 加找續等於 $${paid}。`,`数上去：$${price} 加找零等于 $${paid}。`,
+     `Count up: $${price} plus change equals $${paid}.`)}</p>
+    <div class="epay-grid three" role="group" aria-label="${L3("揀找續金額","选找零金额","Choose the change")}">
+    ${shown.map(v=>`<button class="epay-choice jelly" data-epay-node-change="${v}" aria-pressed="${epayScene.changeChoice===v}">
+      <span class="name">$${v}</span></button>`).join("")}</div>`;
+  }else{
+   const after=node.balance-price;
+   body=`<p class="font-black text-xl">${esc(epX(EPAY_METHODS[epayScene.method].action))}。</p>
+    <button id="epayNodeDevice" class="epay-device jelly" aria-label="${esc(epX(EPAY_METHODS[epayScene.method].name))} $${price}">
+     ${epayMethodArt(epayScene.method)}
+     <span class="block font-black text-2xl mt-2">${esc(epX(EPAY_METHODS[epayScene.method].name))} · $${price}</span>
+     <span class="block font-bold">${L3(`餘額 $${node.balance} − $${price} = $${after}（模擬，唔用真錢）`,
+       `余额 $${node.balance} − $${price} = $${after}（模拟，不用真钱）`,
+       `Balance $${node.balance} − $${price} = $${after} (simulation, no real money)`)}</span>
+    </button>`;
+  }
+ }
+ panel.innerHTML=`
+  <h3 class="text-2xl font-black">${scene.emoji} ${esc(epX(scene.title))}</h3>
+  ${routeHTML(node.route||0)}
+  <p class="font-bold text-slate-600 mt-2">${L3(`第 ${epayScene.node+1} / ${scene.nodes.length} 步 · 一次只做一件事 · 冇限時`,
+   `第 ${epayScene.node+1} / ${scene.nodes.length} 步 · 一次只做一件事 · 没有限时`,
+   `Step ${epayScene.node+1} of ${scene.nodes.length} · One thing at a time · No time limit`)}</p>
+  <div class="mt-3">${body}</div>
+  ${epayScene.feedback?`<div class="banner banner-yellow epay-feedback" aria-live="polite">${esc(epayScene.feedback)}</div>`:""}
+  <div class="epay-actions">
+   <button id="epaySceneBack" class="epay-secondary jelly">${uiIcon("back")}${L3("返場景清單","返场景清单","Back to scene list")}</button>
+   <button id="epaySceneRest" class="epay-secondary jelly">${uiIcon("leaf")}${L3("停一停休息","停一停休息","Pause and rest")}</button>
+  </div>`;
+ const go=$("epayWalkGo");if(go)go.onclick=()=>{epayStartWalk(scene,node);epayScrollPanel()};
+ const pause=$("epayWalkPause");if(pause)pause.onclick=()=>{
+  epayScene.walk.paused=!epayScene.walk.paused;
+  pause.setAttribute("aria-pressed",epayScene.walk.paused);
+  pause.innerHTML=epayScene.walk.paused?uiIcon("play")+L3("繼續行","继续走","Keep walking")
+   :"⏸️ "+L3("停一停休息","停一停休息","Pause and rest");
+  const status=document.querySelector(".epay-walk-status");
+  if(status)status.textContent=epayScene.walk.paused
+   ?L3("⏸️ 停低休息，準備好先繼續。","⏸️ 停下休息，准备好才继续。","⏸️ Paused for a rest. Continue when ready.")
+   :L3(`🚶 行緊去${epX(node.to)}…慢慢行，唔使急。`,`🚶 走着去${epX(node.to)}…慢慢走，不用急。`,`🚶 Walking to ${epX(node.to)}… slowly, no rush.`);
+  const walker=document.querySelector(".epay-walker");
+  if(walker)walker.classList.toggle("walking",!epayScene.walk.paused);
+ };
+ const next=$("epayNodeNext");if(next)next.onclick=()=>epaySceneNext(scene);
+ const speakNode=$("epayNodeSpeak");if(speakNode)speakNode.onclick=()=>speak(epX(node.text||node.q||""));
+ panel.querySelectorAll("[data-epay-node-opt]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.epayNodeOpt;epayScene.selected=i;
+  if(node.options[i][1]){
+   epayScene.feedback="";speak(epX(node.explain));
+   epaySceneNext(scene);
+   /* Keep the explanation visible as gentle feedback on the next step. */
+   epayScene.feedback=epX(node.explain);renderEpay();
+  }else{
+   epayScene.feedback=L3("💛 慢慢諗下：邊個做法最安全、最禮貌？再試一次，唔扣星。",
+    "💛 慢慢想想：哪个做法最安全、最礼貌？再试一次，不扣星。",
+    "💛 Think slowly: which action is safest and most polite? Try again — no stars deducted.");
+   speak(epayScene.feedback);renderEpay();
+  }
+ });
+ panel.querySelectorAll("[data-epay-node-item]").forEach(b=>b.onclick=()=>{
+  epayScene.item=node.items[+b.dataset.epayNodeItem];epayScene.method=null;epayScene.changeChoice=null;
+  speak(L3(`${epX(epayScene.item[1])}，${epayScene.item[2]} 蚊。`,`${epX(epayScene.item[1])}，${epayScene.item[2]} 元。`,
+   `${epX(epayScene.item[1])}, ${epayScene.item[2]} dollars.`));
+  epaySceneNext(scene);
+ });
+ panel.querySelectorAll("[data-epay-node-method]").forEach(b=>b.onclick=()=>{
+  epayScene.method=b.dataset.epayNodeMethod;epayScene.feedback="";sfx.bubble();renderEpay();
+ });
+ panel.querySelectorAll("[data-epay-node-change]").forEach(b=>b.onclick=()=>{
+  const v=+b.dataset.epayNodeChange;
+  const paid=[10,20,50,100].find(x=>x>=price)||100;
+  const change=paid-price;epayScene.changeChoice=v;
+  if(v===change){
+   state.epay.transactions.push({at:Date.now(),price,before:paid,after:change,method:"cash",
+    item:epayScene.item[1],shop:node.shop});
+   state.epay.transactions=state.epay.transactions.slice(-10);
+   saveProgress();sfx.coin();
+   speak(L3(`啱啦！$${price} 加 $${change} 等於 $${paid}。拎收據，講多謝。`,
+    `对啦！$${price} 加 $${change} 等于 $${paid}。拿收据，说谢谢。`,
+    `Correct! $${price} plus $${change} equals $${paid}. Take the receipt and say thank you.`));
+   epaySceneNext(scene);
+   epayScene.feedback=L3(`✅ 找續啱晒：$${price} + $${change} = $${paid}。拎收據同貨品。`,
+    `✅ 找零对啦：$${price} + $${change} = $${paid}。拿收据和货品。`,
+    `✅ Change correct: $${price} + $${change} = $${paid}. Take the receipt and goods.`);
+   renderEpay();
+  }else{
+   epayScene.feedback=L3(`💛 慢慢數上去：$${price} 加幾多先等於 $${paid}？再試一次，唔扣星。`,
+    `💛 慢慢数上去：$${price} 加多少才等于 $${paid}？再试一次，不扣星。`,
+    `💛 Count up slowly: $${price} plus how much equals $${paid}? Try again — no stars deducted.`);
+   speak(epayScene.feedback);renderEpay();
+  }
+ });
+ const device=$("epayNodeDevice");if(device)device.onclick=()=>{
+  const after=node.balance-price;
+  state.epay.balance=after;
+  state.epay.transactions.push({at:Date.now(),price,before:node.balance,after,
+   method:epayScene.method,item:epayScene.item[1],shop:node.shop});
+  state.epay.transactions=state.epay.transactions.slice(-10);
+  saveProgress();sfx.octopus();
+  speak(L3(`${epX(EPAY_METHODS[epayScene.method].done)}餘額剩 ${after} 蚊。拎收據，講多謝。`,
+   `${epX(EPAY_METHODS[epayScene.method].done)}余额剩 ${after} 元。拿收据，说谢谢。`,
+   `${epX(EPAY_METHODS[epayScene.method].done)} Balance left: ${after} dollars. Take the receipt and say thank you.`));
+  epaySceneNext(scene);
+  epayScene.feedback=L3(`✅ 付款成功：$${node.balance} − $${price} = $${after}。拎收據同貨品。`,
+   `✅ 付款成功：$${node.balance} − $${price} = $${after}。拿收据和货品。`,
+   `✅ Payment successful: $${node.balance} − $${price} = $${after}. Take the receipt and goods.`);
+  renderEpay();
+ };
+ epayWireDialogue(panel,node.dialogue);
+ $("epaySceneBack").onclick=()=>{epayStopWalkTimer();epayScene=null;sfx.bubble();renderEpay()};
+ $("epaySceneRest").onclick=()=>{
+  if(epayScene.walk&&epayScene.walk.walking)epayScene.walk.paused=true;
+  const rest=$("restBtn");if(rest)rest.click();
+ };
+}
+</script>
+<script>
+/* ---------- v2.2 main view, lobby entry, parent card, wrappers ---------- */
+const EPAY_TABS=[
+ ["pay","💳",epT("付款練習","付款练习","Pay practice")],
+ ["scene","🚶",epT("行下場景","走走场景","Walk scenes")],
+ ["life","🏪",epT("生活任務","生活任务","Real-life tasks")],
+ ["safety","🕵️",epT("安全偵探","安全侦探","Safety detective")],
+ ["situation","🛍️",epT("購買情況","购买情况","Buying situations")],
+ ["vocab","📚",epT("三語詞彙","三语词汇","Word cards")]
+];
+function epayCreateDom(){
+ if($("epayView"))return;
+ const bigStart=$("bigStart");
+ if(bigStart&&bigStart.parentElement){
+  bigStart.parentElement.insertAdjacentHTML("afterend",
+   `<button id="epayLobbyBtn" class="epay-entry jelly" aria-label="">
+     <span class="epay-entry-icon" aria-hidden="true">💳🚶</span>
+     <span><span class="epay-entry-title" id="epayLobbyTitle"></span>
+     <span class="epay-entry-sub" id="epayLobbySub"></span></span>
+    </button>`);
+ }
+ const worksheet=$("worksheetView");
+ const html=`<section id="epayView" class="hidden epay" aria-labelledby="epayTitle">
+   <div class="flex items-center gap-3 mt-4 flex-wrap">
+    <button id="epayBack" class="jelly bg-white rounded-full px-5 py-2 font-black" style="min-height:56px">${uiIcon("back")}<span id="epayBackLabel"></span></button>
+    <h2 class="text-3xl font-black" id="epayTitle" tabindex="-1"></h2>
+    <button id="epayRest" class="jelly bg-white rounded-full px-5 py-2 font-black" style="min-height:56px;margin-left:auto">${uiIcon("leaf")}<span id="epayRestLabel"></span></button>
+   </div>
+   <details class="epay-intro"><summary id="epayIntroSummary"></summary><p class="font-bold text-slate-600 mt-1" id="epaySub"></p></details>
+   <div class="epay-levels" role="group" id="epayLevels" aria-label=""></div>
+   <div class="epay-tabs" role="group" id="epayTabs" aria-label=""></div>
+   <div class="card epay-panel" id="epayPanel"></div>
+  </section>`;
+ if(worksheet)worksheet.insertAdjacentHTML("beforebegin",html);
+ else document.querySelector("main").insertAdjacentHTML("beforeend",html);
+ const parentCard=$("v21ParentCard")||$("dashboardCard");
+ if(parentCard)parentCard.insertAdjacentHTML("afterend",
+  '<div class="card mt-4 p-5 epay" id="epayParentCard"></div>');
+ const entry=$("epayLobbyBtn");if(entry)entry.onclick=()=>openEpay("pay");
+ $("epayBack").onclick=()=>{
+  epayStopWalkTimer();showView("lobby");renderLobby();renderStatus();renderLobbyBanners();sfx.bubble();
+ };
+ $("epayRest").onclick=()=>{const r=$("restBtn");if(r)r.click()};
+}
+function epayRenderStatic(){
+ const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};
+ set("epayLobbyTitle",L3("電子錢包小管家 · 生活購物","电子钱包小管家 · 生活购物","E-Wallet Helper · Real-Life Shopping"));
+ set("epayLobbySub",L3("學拍卡、掃碼、睇餘額，行下商場／小店／街市（全程模擬，大人陪同）",
+  "学拍卡、扫码、看余额，走走商场／小店／街市（全程模拟，大人陪同）",
+  "Learn tap, scan and balance; walk the mall, little shop and wet market (simulated, with a grown-up)"));
+ const entry=$("epayLobbyBtn");
+ if(entry)entry.setAttribute("aria-label",L3("電子錢包小管家，生活購物練習","电子钱包小管家，生活购物练习","E-Wallet Helper, real-life shopping practice"));
+ set("epayTitle",L3("💳 電子錢包小管家","💳 电子钱包小管家","💳 E-Wallet Helper"));
+ set("epayIntroSummary",L3("點玩／分齡說明（撳開睇）","怎么玩／分龄说明（点开看）","How to play / age bands (tap to open)"));
+ set("epaySub",L3("分齡學習電子貨幣同香港生活購物：K 認拍卡／掃碼同先問大人；P1–P2 睇餘額、增值、核對金額；P3 比較現金／電子付款、睇交易紀錄同安全情境。全程模擬，唔用真錢，永不賣廣告。",
+  "分龄学习电子货币和香港生活购物：K 认拍卡／扫码和先问大人；P1–P2 看余额、充值、核对金额；P3 比较现金／电子付款、看交易记录和安全情境。全程模拟，不用真钱，永不卖广告。",
+  "Age-banded e-money and Hong Kong shopping: K recognises tap/scan and asking a grown-up; P1–P2 checks balance, top-up and amounts; P3 compares cash/e-payment, reads transactions and safety scenes. Fully simulated, no real money, never any ads."));
+ set("epayBackLabel",L3("返回大廳","返回大厅","Back to lobby"));
+ set("epayRestLabel",L3("休息","休息","Rest"));
+ const levels=$("epayLevels");
+ if(levels){
+  levels.setAttribute("aria-label",L3("揀年齡層","选年龄层","Choose age band"));
+  const lv=epayLevelNow();
+  levels.innerHTML=`<strong>${L3("年齡層：","年龄层：","Age band:")}</strong>`+
+   [["k",L3("🌱 K層：認概念","🌱 K层：认概念","🌱 K: concepts")],
+    ["p12",L3("🛒 P1–P2：餘額增值","🛒 P1–P2：余额充值","🛒 P1–P2: balance & top-up")],
+    ["p3",L3("🧮 P3：比較同安全","🧮 P3：比较和安全","🧮 P3: compare & safety")]]
+   .map(([id,label])=>`<button class="jelly" data-epay-level="${id}" aria-pressed="${lv===id}">${esc(label)}</button>`).join("");
+  levels.querySelectorAll("[data-epay-level]").forEach(b=>b.onclick=()=>{
+   epayLevel=b.dataset.epayLevel;epayPay=null;sfx.bubble();renderEpay();
+  });
+ }
+ const tabs=$("epayTabs");
+ if(tabs){
+  tabs.setAttribute("aria-label",L3("電子錢包學習區","电子钱包学习区","E-wallet learning area"));
+  tabs.innerHTML=EPAY_TABS.map(([id,icon,label])=>
+   `<button class="jelly" data-epay-tab="${id}" aria-pressed="${epayTab===id}">${icon} ${esc(epX(label))}</button>`).join("");
+  tabs.querySelectorAll("[data-epay-tab]").forEach(b=>b.onclick=()=>{
+   epayTab=b.dataset.epayTab;epayStopWalkTimer();sfx.bubble();renderEpay();
+  });
+ }
+}
+function epayScrollPanel(){
+ const panel=$("epayPanel");
+ if(panel&&state.view==="epay")panel.scrollIntoView({behavior:state.calm?"auto":"smooth",block:"start"});
+}
+function renderEpay(){
+ epayRenderStatic();
+ const panel=$("epayPanel");if(!panel)return;
+ if(epayTab==="pay")epayRenderPay(panel);
+ else if(epayTab==="scene")epayRenderScene(panel);
+ else if(epayTab==="life")epayRenderLife(panel);
+ else if(epayTab==="safety")epayRenderQuiz(panel,"safety");
+ else if(epayTab==="situation")epayRenderQuiz(panel,"situation");
+ else epayRenderVocab(panel);
+}
+function openEpay(tab){
+ if(tab)epayTab=tab;
+ renderEpay();showView("epay");sfx.bubble();
+ const title=$("epayTitle");if(title)try{title.focus({preventScroll:true})}catch(e){}
+ /* No auto-speech on open: keeps first screen clear; tap-to-listen everywhere. */
+}
+/* Parent card: stats + weekly real-life practice cards (no location/photo/personal data) */
+const EPAY_PRACTICE=[
+ ["price-tag",epT("超市搵價牌：同小朋友讀三個價牌，比較邊個平啲。","超市找价牌：和小朋友读三个价牌，比较哪个便宜一点。","Supermarket price tags: read three tags together and compare which is cheaper.")],
+ ["pay-receipt",epT("便利店自己畀錢：排隊、畀錢、數找續、拎收據講多謝。","便利店自己付钱：排队、付钱、数找零、拿收据说谢谢。","Convenience store: queue, pay, count change, take the receipt and say thank you.")],
+ ["balance",epT("檢查八達通餘額：大人陪同睇餘額，講下夠唔夠搭車。","检查八达通余额：大人陪同看余额，说说够不够搭车。","Check the Octopus balance together and talk about whether it is enough for the trip.")],
+ ["ask-price",epT("街市問價：禮貌講「唔該，呢個幾多錢？」","街市问价：礼貌说「唔该，呢个几多钱？」","Wet market: politely ask, “Excuse me, how much is this?”")],
+ ["queue-thanks",epT("排隊禮儀：唔打尖，輪到先講要買乜，講多謝。","排队礼仪：不插队，轮到才说要买什么，说谢谢。","Queue manners: no pushing in, speak at your turn, say thank you.")],
+ ["saving",epT("儲蓄目標：留返少少零用錢，數下仲差幾多先買到心儀物品。","储蓄目标：留返少少零用钱，数下还差多少才买到心仪物品。","Saving goal: keep a little pocket money and count how much more is needed.")]
+];
+function renderEpayParent(){
+ const card=$("epayParentCard");if(!card)return;
+ const e=state.epay;
+ const lifeDone=Object.values(e.lifeDone).reduce((a,b)=>a+b,0);
+ const sceneDone=Object.values(e.sceneDone).reduce((a,b)=>a+b,0);
+ const week=Math.floor(Date.now()/(7*86400000))%EPAY_PRACTICE.length;
+ card.innerHTML=`
+  <h3 class="text-2xl font-black">💳 ${L3("電子錢包小管家 · 家長區","电子钱包小管家 · 家长区","E-Wallet Helper · Parent Area")}</h3>
+  <p class="font-bold text-slate-600 mt-1">${L3("全程模擬、唔用真錢、唔接真付款。幼童唔自己開電子錢包戶口；香港常見例子 PayMe、AlipayHK、WeChat Pay HK、轉數快 FPS 只喺大人陪同下認識，程式唔抄品牌標誌、唔暗示合作。",
+   "全程模拟、不用真钱、不接真付款。幼童不自己开电子钱包户口；香港常见例子 PayMe、AlipayHK、WeChat Pay HK、转数快 FPS 只在大人陪同下认识，程序不抄品牌标志、不暗示合作。",
+   "Fully simulated — no real money or real payment. Young children do not open e-wallet accounts; Hong Kong examples such as PayMe, AlipayHK, WeChat Pay HK and FPS are only introduced with a grown-up. No brand logos or implied partnership.")}</p>
+  <div class="v21-summary-grid">
+   <div class="v21-summary-box"><strong>${e.payDone}</strong>${L3("付款練習完成","付款练习完成","Payment practices")}</div>
+   <div class="v21-summary-box"><strong>${e.topupDone} · $${e.balance}</strong>${L3("增值練習 · 練習餘額","充值练习 · 练习余额","Top-ups · practice balance")}</div>
+   <div class="v21-summary-box"><strong>${e.safetyDoneIds.length}/${EPAY_SAFETY.length}</strong>${L3("安全小偵探答啱","安全小侦探答对","Safety detective correct")}</div>
+   <div class="v21-summary-box"><strong>${e.situationDoneIds.length}/${EPAY_SITUATIONS.length}</strong>${L3("購買情況答啱","购买情况答对","Buying situations correct")}</div>
+   <div class="v21-summary-box"><strong>${lifeDone} · ${sceneDone}</strong>${L3("生活任務 · 場景模擬","生活任务 · 场景模拟","Life tasks · scene simulations")}</div>
+   <div class="v21-summary-box"><strong>$${e.saving.saved}/$${e.saving.goal}</strong>${L3("儲蓄目標進度","储蓄目标进度","Saving-goal progress")}</div>
+  </div>
+  <div class="epay-actions"><button id="epayParentOpen" class="epay-primary jelly">${uiIcon("card")}${L3("打開電子錢包小管家","打开电子钱包小管家","Open E-Wallet Helper")}</button></div>
+  <h4 class="font-black text-lg mt-5">🌱 ${L3("生活實踐卡（每週一個真實小任務）","生活实践卡（每周一个真实小任务）","Real-Life Practice Cards (one small task a week)")}</h4>
+  <p class="font-bold text-slate-600 mt-1">${L3("家長陪小朋友喺真生活做，做完勾選。唔收集位置、相片或私人資料；勾選只存呢部裝置同目前學童檔案。",
+   "家长陪小朋友在真生活做，做完勾选。不收集位置、相片或私人资料；勾选只存这台设备和当前学童档案。",
+   "Do these together in real life and tick when done. No location, photos or personal data are collected; ticks stay on this device in the current profile.")}</p>
+  ${EPAY_PRACTICE.map((p,i)=>`<label class="epay-practice ${i===week?"week":""}">
+    <input type="checkbox" data-epay-practice="${p[0]}" ${e.practiceDone.includes(p[0])?"checked":""}
+      aria-label="${esc(epX(p[1]))}">
+    <span>${i===week?"⭐ "+L3("本週建議：","本周建议：","This week: "):""}${esc(epX(p[1]))}</span>
+   </label>`).join("")}
+  <div class="epay-actions"><button id="epayPracticeReset" class="epay-secondary jelly">${L3("清除實踐卡勾選","清除实践卡勾选","Clear practice ticks")}</button></div>`;
+ const open=$("epayParentOpen");if(open)open.onclick=()=>openEpay("pay");
+ card.querySelectorAll("[data-epay-practice]").forEach(box=>box.onchange=()=>{
+  const id=box.dataset.epayPractice;
+  if(box.checked&&!state.epay.practiceDone.includes(id))state.epay.practiceDone.push(id);
+  if(!box.checked)state.epay.practiceDone=state.epay.practiceDone.filter(x=>x!==id);
+  saveProgress();sfx.bubble();
+ });
+ const reset=$("epayPracticeReset");if(reset)reset.onclick=()=>{
+  state.epay.practiceDone=[];saveProgress();sfx.bubble();renderEpayParent();
+ };
+}
+/* Wrappers — keep every existing behaviour, add the new view */
+const _epShowView=showView;
+showView=function(v){
+ _epShowView(v);
+ const view=$("epayView");
+ if(view)view.classList.toggle("hidden",v!=="epay");
+ document.body.dataset.view=v;
+ if(v==="epay"){
+  document.querySelectorAll("#bottomNav [data-nav]").forEach(b=>{
+   if(b.dataset.nav==="lobby")b.setAttribute("aria-current","page");
+   else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:state.calm?"auto":"smooth"});
+  renderEpay();
+ }else epayStopWalkTimer();
+};
+const _epApplyI18n=applyI18n;
+applyI18n=function(){
+ _epApplyI18n();
+ epayRenderStatic();
+ if(state.view==="epay")renderEpay();
+ if(state.view==="parent")renderEpayParent();
+};
+const _epRenderParent=renderParent;
+renderParent=function(){_epRenderParent();renderEpayParent();};
+const _epRefreshAllUI=refreshAllUI;
+refreshAllUI=function(){
+ _epRefreshAllUI();
+ epayRenderStatic();
+ if(state.view==="epay")renderEpay();
+ if(state.view==="parent")renderEpayParent();
+};
+epayCreateDom();
+epayRenderStatic();
+renderEpayParent();
+window.HappyMiniMallV22={
+ version:APP_VERSION,
+ openEpay,
+ scenarios:EPAY_SCENARIOS,life:EPAY_LIFE,scenes:EPAY_SCENES,
+ safety:EPAY_SAFETY,situations:EPAY_SITUATIONS,vocab:EPAY_VOCAB,
+ checklist:EPAY_CHECKLIST,
+ getState:()=>({view:state.view,tab:epayTab,level:epayLevelNow(),
+  epay:JSON.parse(JSON.stringify(state.epay))})
 };
 </script>
 </body>
