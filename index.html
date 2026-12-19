@@ -986,6 +986,7 @@ label{max-width:100%}
         <span id="voiceVolVal">100%</span></label>
       <button id="classroomBtn" class="toggle jelly" aria-pressed="false"><span data-icon="screen"></span><span id="classroomBtnLabel">課室大螢幕模式</span></button>
     </div>
+    <div id="soundDiag" class="mt-3" role="status"></div>
   </div>
 
   <div id="lockBanner" class="hidden banner banner-violet mt-3 text-center text-lg" role="status"></div>
@@ -1015,6 +1016,13 @@ label{max-width:100%}
           <div class="mt-4">
             <button id="bigStart" class="jelly bg-emerald-500 text-white font-black big-start"><span data-icon="play"></span><span id="bigStartLabel">開始購物</span></button>
           </div>
+          <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <button id="soundTestBtn" class="jelly bg-sky-500 text-white font-black rounded-full px-5" style="min-height:56px;font-size:1.1rem">🔊 <span id="soundTestLabel">試聽聲音</span></button>
+            <button class="jelly bg-sky-100 font-black rounded-full px-4" style="min-height:48px" data-sound-test-lang="yue">廣東話</button>
+            <button class="jelly bg-sky-100 font-black rounded-full px-4" style="min-height:48px" data-sound-test-lang="cmn">普通話</button>
+            <button class="jelly bg-sky-100 font-black rounded-full px-4" style="min-height:48px" data-sound-test-lang="en">English</button>
+          </div>
+          <p id="soundTestHint" class="mt-2 font-bold text-slate-600" role="status"></p>
         </div>
       </div>
     </div>
@@ -1549,70 +1557,250 @@ loadProgress();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveProgress()});
 window.addEventListener("beforeunload",saveProgress);
 
-/* ---------- Speech with big-caption fallback ----------
-   If the device has no TTS or no voice for a language, sentences are still
-   shown in large text and highlighted one by one, so it never goes silent. */
+/* ---------- Speech with big-caption fallback (v2.2.1 audio repair) ----------
+   Root-cause fixes for "completely no sound" on iPhone/iPad:
+   - First user gesture unlocks AudioContext + preloads voices.
+   - Never cancel() right before speak() when nothing is speaking
+     (iOS Safari/Chrome can swallow the next utterance); if a cancel is
+     really needed, wait ~120ms before speaking again.
+   - Voices load asynchronously: cache them, listen to voiceschanged,
+     and briefly wait/retry before deciding a language has no voice.
+   - Broader voice matching (yue / zh-HK / Cantonese / Sin-ji etc.),
+     but never substitute Mandarin for Cantonese (or vice versa):
+     degrade to big captions + a clear one-time notice instead.
+   - Sentence queue advances on utterance onend/onerror (with a watchdog
+     fallback), captions highlight in sync with actual playback, long
+     text is chunked, and a keep-alive resume() prevents Chrome from
+     pausing long speech mid-sentence. */
 let captionTimers=[];
-function pickVoice(code){
- if(!("speechSynthesis" in window))return null;
- const vs=speechSynthesis.getVoices()||[];
- const norm=v=>(v.lang||"").toLowerCase().replace("_","-");
- const exact=vs.find(v=>norm(v)===code.toLowerCase());
- if(exact)return exact;
- /* never substitute Mandarin for Cantonese (or vice versa): degrade to captions */
- if(code==="zh-HK")return vs.find(v=>norm(v).startsWith("yue")||norm(v)==="zh-hant-hk")||null;
- if(code==="zh-CN")return vs.find(v=>norm(v)==="zh-hans"||norm(v).startsWith("zh-hans-"))||null;
- return vs.find(v=>norm(v).startsWith(code.slice(0,2).toLowerCase()))||null;
+let voiceCache=[];
+let voicesLoaded=false;
+let speechGen=0;
+let speechKeepAlive=null;
+const noVoiceNoticed={};
+function refreshVoices(){
+ if(!("speechSynthesis" in window))return voiceCache;
+ try{
+  const vs=speechSynthesis.getVoices()||[];
+  if(vs.length){voiceCache=vs;voicesLoaded=true}
+ }catch(e){}
+ return voiceCache;
 }
-function voiceAvailable(langKey){return !!pickVoice(SPEECH[langKey].code)}
-function stopSpeech(){
+function voiceNorm(v){return (v&&v.lang||"").toLowerCase().replace(/_/g,"-")}
+function voiceName(v){return (v&&v.name||"").toLowerCase()}
+function pickVoiceFor(langKey){
+ if(!("speechSynthesis" in window))return null;
+ const vs=refreshVoices();
+ if(!vs.length)return null;
+ if(langKey==="yue"){
+  return vs.find(v=>voiceNorm(v)==="zh-hk")
+      || vs.find(v=>voiceNorm(v).startsWith("yue"))
+      || vs.find(v=>voiceNorm(v)==="zh-hant-hk"||voiceNorm(v).startsWith("zh-hant-hk"))
+      || vs.find(v=>/cantonese|sin-?ji|粵語|粤语|廣東話|广东话/.test(voiceName(v)))
+      || null;
+ }
+ if(langKey==="cmn"){
+  return vs.find(v=>voiceNorm(v)==="zh-cn")
+      || vs.find(v=>voiceNorm(v).startsWith("zh-hans"))
+      || vs.find(v=>/mandarin|ting-?ting|普通話|普通话/.test(voiceName(v))&&!/cantonese|sin-?ji/.test(voiceName(v)))
+      || null;
+ }
+ return vs.find(v=>voiceNorm(v)==="en-us")
+     || vs.find(v=>voiceNorm(v).startsWith("en"))
+     || null;
+}
+function pickVoice(code){
+ const key=code==="zh-HK"?"yue":code==="zh-CN"?"cmn":"en";
+ return pickVoiceFor(key);
+}
+function voiceAvailable(langKey){return !!pickVoiceFor(langKey)}
+function waitForVoices(timeoutMs){
+ return new Promise(resolve=>{
+  refreshVoices();
+  if(voicesLoaded||!("speechSynthesis" in window)){resolve(voiceCache);return}
+  const t0=Date.now();
+  const iv=setInterval(()=>{
+   refreshVoices();
+   if(voicesLoaded||Date.now()-t0>=timeoutMs){clearInterval(iv);resolve(voiceCache)}
+  },90);
+ });
+}
+function splitSpeechChunks(text){
+ const parts=String(text||"").match(/[^。！？!?；;，,、]+[。！？!?；;，,、]?/g)||[String(text||"")];
+ const chunks=[];let cur="";
+ parts.forEach(part=>{
+  if((cur+part).length>56&&cur){chunks.push(cur);cur=part}
+  else cur+=part;
+  while(cur.length>72){chunks.push(cur.slice(0,56));cur=cur.slice(56)}
+ });
+ if(cur.trim())chunks.push(cur);
+ return chunks.length?chunks:[String(text||"")];
+}
+function stopSpeechTimers(){
  captionTimers.forEach(clearTimeout);captionTimers=[];
- if("speechSynthesis" in window)try{speechSynthesis.cancel()}catch(e){}
+ if(speechKeepAlive){clearInterval(speechKeepAlive);speechKeepAlive=null}
+}
+function stopSpeech(){
+ speechGen++;
+ stopSpeechTimers();
+ if("speechSynthesis" in window){
+  try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}
+ }
  const bar=$("captionBar");if(bar)bar.classList.add("hidden");
 }
+function noVoiceNotice(langKey){
+ const msgs={
+  yue:"呢部裝置未偵測到廣東話語音，先用大字幕帶讀。大人可到「設定」撳「試聽聲音」睇檢查清單。",
+  cmn:"这台设备未检测到普通话语音，先用大字幕带读。大人可到“设置”点“试听声音”看检查清单。",
+  en:"No English voice was detected on this device, so big captions are shown instead. Grown-ups can tap “Test sound” in Settings for a checklist."};
+ return msgs[langKey]||msgs.yue;
+}
 function speakSeq(list){
- stopSpeech();
+ const gen=++speechGen;
+ stopSpeechTimers();
  const bar=$("captionBar");
+ const esc=t=>String(t).replace(/</g,"&lt;");
  if(bar){
-  bar.innerHTML=list.map(([text],i)=>`<span class="cap${i===0?" active":""}">${text.replace(/</g,"&lt;")}</span>`).join(" ");
+  bar.innerHTML=list.map(([text],i)=>`<span class="cap${i===0?" active":""}">${esc(text)}</span>`).join(" ");
   bar.classList.remove("hidden");
  }
- let delay=0;
- list.forEach(([text,langKey],idx)=>{
-  const est=Math.max(1400,Math.min(6000,text.length*(state.slow?260:180)));
-  const startAt=delay;
+ const setActive=idx=>{
+  if(bar)bar.querySelectorAll(".cap").forEach((el,i)=>el.classList.toggle("active",i===idx));
+ };
+ const finish=()=>{
+  if(gen!==speechGen)return;
+  stopSpeechTimers();
+  captionTimers.push(setTimeout(()=>{if(gen===speechGen&&bar)bar.classList.add("hidden")},1100));
+ };
+ /* Caption-only path (speech muted): highlight each sentence in turn. */
+ if(state.speechMuted||!("speechSynthesis" in window)){
+  let delay=0;
+  list.forEach(([text],idx)=>{
+   const est=Math.max(1400,Math.min(6000,text.length*(state.slow?260:180)));
+   captionTimers.push(setTimeout(()=>{if(gen===speechGen)setActive(idx)},delay));
+   delay+=est;
+  });
+  captionTimers.push(setTimeout(finish,delay));
+  return;
+ }
+ const startQueue=()=>{
+  if(gen!==speechGen)return;
+  /* Expand into chunks, remembering which caption each chunk belongs to. */
+  const queue=[];
+  list.forEach(([text,langKey],idx)=>{
+   const voice=pickVoiceFor(langKey);
+   if(!voice&&voicesLoaded){
+    /* Truly no voice for this language: caption + clear notice once. */
+    if(bar&&!noVoiceNoticed[langKey]){
+     noVoiceNoticed[langKey]=true;
+     bar.innerHTML+=` <span class="cap cap-notice">${esc(noVoiceNotice(langKey))}</span>`;
+    }
+    queue.push({captionOnly:true,idx,text});
+   }else{
+    splitSpeechChunks(text).forEach(chunk=>queue.push({chunk,langKey,voice,idx}));
+   }
+  });
+  let qi=0;
+  const playNext=()=>{
+   if(gen!==speechGen)return;
+   if(qi>=queue.length){finish();return}
+   const item=queue[qi++];
+   setActive(item.idx);
+   if(item.captionOnly){
+    const est=Math.max(1400,Math.min(6000,item.text.length*(state.slow?260:180)));
+    captionTimers.push(setTimeout(playNext,est));
+    return;
+   }
+   let advanced=false;
+   const advance=()=>{if(!advanced){advanced=true;playNext()}};
+   try{
+    const u=new SpeechSynthesisUtterance(item.chunk);
+    u.lang=SPEECH[item.langKey].code;
+    u.rate=state.slow?0.65:0.92;u.pitch=1.08;
+    if(item.voice)u.voice=item.voice;
+    u.volume=state.voiceVolume==null?1:state.voiceVolume;
+    u.onend=advance;u.onerror=advance;
+    /* Watchdog: never let a stuck utterance freeze the queue. */
+    const est=Math.max(2600,item.chunk.length*(state.slow?340:240))+3500;
+    captionTimers.push(setTimeout(advance,est));
+    speechSynthesis.speak(u);
+   }catch(e){advance()}
+  };
+  /* Keep-alive against Chrome pausing long speech. */
+  speechKeepAlive=setInterval(()=>{
+   if(gen!==speechGen){clearInterval(speechKeepAlive);speechKeepAlive=null;return}
+   try{if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+  },4000);
+  playNext();
+ };
+ const wasSpeaking=(()=>{try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}})();
+ if(wasSpeaking){
+  try{speechSynthesis.cancel()}catch(e){}
+  /* iOS/Chrome: speaking immediately after cancel() can be swallowed. */
   captionTimers.push(setTimeout(()=>{
-   if(bar)bar.querySelectorAll(".cap").forEach((el,i)=>el.classList.toggle("active",i===idx));
-  },startAt));
-  const voice=(!state.speechMuted&&voiceAvailable(langKey))?pickVoice(SPEECH[langKey].code):null;
-  if(voice){
-   captionTimers.push(setTimeout(()=>{
-    try{
-     const u=new SpeechSynthesisUtterance(text);
-     u.lang=SPEECH[langKey].code;u.rate=state.slow?0.65:0.92;u.pitch=1.08;u.voice=voice;u.volume=state.voiceVolume==null?1:state.voiceVolume;
-     speechSynthesis.speak(u);
-    }catch(e){/* caption fallback already showing */}
-   },startAt));
-  }
-  delay+=est;
- });
- captionTimers.push(setTimeout(()=>{if(bar)bar.classList.add("hidden")},delay+900));
+   if(!voicesLoaded)waitForVoices(700).then(startQueue);else startQueue();
+  },120));
+ }else if(!voicesLoaded&&!voiceCache.length){
+  /* Voices may still be loading: briefly wait, then speak anyway with
+     the language set (the device may still pick a matching voice). */
+  waitForVoices(700).then(startQueue);
+ }else{
+  /* Synchronous start inside the user gesture whenever possible. */
+  startQueue();
+ }
 }
 const speak=(text,langKey)=>speakSeq([[text,langKey||state.lang]]);
-if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{if(state.view==="parent")renderVoiceStatus()};
+if("speechSynthesis" in window){
+ refreshVoices();
+ const onVoices=()=>{
+  refreshVoices();
+  if(typeof renderVoiceStatus==="function")try{renderVoiceStatus()}catch(e){}
+  if(typeof renderSoundDiag==="function")try{renderSoundDiag()}catch(e){}
+ };
+ try{speechSynthesis.addEventListener("voiceschanged",onVoices)}catch(e){}
+ speechSynthesis.onvoiceschanged=onVoices;
+}
 
-/* ---------- Web Audio SFX ---------- */
+/* ---------- Web Audio SFX (v2.2.1: gesture unlock) ---------- */
 let audioCtx=null;
+let audioUnlocked=false;
+function ensureAudioCtx(){
+ try{
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+ }catch(e){return null}
+}
+function unlockAudio(){
+ const ctx=ensureAudioCtx();
+ if(ctx&&ctx.state==="suspended"){try{ctx.resume()}catch(e){}}
+ if(ctx&&ctx.state==="running")audioUnlocked=true;
+ refreshVoices();
+ return ctx;
+}
+/* Unlock on the first (and every) user gesture: iOS requires the
+   AudioContext resume + voice preload to happen inside a gesture. */
+["pointerdown","touchend","click","keydown"].forEach(ev=>{
+ document.addEventListener(ev,()=>{unlockAudio()},{capture:true,passive:true});
+});
+function scheduleTone(freq,dur,type,delay,vol){
+ const ctx=audioCtx;if(!ctx)return;
+ const t0=ctx.currentTime+(delay||0);
+ const o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(freq,t0);
+ g.gain.setValueAtTime((vol||.14)*(state.sfxVolume==null?.8:state.sfxVolume),t0);
+ g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+ o.connect(g).connect(ctx.destination);o.start(t0);o.stop(t0+dur+.02);
+}
 function tone(freq,dur,type,delay,vol){
  if(state.muted)return;
  try{
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==="suspended")audioCtx.resume();
-  const t0=audioCtx.currentTime+(delay||0);
-  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type=type||"sine";o.frequency.setValueAtTime(freq,t0);
-  g.gain.setValueAtTime((vol||.14)*(state.sfxVolume==null?.8:state.sfxVolume),t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);
-  o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+dur+.02);
+  const ctx=ensureAudioCtx();if(!ctx)return;
+  if(ctx.state==="suspended"){
+   /* Schedule only after resume so sounds are not lost or burst late. */
+   const p=ctx.resume();
+   if(p&&p.then)p.then(()=>{audioUnlocked=true;if(!state.muted)scheduleTone(freq,dur,type,delay,vol)}).catch(()=>{});
+   else scheduleTone(freq,dur,type,delay,vol);
+  }else scheduleTone(freq,dur,type,delay,vol);
  }catch(e){}
 }
 const sfx={
@@ -1623,6 +1811,8 @@ const sfx={
  octopus:()=>{tone(880,.14,"sine",0,.16);tone(1319,.28,"sine",.15,.16)},
  chord:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.5,"triangle",i*.13,.13))
 };
+window.HappyMiniMallAudio={pickVoiceFor,voiceAvailable,unlockAudio,refreshVoices,
+ getVoices:()=>voiceCache.slice(),isUnlocked:()=>audioUnlocked};
 
 /* ---------- Rendering ---------- */
 function applyI18n(){
@@ -3722,7 +3912,7 @@ applyReadingSpacing();applyVolumes();setClassroom(false);applyI18n();
    agent they configured. Keys: sessionStorage by default, localStorage only
    if parent ticks remember; separate store stripped from progress export. */
 "use strict";
-const APP_VERSION="2.2.0";
+const APP_VERSION="2.2.1";
 const AI_STORE_KEY="happy-mini-mall-ai-agents-v1";
 const clamp100=v=>Math.max(0,Math.min(100,Math.round(v)));
 const diffName=d=>["🌱 K1–K2","🛒 K3–P1","🧮 P2–P3"][d-1];
@@ -4159,7 +4349,7 @@ function renderAboutCard(){
    <li>${L3("加入後用商場遮陽棚＋硬幣圖示開啟；進度仍只存呢部裝置。","加入后用商场遮阳棚＋硬币图示开启；进度仍只存这台设备。","Opens with the mall-awning + coin icon; progress still stays on this device.")}</li>
   </ul>
   <div class="flex flex-wrap gap-3 mt-3"><button id="installBtn" class="jelly bg-sky-100 rounded-full px-5 py-3 font-black hidden">${uiIcon("home")}${L3("安裝到主畫面","安装到主画面","Install to Home Screen")}</button></div>
-  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：新增電子錢包小管家（拍卡／掃碼／感應、餘額增值、收據紀錄）、8 個香港生活情境、商場／小商店／街市步行模擬、安全小偵探、購買時情況、付款檢查清單、三語電子貨幣詞彙同家長生活實踐卡；全程模擬唔用真錢，保留全部原有玩法同舊進度，永不賣廣告。","更新摘要：新增电子钱包小管家（拍卡／扫码／感应、余额充值、收据记录）、8 个香港生活情境、商场／小商店／街市步行模拟、安全小侦探、购买时情况、付款检查清单、三语电子货币词汇和家长生活实践卡；全程模拟不用真钱，保留全部原有玩法和旧进度，永不卖广告。","What's new: E-Wallet Helper (tap/scan/contactless, balance and top-up, receipts and records), 8 Hong Kong real-life tasks, walk-through mall / neighbourhood shop / wet market simulations, Safety Detective, buying situations, a before-you-pay checklist, trilingual e-money words and parent real-life practice cards. Fully simulated with no real money; all existing play and old progress are kept; never any ads.")}</p>`;
+  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：聲音修復——首次撳掣即解鎖音效同朗讀、修復 iPhone／iPad 取消朗讀後食句、語音遲載入誤判冇聲、逐句朗讀唔重疊唔截句；大廳同設定加「試聽聲音」三語測試掣同聲音檢查清單。保留電子錢包小管家、全部原有玩法同舊進度，永不賣廣告。","更新摘要：声音修复——首次点按即解锁音效和朗读、修复 iPhone／iPad 取消朗读后吞句、语音迟加载误判无声、逐句朗读不重叠不截句；大厅和设置加“试听声音”三语测试按钮和声音检查清单。保留电子钱包小管家、全部原有玩法和旧进度，永不卖广告。","What's new: sound repair — first tap unlocks effects and voice, fixes iPhone/iPad swallowing speech after cancel, late-loading voices no longer misread as no voice, sentences no longer overlap or cut off; a trilingual Test sound button and sound checklist were added to the lobby and Settings. E-Wallet Helper, all existing play and old progress are kept; never any ads.")}</p>`;
  card.open=wasOpen;
  const ib=$("installBtn");
  if(window.__hmmInstallPrompt){ib.classList.remove("hidden");
@@ -8026,6 +8216,86 @@ window.HappyMiniMallV22={
  getState:()=>({view:state.view,tab:epayTab,level:epayLevelNow(),
   epay:JSON.parse(JSON.stringify(state.epay))})
 };
+</script>
+
+<script>
+/* ================= v2.2.1: sound test + diagnostics ================= */
+"use strict";
+const SOUND_TEST_TEXT={
+ yue:"你好！聽到我講廣東話嗎？我哋一齊去買嘢啦！",
+ cmn:"你好！听到我讲普通话吗？我们一起去买东西吧！",
+ en:"Hello! Can you hear me? Let's go shopping together!"};
+function soundChecklistHTML(){
+ return `<div class="banner banner-yellow mt-3" style="text-align:left">
+  <strong>${L3("🔎 如果撳咗試聽都冇聲，一齊檢查下：","🔎 如果点了试听还是没声音，一起检查一下：","🔎 If you tapped Test sound and still hear nothing, let's check together:")}</strong>
+  <ol style="margin:.4rem 0 0 1.2rem;font-weight:700">
+   <li>${L3("程式入面：上面「音效」同「朗讀」開關要係「開」，音量唔好係 0%（撳試聽會自動幫你開返）。","程序里面：上面“音效”和“朗读”开关要是“开”，音量不要是 0%（点试听会自动帮你打开）。","In the app: the Sound and Voice switches above should be ON and volume not 0% (Test sound turns them back on for you).")}</li>
+   <li>${L3("iPhone／iPad：檢查機身側邊靜音掣／控制中心有冇開咗靜音，再撳音量掣調高少少。","iPhone／iPad：检查机身侧边静音开关／控制中心有没有开了静音，再按音量键调高一点。","iPhone/iPad: check the side silent switch / Control Centre is not muted, then press the volume buttons up a little.")}</li>
+   <li>${L3("再撳一次「試聽聲音」。如果廣東話冇聲但普通話／英文有聲，可能係裝置未下載廣東話語音：大人可去「設定 → 輔助使用 → 朗讀內容 → 聲音」揀廣東話下載（不同 iOS 版本名稱可能略有不同）。","再点一次“试听声音”。如果广东话没声但普通话／英文有声，可能是设备未下载广东话语音：大人可去“设置 → 辅助功能 → 朗读内容 → 声音”选广东话下载（不同 iOS 版本名称可能略有不同）。","Tap Test sound again. If Cantonese is silent but Mandarin/English work, the Cantonese voice may not be downloaded: a grown-up can go to Settings → Accessibility → Spoken Content → Voices and download Cantonese (names may vary by iOS version).")}</li>
+  </ol></div>`;
+}
+function renderSoundDiag(){
+ const box=$("soundDiag");if(!box)return;
+ const names={yue:"廣東話 zh-HK",cmn:"普通話 zh-CN",en:"English en-US"};
+ const supported="speechSynthesis" in window;
+ const rows=["yue","cmn","en"].map(l=>{
+  const v=supported?pickVoiceFor(l):null;
+  const status=!supported
+   ?L3("⚠️ 此裝置不支援語音合成，將用大字幕帶讀","⚠️ 此设备不支持语音合成，将用大字幕带读","⚠️ No speech synthesis on this device — big captions will be used")
+   :v?`✅ ${v.name} (${v.lang})`
+   :L3("⚠️ 未偵測到此語言語音，將用大字幕帶讀（唔會用其他語言扮）","⚠️ 未检测到此语言语音，将用大字幕带读（不会用其他语言代替）","⚠️ No voice detected for this language — big captions will be used (no substitute language)");
+  return `<div class="flex flex-wrap items-center gap-3 mt-2">
+   <strong class="w-36">${names[l]}</strong><span class="font-bold text-slate-600 flex-1">${status}</span>
+   <button class="jelly bg-sky-100 rounded-full px-4 font-black" style="min-height:48px" data-sound-test-lang="${l}">🔊 ${L3("試聽","试听","Test")}</button></div>`;
+ }).join("");
+ box.innerHTML=`<strong>${L3("🔊 聲音檢查","🔊 声音检查","🔊 Sound check")}</strong>
+  <span class="font-bold text-slate-600"> · ${L3("音效","音效","Sound")}: ${state.muted?L3("靜音","静音","Muted"):L3("開","开","On")} ${Math.round(state.sfxVolume*100)}% · ${L3("朗讀","朗读","Voice")}: ${state.speechMuted?L3("靜音","静音","Muted"):L3("開","开","On")} ${Math.round(state.voiceVolume*100)}%</span>
+  ${rows}${soundChecklistHTML()}`;
+ wireSoundTestButtons(box);
+}
+function runSoundTest(langKey){
+ unlockAudio();
+ let reopened=false;
+ if(state.muted){state.muted=false;reopened=true}
+ if(state.speechMuted){state.speechMuted=false;reopened=true}
+ if(state.sfxVolume<=0){state.sfxVolume=.8;reopened=true}
+ if(state.voiceVolume<=0){state.voiceVolume=1;reopened=true}
+ if(reopened){saveProgress();applyI18n();if(typeof applyVolumes==="function")applyVolumes()}
+ const hint=$("soundTestHint");
+ if(hint)hint.textContent=reopened
+  ?L3("已幫你開返音效同朗讀，而家試聽緊…如果都冇聲，請開「設定」睇聲音檢查清單。","已帮你打开音效和朗读，现在试听中…如果还是没声，请打开“设置”看声音检查清单。","Sound and voice are back on — testing now… If still silent, open Settings for the sound checklist.")
+  :L3("試聽緊…如果冇聲，請開「設定」睇聲音檢查清單（靜音掣／音量）。","试听中…如果没声，请打开“设置”看声音检查清单（静音开关／音量）。","Testing… If silent, open Settings for the sound checklist (silent switch / volume).");
+ sfx.coin();
+ speak(SOUND_TEST_TEXT[langKey]||SOUND_TEST_TEXT.yue,langKey);
+ renderSoundDiag();
+}
+function wireSoundTestButtons(root){
+ (root||document).querySelectorAll("[data-sound-test-lang]").forEach(b=>{
+  if(b.dataset.soundWired)return;b.dataset.soundWired="1";
+  b.addEventListener("click",()=>runSoundTest(b.dataset.soundTestLang));
+ });
+}
+const _soundTestBtn=$("soundTestBtn");
+if(_soundTestBtn)_soundTestBtn.addEventListener("click",()=>runSoundTest(state.lang));
+wireSoundTestButtons(document);
+/* Clear on/off labels so mute state is never a mystery. */
+const _v221ApplyI18n=applyI18n;
+applyI18n=function(){
+ _v221ApplyI18n();
+ const st=$("soundTestLabel");if(st)st.textContent=L3("試聽聲音","试听声音","Test sound");
+ const sm=$("speechMuteLabel");
+ if(sm)sm.textContent=state.speechMuted?L3("朗讀：靜音","朗读：静音","Voice: muted"):L3("朗讀：開","朗读：开","Voice: on");
+ const muteLabel=document.querySelector('#muteBtn [data-i18n="sound"]');
+ if(muteLabel)muteLabel.textContent=state.muted?L3("音效：靜音","音效：静音","Sound: muted"):L3("音效：開","音效：开","Sound: on");
+ renderSoundDiag();
+};
+/* Parent voice status: same diagnostics + checklist. */
+renderVoiceStatus=function(){renderSoundDiag();
+ const box=$("voiceStatus");const diag=$("soundDiag");
+ if(box&&diag)box.innerHTML=diag.innerHTML;
+ if(box)wireSoundTestButtons(box);
+};
+applyI18n();
 </script>
 </body>
 </html>
