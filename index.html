@@ -1195,6 +1195,7 @@ label{max-width:100%}
 
     <p id="parentModeNote" class="font-bold text-slate-600 mt-3"></p>
     <div class="card mt-4 p-5" id="dashboardCard"></div>
+    <div class="card mt-4 p-5" id="weeklyCard"></div>
     <div class="card mt-4 p-5" id="aiCard"></div>
     <div class="card mt-4 p-5" id="assignCard"></div>
     <div class="card mt-4 p-5" id="profilesCard"></div>
@@ -2650,7 +2651,7 @@ function ensureBackpackUids(){state.backpack.forEach(x=>{if(!x.uid)x.uid=newUid(
 function logActivity(type,extra){
  state.stats.lastActivity=Date.now();
  state.stats.activity.push(Object.assign({at:Date.now(),type},extra||{}));
- state.stats.activity=state.stats.activity.slice(-20);
+ state.stats.activity=state.stats.activity.slice(-200); /* v2.3.0: keep enough for a true 7-day report */
 }
 function profileSnapshot(){
  syncUnlocks();ensureBackpackUids();
@@ -2712,7 +2713,7 @@ function applyProfileData(data){
   const s=data.stats,num=v=>Number.isFinite(v)?Math.max(0,Math.floor(v)):0;
   state.stats={tasksCompleted:num(s.tasksCompleted),hintsUsed:num(s.hintsUsed),
    exchangeDone:num(s.exchangeDone),lastActivity:num(s.lastActivity),
-   activity:Array.isArray(s.activity)?s.activity.filter(a=>a&&typeof a==="object"&&a.type).slice(-20):[]};
+   activity:Array.isArray(s.activity)?s.activity.filter(a=>a&&typeof a==="object"&&a.type).slice(-200):[]};
  }
  const st=data.settings;
  if(st&&typeof st==="object"){
@@ -3912,7 +3913,7 @@ applyReadingSpacing();applyVolumes();setClassroom(false);applyI18n();
    agent they configured. Keys: sessionStorage by default, localStorage only
    if parent ticks remember; separate store stripped from progress export. */
 "use strict";
-const APP_VERSION="2.2.1";
+const APP_VERSION="2.3.0";
 const AI_STORE_KEY="happy-mini-mall-ai-agents-v1";
 const clamp100=v=>Math.max(0,Math.min(100,Math.round(v)));
 const diffName=d=>["🌱 K1–K2","🛒 K3–P1","🧮 P2–P3"][d-1];
@@ -4007,11 +4008,19 @@ function recommendation(model){
 function weeklyReportText(includeName){
  const m=abilityModel(),r=recommendation(m);
  const weekTasks=m.weekActs.filter(a=>a.type==="task").length;
+ const weekDays=new Set(m.weekActs.map(a=>{const d=new Date(a.at);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()})).size;
+ const wk=t=>m.weekActs.filter(a=>a.type===t).length;
+ const shopCounts={};m.weekActs.forEach(a=>{if(a.shopId&&shopById(a.shopId))shopCounts[a.shopId]=(shopCounts[a.shopId]||0)+1});
+ const topShopId=Object.keys(shopCounts).sort((x,y)=>shopCounts[y]-shopCounts[x])[0]||null;
  const lines=[
   L3("《快樂小商場》一分鐘週報（本機分析）","《快乐小商场》一分钟周报（本机分析）","Happy Mini Mall one-minute weekly report (on-device analysis)"),
   (includeName?activeProfile().name+" · ":"")+new Date().toLocaleDateString(),
   L3(`今週活動 ${m.weekActs.length} 次（完成購物任務 ${weekTasks} 次）；累計星星 ${state.stars}、Lv.${state.level}、完成任務 ${state.stats.tasksCompleted||0} 次。`,`本周活动 ${m.weekActs.length} 次（完成购物任务 ${weekTasks} 次）；累计星星 ${state.stars}、Lv.${state.level}、完成任务 ${state.stats.tasksCompleted||0} 次。`,`This week: ${m.weekActs.length} activities (${weekTasks} shopping tasks). Total stars ${state.stars}, Lv.${state.level}, tasks done ${state.stats.tasksCompleted||0}.`),
   L3("六項能力：","六项能力：","Six skills: ")+m.defs.map(d=>`${d.name} ${d.score===null?"—":d.score}`).join(" · "),
+  m.weekActs.length===0?L3("最近 7 日未有學習活動紀錄，休息都係學習一部分，下次由一間鍾意嘅店舖開始就夠。","最近 7 日没有学习活动记录，休息也是学习的一部分，下次从一间喜欢的店铺开始就够了。","No learning activity in the last 7 days. Rest is part of learning — next time, start with one favourite shop.")
+   :L3(`最近 7 日玩咗 ${weekDays} 日：針對練習 ${wk("targeted")+wk("change-variant")} 次、等值換錢 ${wk("exchange")} 次、重溫 ${wk("review")} 次、詞彙 ${wk("vocab")} 次${topShopId?`；去得最多係${nameOf(shopById(topShopId))}（${shopCounts[topShopId]} 次）`:""}。`,
+      `最近 7 日玩了 ${weekDays} 日：针对练习 ${wk("targeted")+wk("change-variant")} 次、等值换钱 ${wk("exchange")} 次、复习 ${wk("review")} 次、词汇 ${wk("vocab")} 次${topShopId?`；去得最多是${nameOf(shopById(topShopId))}（${shopCounts[topShopId]} 次）`:""}。`,
+      `Played on ${weekDays} of the last 7 days: ${wk("targeted")+wk("change-variant")} targeted practice, ${wk("exchange")} equal-money, ${wk("review")} review(s), ${wk("vocab")} word card(s)${topShopId?`; most visited ${nameOf(shopById(topShopId))} (${shopCounts[topShopId]} time(s))`:""}.`),
   m.strongest?L3(`做得最好：「${m.strongest.name}」（${m.strongest.score} 分），值得具體讚賞。`,`做得最好：「${m.strongest.name}」（${m.strongest.score} 分），值得具体表扬。`,`Strongest: ${m.strongest.name} (${m.strongest.score}/100) — worth specific praise.`):"",
   L3(`下一步：${r.reason}`,`下一步：${r.reason}`,`Next step: ${r.reason}`),
   L3(`趨勢：${m.trend>0.3?"最近調整次數減少，越嚟越獨立。":m.trend<-0.3?"最近調整次數增加，建議加返提示、放慢節奏。":"表現大致穩定，繼續用同一提示階級鞏固。"} 到期重溫 ${m.due} 項。`,`趋势：${m.trend>0.3?"最近调整次数减少，越来越独立。":m.trend<-0.3?"最近调整次数增加，建议加回提示、放慢节奏。":"表现大致稳定，继续用同一提示级别巩固。"} 到期复习 ${m.due} 项。`,`Trend: ${m.trend>0.3?"fewer adjustments lately — growing independence.":m.trend<-0.3?"more adjustments lately — add hints back and slow down.":"steady — keep the same hint stage to consolidate."} Reviews due: ${m.due}.`),
@@ -4349,7 +4358,7 @@ function renderAboutCard(){
    <li>${L3("加入後用商場遮陽棚＋硬幣圖示開啟；進度仍只存呢部裝置。","加入后用商场遮阳棚＋硬币图示开启；进度仍只存这台设备。","Opens with the mall-awning + coin icon; progress still stays on this device.")}</li>
   </ul>
   <div class="flex flex-wrap gap-3 mt-3"><button id="installBtn" class="jelly bg-sky-100 rounded-full px-5 py-3 font-black hidden">${uiIcon("home")}${L3("安裝到主畫面","安装到主画面","Install to Home Screen")}</button></div>
-  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：聲音修復——首次撳掣即解鎖音效同朗讀、修復 iPhone／iPad 取消朗讀後食句、語音遲載入誤判冇聲、逐句朗讀唔重疊唔截句；大廳同設定加「試聽聲音」三語測試掣同聲音檢查清單。保留電子錢包小管家、全部原有玩法同舊進度，永不賣廣告。","更新摘要：声音修复——首次点按即解锁音效和朗读、修复 iPhone／iPad 取消朗读后吞句、语音迟加载误判无声、逐句朗读不重叠不截句；大厅和设置加“试听声音”三语测试按钮和声音检查清单。保留电子钱包小管家、全部原有玩法和旧进度，永不卖广告。","What's new: sound repair — first tap unlocks effects and voice, fixes iPhone/iPad swallowing speech after cancel, late-loading voices no longer misread as no voice, sentences no longer overlap or cut off; a trilingual Test sound button and sound checklist were added to the lobby and Settings. E-Wallet Helper, all existing play and old progress are kept; never any ads.")}</p>`;
+  <p class="font-bold text-slate-600 mt-4">${L3("版本","版本","Version")} v${APP_VERSION} · ${L3("更新摘要：家長一分鐘週報提升到儀表板下、一眼睇晒最近 7 日玩咗幾日／任務／練習／重溫詞彙、去得最多店舖同下一步陪練，空週溫和提示，活動紀錄保留足夠計真 7 日；保留聲音修復——首次撳掣即解鎖音效同朗讀、修復 iPhone／iPad 取消朗讀後食句、語音遲載入誤判冇聲、逐句朗讀唔重疊唔截句；大廳同設定加「試聽聲音」三語測試掣同聲音檢查清單。保留電子錢包小管家、全部原有玩法同舊進度，永不賣廣告。","更新摘要：家长一分钟周报提升到仪表板下、一眼看完最近 7 日玩了几日／任务／练习／复习词汇、去得最多店铺和下一步陪练，空周温和提示，活动记录保留足够计真 7 日；保留声音修复——首次点按即解锁音效和朗读、修复 iPhone／iPad 取消朗读后吞句、语音迟加载误判无声、逐句朗读不重叠不截句；大厅和设置加“试听声音”三语测试按钮和声音检查清单。保留电子钱包小管家、全部原有玩法和旧进度，永不卖广告。","What's new: the parent one-minute weekly report now sits right under the dashboard — days played, tasks, practice, reviews/words, most-visited shop and next step at a glance, with a gentle empty-week message and enough activity history for a true 7 days. Sound repair kept — first tap unlocks effects and voice, fixes iPhone/iPad swallowing speech after cancel, late-loading voices no longer misread as no voice, sentences no longer overlap or cut off; a trilingual Test sound button and sound checklist were added to the lobby and Settings. E-Wallet Helper, all existing play and old progress are kept; never any ads.")}</p>`;
  card.open=wasOpen;
  const ib=$("installBtn");
  if(window.__hmmInstallPrompt){ib.classList.remove("hidden");
@@ -8296,6 +8305,52 @@ renderVoiceStatus=function(){renderSoundDiag();
  if(box)wireSoundTestButtons(box);
 };
 applyI18n();
+</script>
+
+<script>
+/* ================= v2.3.0: weekly report surfaced under dashboard =================
+   Reuses weeklyReportText()/abilityModel() (on-device only). The full
+   copy/print version stays in the AI card; this card is the glanceable
+   summary so parents do not have to dig. No upload, no ranking. */
+"use strict";
+function renderWeeklyCard(){
+ const card=$("weeklyCard");if(!card)return;
+ const m=abilityModel(),r=recommendation(m);
+ const acts=m.weekActs;
+ const days=new Set(acts.map(a=>{const d=new Date(a.at);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()})).size;
+ const wk=t=>acts.filter(a=>a.type===t).length;
+ const shopCounts={};acts.forEach(a=>{if(a.shopId&&shopById(a.shopId))shopCounts[a.shopId]=(shopCounts[a.shopId]||0)+1});
+ const topShopId=Object.keys(shopCounts).sort((x,y)=>shopCounts[y]-shopCounts[x])[0]||null;
+ const shop=topShopId?shopById(topShopId):null;
+ const box=(num,label)=>`<div class="stat-box"><div class="stat-num">${num}</div><div class="stat-label">${label}</div></div>`;
+ card.innerHTML=`
+  <h3 class="text-2xl font-black">${uiIcon("clock")}${L3("家長一分鐘週報（最近 7 日）","家长一分钟周报（最近 7 日）","Parent One-Minute Weekly Report (last 7 days)")}</h3>
+  <p class="font-bold text-slate-600 mt-2">${L3("只用呢部裝置嘅紀錄即時生成，唔上傳、唔排名、唔同其他小朋友比較。","只用这台设备的记录即时生成，不上传、不排名、不与其他小朋友比较。","Generated instantly from this device only. Not uploaded, no ranking, no comparison with other children.")}</p>
+  ${acts.length===0
+   ?`<p class="banner banner-yellow mt-4" style="text-align:left">💛 ${L3("最近 7 日未有學習活動紀錄。休息都係學習一部分，下次由一間鍾意嘅店舖、買一件嘢開始就夠。","最近 7 日没有学习活动记录。休息也是学习的一部分，下次从一间喜欢的店铺、买一件东西开始就够了。","No learning activity in the last 7 days. Rest is part of learning — next time, start with one favourite shop and one item.")}</p>`
+   :`<div class="stat-grid mt-4">
+     ${box(days,L3("玩咗幾日","玩了几日","Days played"))}
+     ${box(wk("task"),L3("購物任務","购物任务","Shopping tasks"))}
+     ${box(wk("targeted")+wk("change-variant")+wk("exchange"),L3("針對／換錢練習","针对／换钱练习","Targeted / money practice"))}
+     ${box(wk("review")+wk("vocab"),L3("重溫／詞彙","复习／词汇","Reviews / words"))}
+    </div>
+    ${shop?`<p class="font-bold text-slate-600 mt-3">${L3("去得最多","去得最多","Most visited")}：${shop.emoji} ${esc(nameOf(shop))}（${shopCounts[topShopId]} ${L3("次","次","time(s)")}）${m.strongest?` · ${L3("做得最好","做得最好","Strongest")}：${esc(m.strongest.name)}`:""}</p>`:""}`}
+  <p class="banner banner-green mt-4" style="text-align:left">🌱 ${L3("下一步陪練","下一步陪练","Next step together")}：${esc(r.reason)}</p>
+  <div class="flex flex-wrap gap-3 mt-4 items-center">
+   <button id="copyWeeklyCard" class="jelly bg-violet-500 text-white rounded-full px-5 font-black" style="min-height:56px">${uiIcon("book")}${L3("複製完整週報","复制完整周报","Copy full weekly report")}</button>
+   <span id="weeklyCardMsg" class="font-black" aria-live="polite"></span>
+  </div>`;
+ $("copyWeeklyCard").onclick=async()=>{
+  const ok=await copyText(weeklyReportText(true));
+  $("weeklyCardMsg").textContent=ok?L3("✅ 週報已複製。","✅ 周报已复制。","✅ Weekly report copied.")
+   :L3("💛 複製唔到，請用下面 AI 卡嘅下載列印版。","💛 复制不到，请用下面 AI 卡的下载打印版。","💛 Copy failed — use the print-ready download in the AI card below.");
+  if(ok)sfx.bubble();
+ };
+}
+const _v230RenderParent=renderParent;
+renderParent=function(){_v230RenderParent();renderWeeklyCard();};
+window.__weeklyCard={render:renderWeeklyCard};
+if(state.view==="parent")renderWeeklyCard();
 </script>
 </body>
 </html>
